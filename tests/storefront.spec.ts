@@ -47,6 +47,7 @@ test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ pag
   await expectNoHorizontalOverflow(page)
 
   const cards = page.getByRole('article')
+  await expect(cards).toHaveCount(demoProducts.length)
   const first = await cards.nth(0).boundingBox()
   const second = await cards.nth(1).boundingBox()
   expect(first).not.toBeNull()
@@ -103,13 +104,24 @@ test('búsqueda insensible a tildes, filtro combinado, recuento y restablecimien
 
   await page.getByRole('button', { name: 'Limpiar búsqueda' }).click()
   await expect(search).toBeFocused()
-  await expect(results(page)).toHaveText('3 productos')
+  const beerCount = demoProducts.filter(({ category }) => category === 'cervezas').length
+  await expect(results(page)).toHaveText(`${beerCount} productos`)
   await search.fill('brava')
   await page.getByRole('button', { name: 'Restablecer filtros' }).click()
   await expect(search).toBeFocused()
   await expect(search).toHaveValue('')
   await expect(page.getByRole('button', { name: 'Todo' })).toHaveAttribute('aria-pressed', 'true')
   await expect(results(page)).toHaveText(allResults)
+
+  for (const [query, category, product] of [
+    ['brava ambar', 'Cervezas', 'Brava Ámbar'],
+    ['onda limon', 'Sin alcohol', 'Onda Limón'],
+  ]) {
+    await search.fill(query)
+    await page.getByRole('button', { name: category, exact: true }).click()
+    await expect(page.getByRole('link', { name: product, exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Restablecer filtros' }).click()
+  }
 })
 
 test('navegación por teclado, foco visible y regreso al producto filtrado', async ({ page }) => {
@@ -142,11 +154,13 @@ test('navegación por teclado, foco visible y regreso al producto filtrado', asy
   await expect(results(page)).toHaveText('1 producto')
 })
 
-test('las doce fichas muestran datos completos e imágenes propias', async ({ page }) => {
-  expect(demoProducts.length).toBeGreaterThanOrEqual(12)
+test('las fichas tienen datos e imágenes propias y al menos doce permiten comprar', async ({ page }) => {
+  const purchasable = demoProducts.filter(({ available, stock }) => available && stock > 0)
+  expect(demoProducts.length).toBeGreaterThanOrEqual(14)
+  expect(purchasable.length).toBeGreaterThanOrEqual(12)
   expect(new Set(demoProducts.map((product) => product.id)).size).toBe(demoProducts.length)
   expect(new Set(demoProducts.map((product) => product.image)).size).toBe(demoProducts.length)
-  expect(new Set(demoProducts.map((product) => product.category)).size).toBeGreaterThanOrEqual(3)
+  expect(new Set(purchasable.map((product) => product.category)).size).toBeGreaterThanOrEqual(3)
   const currency = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' })
 
   for (const product of demoProducts) {
@@ -163,6 +177,15 @@ test('las doce fichas muestran datos completos e imágenes propias', async ({ pa
     await expect(image).toBeVisible()
     await expect(image).toHaveJSProperty('naturalWidth', 320)
     await expectNoHorizontalOverflow(page)
+
+    const add = detail.getByRole('button', { name: 'Agregar al carrito' })
+    if (product.available && product.stock > 0) {
+      await expect(add).toBeEnabled()
+      await add.click()
+      await expect(detail.getByRole('status')).toContainText(`1 unidad de ${product.name}`)
+    } else {
+      await expect(add).toBeDisabled()
+    }
   }
 })
 

@@ -1,6 +1,6 @@
 # La Previa
 
-Tienda académica para una botillería chilena. Incluye portada, aviso de mayoría de edad, un catálogo de 12 productos ficticios, fichas individuales y un carrito de demostración con cálculo de totales.
+Tienda académica para una botillería chilena. Incluye portada, aviso de mayoría de edad, 14 productos ficticios en cuatro categorías y un carrito de demostración con cálculo de totales. Hay 12 productos comprables, uno agotado y uno fuera de oferta.
 
 ## Ejecutar en local
 
@@ -28,7 +28,7 @@ Ejecuta `npm run test:unit` para comprobar las reglas del carrito y los totales 
 
 Playwright ejecuta los mismos recorridos a 390 y 1366 píxeles. Las pruebas cubren catálogo, fichas, teclado, contraste, stock, edición de cantidades, eliminación, vaciado, cambio de modalidad de entrega y totales. La [matriz de trazabilidad](docs/trazabilidad.md) registra las verificaciones de esta etapa.
 
-GitHub Actions ejecuta `npm ci`, comprueba Google Chrome y corre `npm test` con Node.js 22 en cada push y pull request. El [workflow](.github/workflows/ci.yml) instala el navegador si falta en el entorno.
+El [workflow de GitHub Actions](.github/workflows/ci.yml) está configurado para ejecutar `npm ci`, comprobar Google Chrome y correr `npm test` con Node.js 22 en cada push y pull request. La [matriz](docs/trazabilidad.md#diagnóstico-de-github-actions) registra el fallo de arranque alojado y los pasos de diagnóstico. La ejecución local sigue siendo reproducible.
 
 ## Arquitectura
 
