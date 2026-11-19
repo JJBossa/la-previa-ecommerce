@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { CircleAlert } from 'lucide-react'
 import { Brand, Header } from './components/Header'
 import { demoCatalog } from './data/demoCatalog'
-import { CartProvider } from './features/cart/CartProvider'
+import { demoDeliveryOptions } from './data/demoDelivery'
+import { CartProvider, useCart } from './features/cart/CartProvider'
+import { CartView } from './features/cart/CartView'
 import { Catalog } from './features/catalog/Catalog'
 import { ProductDetail } from './features/catalog/ProductDetail'
 import type { Product } from './features/catalog/products'
@@ -16,10 +18,8 @@ function subscribeToHashChange(listener: () => void) {
   return () => window.removeEventListener('hashchange', listener)
 }
 
-function readProductId() {
-  return window.location.hash.startsWith(productPrefix)
-    ? window.location.hash.slice(productPrefix.length)
-    : null
+function readHash() {
+  return window.location.hash
 }
 
 type CatalogState =
@@ -28,8 +28,12 @@ type CatalogState =
   | { status: 'error' }
 
 function App() {
-  const productId = useSyncExternalStore(subscribeToHashChange, readProductId)
-  const previousProductId = useRef<string | null>(null)
+  const hash = useSyncExternalStore(subscribeToHashChange, readHash)
+  const productId = hash.startsWith(productPrefix) ? hash.slice(productPrefix.length) : null
+  const isCart = hash === '#carrito'
+  const previousView = useRef({ productId: null as string | null, isCart: false })
+  const { feedback } = useCart()
+  const [deliveryId, setDeliveryId] = useState<string>(demoDeliveryOptions[0].id)
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' })
 
   useEffect(() => {
@@ -44,33 +48,38 @@ function App() {
 
   useEffect(() => {
     if (catalog.status === 'loading') return
-    if (productId !== null) {
-      document.getElementById('product-title')?.focus({ preventScroll: true })
+    if (productId !== null || isCart) {
+      const titleId = isCart && catalog.status === 'ready' ? 'cart-title' : 'product-title'
+      document.getElementById(titleId)?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
-    } else if (previousProductId.current !== null) {
-      if (window.location.hash === '#inicio') {
+    } else if (previousView.current.productId !== null || previousView.current.isCart) {
+      if (hash === '#inicio') {
         document.getElementById('hero-title')?.focus({ preventScroll: true })
         window.scrollTo(0, 0)
       } else {
-        const link = document.getElementById(`link-${previousProductId.current}`)
+        const id = previousView.current.productId
+        const link = id !== null ? document.getElementById(`link-${id}`) : null
         const focusTarget = link ?? document.getElementById('catalog-title')
         focusTarget?.focus()
       }
-    } else if (window.location.hash === '#catalogo') {
+    } else if (hash === '#catalogo') {
       document.getElementById('catalogo')?.scrollIntoView()
     }
-    previousProductId.current = productId
-  }, [catalog.status, productId])
+    previousView.current = { productId, isCart }
+  }, [catalog.status, hash, isCart, productId])
 
   return <>
-    <a className="skip-link" href="#contenido">Saltar al contenido</a>
+    <a className="skip-link" href="#contenido" onClick={(event) => {
+      event.preventDefault()
+      document.getElementById('contenido')?.focus()
+    }}>Saltar al contenido</a>
     <div id="inicio" className="age-banner flex items-center justify-center gap-2 px-4 text-center">
       <CircleAlert size={15} className="shrink-0" aria-hidden="true" />
       <p>Venta de alcohol solo a mayores de 18 años. Consume con responsabilidad.</p>
     </div>
-    <Header />
+    <Header isCart={isCart} />
     <main id="contenido" tabIndex={-1}>
-      <div hidden={productId !== null}>
+      <div hidden={productId !== null || isCart}>
         <section className="wrap hero grid lg:grid-cols-2" aria-labelledby="hero-title">
           <div className="hero-copy flex flex-col items-start justify-center">
             <p className="eyebrow"><span /> BOTILLERÍA CHILENA</p>
@@ -82,6 +91,14 @@ function App() {
         </section>
         {catalog.status === 'ready' && <Catalog products={catalog.products} />}
       </div>
+      <p className="sr-only" role="status" hidden={productId !== null || isCart}>
+        {feedback && <span key={feedback.revision}>{feedback.text}</span>}
+      </p>
+      {isCart && catalog.status === 'ready' && <CartView
+        products={catalog.products}
+        deliveryId={deliveryId}
+        onDeliveryChange={setDeliveryId}
+      />}
       {productId !== null && catalog.status === 'ready' && <ProductDetail
         key={productId}
         product={catalog.products.find((product) => product.id === productId)}

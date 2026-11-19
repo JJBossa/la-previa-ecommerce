@@ -4,6 +4,7 @@ const baseURL = 'http://127.0.0.1:4173'
 
 export default defineConfig({
   testDir: './tests',
+  testIgnore: '**/unit/**',
   reporter: 'list',
   workers: 2,
   use: { baseURL, channel: 'chrome' },

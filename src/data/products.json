@@ -142,5 +142,29 @@
     "stock": 11,
     "available": true,
     "conditions": "Presentación individual. Bebida sin alcohol. Servir fría."
+  },
+  {
+    "id": "brava-ambar",
+    "name": "Brava Ámbar",
+    "category": "cervezas",
+    "description": "Cerveza ámbar con notas de malta tostada, caramelo suave y un final equilibrado.",
+    "image": "images/products/brava-ambar.png",
+    "format": "Lata · 473 ml",
+    "price": 2390,
+    "stock": 8,
+    "available": true,
+    "conditions": "Presentación individual. Conservar en un lugar fresco. Solo para mayores de 18 años."
+  },
+  {
+    "id": "onda-limon",
+    "name": "Onda Limón",
+    "category": "sin-alcohol",
+    "description": "Bebida gasificada de limón, con acidez fresca y un final ligeramente dulce.",
+    "image": "images/products/onda-limon.png",
+    "format": "Lata · 350 ml",
+    "price": 1190,
+    "stock": 9,
+    "available": true,
+    "conditions": "Presentación individual. Bebida sin alcohol. Servir fría."
   }
 ]

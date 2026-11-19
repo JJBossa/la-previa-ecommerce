@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "npm run build && playwright test"
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "test:unit": "playwright test --config playwright.unit.config.ts",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
