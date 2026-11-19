@@ -19,6 +19,7 @@ a, button, input { outline-offset: 4px; }
 button { cursor: pointer; }
 .wrap { width: min(100% - 2rem, 1240px); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 5; top: .5rem; left: .5rem; translate: 0 -180%; background: var(--lime); color: #121a0c; padding: .75rem; }
+.skip-link:not(:focus) { opacity: 0; pointer-events: none; }
 .skip-link:focus { translate: 0; }
 .age-banner { min-height: 38px; padding-block: .5rem; background: #d3ff61; color: #1c2811; font-size: .875rem; font-weight: 700; }
 .site-header { background: #121a15; border-bottom: 1px solid var(--line); }
@@ -132,6 +133,23 @@ h1 em { color: var(--lime); font-style: normal; }
 .cart-totals dd { white-space: nowrap; font-weight: 800; }
 .cart-total { border-top: 1px solid var(--line); padding-top: .7rem; font-size: 1.125rem; font-weight: 900; }
 .cart-total dd { color: var(--lime); }
+.checkout-cta { width: 100%; text-align: center; }
+.checkout-cta:disabled { opacity: .7; cursor: wait; }
+.checkout-fields { min-width: 0; }
+.checkout-field { display: grid; gap: .35rem; margin-top: .9rem; }
+.checkout-field label { font-weight: 700; }
+.checkout-field input { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid #667764; border-radius: 8px; background: #101713; }
+.checkout-field input[aria-invalid="true"] { border-color: #ffb5a4; }
+.checkout-error { color: #ffb5a4; margin-top: .55rem; }
+.checkout-age { margin-top: 1rem; }
+.checkout-age label { display: flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 700; }
+.checkout-age input { flex: none; width: 1rem; height: 1rem; accent-color: var(--lime); }
+.checkout-items { margin-top: .9rem; }
+.checkout-items li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .8rem; border-bottom: 1px solid var(--line); padding-block: .65rem; }
+.checkout-items li span { color: var(--muted); }
+.order-panel { max-width: 48rem; margin-top: 1rem; overflow-wrap: anywhere; }
+.order-notice { color: var(--lime); font-weight: 700; }
+.order-facts { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.4rem; color: var(--muted); font-size: .9rem; }
 .hero-visual { background-image: url("/images/previa.jpg"); }
 

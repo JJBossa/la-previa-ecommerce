@@ -1,6 +1,6 @@
 # La Previa
 
-Tienda académica para una botillería chilena. Incluye portada, aviso de mayoría de edad, 14 productos ficticios en cuatro categorías y un carrito de demostración con cálculo de totales. Hay 12 productos comprables, uno agotado y uno fuera de oferta.
+Tienda académica para una botillería chilena. Incluye logotipo oficial, 14 productos ficticios en cuatro categorías, carrito, checkout simulado y recuperación de pedidos locales. Hay 12 productos comprables, uno agotado y uno fuera de oferta.
 
 ## Ejecutar en local
 
@@ -26,7 +26,7 @@ npm run preview
 
 Ejecuta `npm run test:unit` para comprobar las reglas del carrito y los totales sin abrir un navegador. Con Google Chrome instalado, ejecuta `npm test` para compilar el proyecto y correr también las pruebas de extremo a extremo. Estas sirven `dist/` en el puerto 4173 y cierran el servidor al terminar. Si ya compilaste, puedes repetirlas con `npm run test:e2e`.
 
-Playwright ejecuta los mismos recorridos a 390 y 1366 píxeles. Las pruebas cubren catálogo, fichas, teclado, contraste, stock, edición de cantidades, eliminación, vaciado, cambio de modalidad de entrega y totales. La [matriz de trazabilidad](docs/trazabilidad.md) registra las verificaciones de esta etapa.
+Playwright ejecuta los mismos recorridos a 390 y 1366 píxeles. Las pruebas cubren catálogo, fichas, teclado, contraste, stock, carrito, totales, validación del checkout y recuperación de pedidos al recargar. La [matriz de trazabilidad](docs/trazabilidad.md) registra las verificaciones de esta etapa.
 
 El [workflow de GitHub Actions](.github/workflows/ci.yml) está configurado para ejecutar `npm ci`, comprobar Google Chrome y correr `npm test` con Node.js 22 en cada push y pull request. La [matriz](docs/trazabilidad.md#diagnóstico-de-github-actions) registra el fallo de arranque alojado y los pasos de diagnóstico. La ejecución local sigue siendo reproducible.
 
@@ -40,6 +40,7 @@ src/
     products.json          Catálogo ficticio editable
     demoCatalog.ts         Adaptador JSON con validación de datos e IDs
     demoDelivery.ts        Modalidades ficticias con costos y plazos
+    localOrderRepository.ts Adaptador de pedidos para localStorage
   features/catalog/
     products.ts            Contrato de catálogo, búsqueda y formato CLP
     Catalog.tsx            Búsqueda, filtros y resultados
@@ -52,6 +53,7 @@ src/
     CartProvider.tsx       Estado de carrito compartido en memoria
     CartView.tsx           Líneas editables, opciones de entrega y resumen
     totals.ts             Cálculos independientes de React en CLP enteros
+  features/checkout/      Formulario, validación, dominio del pedido y confirmación
   main.tsx                 Carga del catálogo y navegación por fragmentos
   styles.css               Tailwind y estilos del sitio
 tests/                     Pruebas de extremo a extremo y unitarias
@@ -68,10 +70,22 @@ El carrito se abre en `/#carrito`. Agrupa las unidades por identificador y valid
 
 Los importes se calculan como enteros en pesos chilenos. Para modificar el costo fijo o el plazo ficticio, edita `src/data/demoDelivery.ts`. Una integración comercial deberá calcular y validar precios, inventario y entrega en el servidor.
 
+## Demostrar una compra y recuperar el pedido
+
+1. Agrega productos y abre **Ir al checkout** desde el carrito.
+2. Usa el nombre `Cliente Demo` y el correo `cliente@example.com`. Si seleccionas despacho, usa `Calle de prueba 123`. Confirma la declaración de 18 años o más para la prueba.
+3. Selecciona **Confirmar compra simulada**. La confirmación muestra el número, el estado y el aviso de que no se realizó un cobro.
+4. Recarga en la misma dirección o usa **Consultar pedido** desde el pie de página e introduce el número completo.
+
+El formulario se mantiene en memoria durante los errores. El adaptador guarda en `localStorage` un pedido versionado bajo `la-previa:pedido:v1:<número>` y valida su estructura y montos al recuperarlo. Los pedidos conservan precios y plazos de la compra aunque cambie el catálogo. Nombre, correo, dirección y declaración de edad quedan fuera del registro persistido.
+
+Los pedidos son específicos del navegador, perfil y origen. Pueden perderse al borrar datos del sitio y pueden ser alterados por quien tenga acceso a ese almacenamiento. El adaptador permite sustituirlo por una API sin cambiar el formulario. Una integración real requerirá controles de acceso, verificación de edad y validación de precio e inventario en servidor.
+
+La [bitácora de IA](docs/bitacora-ia.md) registra las decisiones y verificaciones de esta etapa.
+
 ## Etapas siguientes
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
 
-1. Completar F07 y F08 con checkout, pago de prueba y recuperación de pedidos ficticios.
-2. Incorporar el catálogo desde Excel y preparar las evidencias de operación y validación con usuarios.
-3. Integrar los componentes de recomendación supervisado y de agrupamiento no supervisado en Python y scikit-learn con datos de demostración.
+1. Incorporar el catálogo desde Excel y preparar las evidencias de operación y validación con usuarios.
+2. Integrar los componentes de recomendación supervisado y de agrupamiento no supervisado en Python y scikit-learn con datos de demostración.

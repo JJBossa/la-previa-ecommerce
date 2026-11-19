@@ -2,8 +2,9 @@ import { useId, useRef, useState, type FormEvent } from 'react'
 import { demoDeliveryOptions } from '../../data/demoDelivery'
 import { ProductImage } from '../catalog/ProductImage'
 import { formatPrice, type Product } from '../catalog/products'
-import { countUnits, quantityProblem } from './cart'
+import { countUnits, quantityProblem, resolveCartItems } from './cart'
 import { useCart } from './CartProvider'
+import { DeliveryChoices } from './DeliveryChoices'
 import { calculateTotals, lineSubtotal } from './totals'
 
 export function CartView({ products, deliveryId, onDeliveryChange }: {
@@ -14,10 +15,7 @@ export function CartView({ products, deliveryId, onDeliveryChange }: {
   const { cart, feedback, clearCart, removeProduct } = useCart()
   const title = useRef<HTMLHeadingElement>(null)
   const delivery = demoDeliveryOptions.find((option) => option.id === deliveryId) ?? demoDeliveryOptions[0]
-  const items = cart.flatMap((line) => {
-    const product = products.find((item) => item.id === line.productId)
-    return product ? [{ product, quantity: line.quantity, unitPrice: product.price }] : []
-  })
+  const items = resolveCartItems(cart, products)
   const units = countUnits(cart)
   const totals = calculateTotals(items, delivery.cost)
 
@@ -64,22 +62,13 @@ export function CartView({ products, deliveryId, onDeliveryChange }: {
       </div>
       <aside className="cart-summary" aria-labelledby="cart-summary-title">
         <h2 id="cart-summary-title">Resumen del carrito</h2>
-        <fieldset className="delivery-options">
-          <legend>Modalidad de entrega</legend>
-          {demoDeliveryOptions.map((option) => <label key={option.id} className="delivery-option">
-            <input type="radio" name="delivery" value={option.id} checked={delivery.id === option.id}
-              onChange={() => onDeliveryChange(option.id)} />
-            <span>
-              <strong>{option.name}</strong>
-              <span className="delivery-estimate">{option.estimate} · {formatPrice(option.cost)}</span>
-            </span>
-          </label>)}
-        </fieldset>
+        <DeliveryChoices value={delivery.id} onChange={onDeliveryChange} />
         <dl className="cart-totals">
           <div><dt>Subtotal de productos</dt><dd>{formatPrice(totals.subtotal)}</dd></div>
           <div><dt>Costo de entrega</dt><dd>{formatPrice(totals.delivery)}</dd></div>
           <div className="cart-total"><dt>Total final</dt><dd aria-live="polite">{formatPrice(totals.total)}</dd></div>
         </dl>
+        <a href="#checkout" className="primary checkout-cta">Ir al checkout</a>
       </aside>
     </div>}
   </section>
