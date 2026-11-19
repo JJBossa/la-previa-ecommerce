@@ -83,9 +83,12 @@ Los pedidos son específicos del navegador, perfil y origen. Pueden perderse al 
 
 La [bitácora de IA](docs/bitacora-ia.md) registra las decisiones y verificaciones de esta etapa.
 
+## Recomendaciones
+
+El catálogo enlaza a **Ver recomendaciones por perfil**, donde se pueden alternar dos preferencias ficticias. Las fichas ofrecen productos relacionados del mismo grupo. Ambos recorridos filtran activos con stock y enlazan a las fichas del catálogo. La [guía de aprendizaje automático](ml/README.md) explica cómo regenerar el dataset, entrenar los modelos y verificar las salidas con Python y scikit-learn. La tienda consume el JSON generado.
+
 ## Etapas siguientes
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
 
 1. Incorporar el catálogo desde Excel y preparar las evidencias de operación y validación con usuarios.
-2. Integrar los componentes de recomendación supervisado y de agrupamiento no supervisado en Python y scikit-learn con datos de demostración.

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "malta-tostada",
+    "label": "Malta tostada",
+    "preferences": {"budgetClp": 4000, "fruit": 1, "roast": 5, "freshness": 3, "mixing": 1, "packaging": "lata"}
+  },
+  {
+    "id": "frutal-en-botella",
+    "label": "Frutal en botella",
+    "preferences": {"budgetClp": 8500, "fruit": 5, "roast": 1, "freshness": 2, "mixing": 1, "packaging": "botella"}
+  }
+]

@@ -12,6 +12,7 @@ import { ProductDetail } from './features/catalog/ProductDetail'
 import type { Product } from './features/catalog/products'
 import { CheckoutView } from './features/checkout/CheckoutView'
 import { OrderView } from './features/checkout/OrderView'
+import { RecommendationView, RelatedProducts } from './features/recommendations/RecommendationView'
 import './styles.css'
 
 const productPrefix = '#producto/'
@@ -36,8 +37,9 @@ function App() {
   const productId = hash.startsWith(productPrefix) ? hash.slice(productPrefix.length) : null
   const isCart = hash === '#carrito'
   const isCheckout = hash === '#checkout'
+  const isRecommendations = hash === '#recomendaciones'
   const orderId = hash.startsWith(orderPrefix) ? hash.slice(orderPrefix.length) : null
-  const subpage = productId !== null || isCart || isCheckout || orderId !== null
+  const subpage = productId !== null || isCart || isCheckout || isRecommendations || orderId !== null
   const previousView = useRef({ productId: null as string | null, subpage: false })
   const { feedback } = useCart()
   const [deliveryId, setDeliveryId] = useState<string>(demoDeliveryOptions[0].id)
@@ -59,6 +61,7 @@ function App() {
       let titleId = 'product-title'
       if (orderId !== null) titleId = 'order-title'
       else if (catalog.status === 'ready' && isCheckout) titleId = 'checkout-title'
+      else if (catalog.status === 'ready' && isRecommendations) titleId = 'recommendations-title'
       else if (catalog.status === 'ready' && isCart) titleId = 'cart-title'
       document.getElementById(titleId)?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
@@ -76,7 +79,7 @@ function App() {
       document.getElementById('catalogo')?.scrollIntoView()
     }
     previousView.current = { productId, subpage }
-  }, [catalog.status, hash, isCart, isCheckout, orderId, productId, subpage])
+  }, [catalog.status, hash, isCart, isCheckout, isRecommendations, orderId, productId, subpage])
 
   return <>
     <a className="skip-link" href="#contenido" onClick={(event) => {
@@ -116,10 +119,13 @@ function App() {
         orders={localOrderRepository}
       />}
       {orderId !== null && <OrderView key={orderId} id={orderId} orders={localOrderRepository} />}
+      {isRecommendations && catalog.status === 'ready' && <RecommendationView products={catalog.products} />}
       {productId !== null && catalog.status === 'ready' && <ProductDetail
         key={productId}
         product={catalog.products.find((product) => product.id === productId)}
       />}
+      {productId !== null && catalog.status === 'ready' && catalog.products.some(({ id }) => id === productId) &&
+        <RelatedProducts productId={productId} products={catalog.products} />}
       {orderId === null && catalog.status === 'loading' && <p role="status" className="wrap catalog">Cargando catálogo…</p>}
       {orderId === null && catalog.status === 'error' && <section className="wrap catalog">
         <h1 id="product-title" tabIndex={-1}>Catálogo no disponible</h1>

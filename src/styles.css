@@ -140,6 +140,7 @@ h1 em { color: var(--lime); font-style: normal; }
 .checkout-field label { font-weight: 700; }
 .checkout-field input { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid #667764; border-radius: 8px; background: #101713; }
 .checkout-field input[aria-invalid="true"] { border-color: #ffb5a4; }
+.recommendation-select { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid #667764; border-radius: 8px; background: #101713; color-scheme: dark; }
 .checkout-error { color: #ffb5a4; margin-top: .55rem; }
 .checkout-age { margin-top: 1rem; }
 .checkout-age label { display: flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 700; }

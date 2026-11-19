@@ -48,6 +48,7 @@ export function Catalog({ products }: { products: readonly Product[] }) {
         {visible.length} {visible.length === 1 ? 'producto' : 'productos'}
         {visible.length === 0 && ' · Sin coincidencias'}
       </p>
+      <a className="text-link" href="#recomendaciones">Ver recomendaciones por perfil</a>
       {hasFilters && <button type="button" className="text-link" onClick={() => {
         clearSearch()
         setCategory('all')

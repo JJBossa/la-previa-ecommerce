@@ -12,3 +12,5 @@ coverage/
 *.pem
 *.key
 *.local
+/ml/.venv/
+__pycache__/
