@@ -118,6 +118,78 @@ test('valida obligatorios, formatos y edad y conserva los datos al corregir', as
   await expect(amount(page, 'Total final')).toHaveText('$4.380')
 })
 
+test('conserva un pedido de tres categorías aunque cambie el catálogo', async ({ page }) => {
+  const items = [
+    { productId: 'brava-lager', name: 'Brava Lager', quantity: 2, unitPrice: 2190 },
+    { productId: 'quebrada-carmenere', name: 'Quebrada Carménère', quantity: 1, unitPrice: 6490 },
+    { productId: 'onda-tonica', name: 'Onda Tónica Original', quantity: 2, unitPrice: 1190 },
+  ]
+  await page.goto('/#catalogo')
+  for (const item of items) {
+    const add = page.getByRole('button', { name: `Agregar al carrito · ${item.name}`, exact: true })
+    for (let unit = 0; unit < item.quantity; unit++) await add.click()
+  }
+  await page.getByRole('link', { name: /Unidades en el carrito de demostración/ }).click()
+  await page.getByRole('link', { name: 'Ir al checkout' }).click()
+  await page.getByRole('radio', { name: /Despacho local simulado/ }).check()
+  await page.getByLabel('Nombre ficticio').fill('Cliente Demo')
+  await page.getByLabel('Correo ficticio').fill('cliente@example.com')
+  await page.getByLabel('Dirección ficticia').fill('Calle de prueba 123')
+  await page.getByRole('checkbox', { name: /18 años/ }).check()
+  await page.getByRole('button', { name: 'Confirmar compra simulada' }).click()
+
+  const number = page.locator('[data-order-number]')
+  await expect(number).toHaveText(/^LP-[0-9a-f-]{36}$/)
+  const id = await number.innerText()
+  const confirmation = page.url()
+  const readOrder = () => page.evaluate((number) => {
+    return JSON.parse(localStorage.getItem(`la-previa:pedido:v1:${number}`)!)
+  }, id)
+  const original = await readOrder()
+  expect(original).toEqual({
+    version: 1, id, createdAt: expect.any(String), status: 'confirmado', simulated: true, items,
+    delivery: { id: 'despacho', name: 'Despacho local simulado', estimate: 'Entrega en 60–120 minutos', cost: 2990 },
+    subtotal: 13250, total: 16240,
+  })
+  expect(original.items.map(({ quantity, unitPrice }: typeof items[number]) => quantity * unitPrice))
+    .toEqual([4380, 6490, 2380])
+
+  // Sirve solo a esta prueba una revisión del catálogo incluido en el bundle de producción.
+  await page.route('**/assets/*.js', async (route) => {
+    const response = await route.fetch()
+    const bundle = await response.text()
+    const updated = bundle.replace(
+      /(Brava Lager)([^{}]*?\bprice["']?\s*:\s*)2190\b/,
+      (_match, name, fields) => `${name} Edición 2${fields}9990`,
+    )
+    await route.fulfill({ response, body: updated })
+  })
+  await page.reload()
+  await expect(number).toHaveText(id)
+  expect(await readOrder()).toEqual(original)
+  const lines = page.getByRole('list', { name: 'Productos del pedido' }).getByRole('listitem')
+  await expect(lines).toHaveCount(items.length)
+  const clp = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' })
+  for (const [index, item] of items.entries()) {
+    await expect(lines.nth(index).getByText(item.name, { exact: true })).toBeVisible()
+    await expect(lines.nth(index)).toContainText(`${item.quantity} × ${clp.format(item.unitPrice)}`)
+  }
+  await expect(amount(page, 'Subtotal de productos')).toHaveText('$13.250')
+  await expect(amount(page, 'Costo de entrega')).toHaveText('$2.990')
+  await expect(amount(page, 'Total final')).toHaveText('$16.240')
+  await expect(page.getByText('Confirmado', { exact: true })).toBeVisible()
+  await expect(page.getByText('Despacho local simulado', { exact: true })).toBeVisible()
+  await expect(page.getByText('Entrega en 60–120 minutos', { exact: true })).toBeVisible()
+
+  await page.getByRole('link', { name: 'Volver al catálogo' }).click()
+  const changed = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Brava Lager Edición 2' }) })
+  await expect(changed.getByText('$9.990', { exact: true })).toBeVisible()
+  await page.goBack()
+  await expect(page).toHaveURL(confirmation)
+  await expect(number).toHaveText(id)
+  await expect(amount(page, 'Total final')).toHaveText('$16.240')
+})
+
 test('checkout directo con carrito vacío bloquea la compra y conduce al catálogo', async ({ page }) => {
   await page.goto('/#checkout')
   await expect(page.getByRole('heading', { name: 'Checkout no disponible' })).toBeVisible()
@@ -157,10 +229,16 @@ test('si falla el guardado se conservan el carrito y el formulario', async ({ pa
 test('el logotipo oficial se carga en encabezado y pie', async ({ page }, info) => {
   await page.goto('/')
   for (const landmark of ['banner', 'contentinfo'] as const) {
-    const logo = page.getByRole(landmark).getByRole('img', { name: 'LA PREVIA BOTILLERÍA' })
+    const region = page.getByRole(landmark)
+    const logo = region.getByRole('img', { name: 'LA PREVIA BOTILLERÍA' })
     await expect(logo).toBeVisible()
     await expect(logo).toHaveJSProperty('naturalWidth', 1280)
+    await expect(logo).toHaveJSProperty('naturalHeight', 1280)
+    const box = await logo.boundingBox()
+    expect(box?.width).toBe(box?.height)
+    await region.screenshot({ path: info.outputPath(landmark === 'banner' ? 'encabezado.png' : 'pie.png') })
   }
+  await page.evaluate(() => window.scrollTo(0, 0))
   await verifyWidth(page)
   await page.screenshot({ path: info.outputPath('logotipo.png') })
 })
