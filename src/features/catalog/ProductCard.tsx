@@ -1,3 +1,4 @@
+import { AddProduct } from '../cart/AddProduct'
 import { ProductImage } from './ProductImage'
 import { categories, formatPrice, stockLabel, type Product } from './products'
 
@@ -22,5 +23,6 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </div>
     </a>
+    <div className="product-card-actions"><AddProduct product={product} inCatalog /></div>
   </article>
 }
