@@ -19,23 +19,22 @@ a, button, input { outline-offset: 4px; }
 button { cursor: pointer; }
 .wrap { width: min(100% - 2rem, 1240px); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 5; top: .5rem; left: .5rem; translate: 0 -180%; background: var(--lime); color: #121a0c; padding: .75rem; }
+.skip-link:not(:focus) { opacity: 0; pointer-events: none; }
 .skip-link:focus { translate: 0; }
 .age-banner { min-height: 38px; padding-block: .5rem; background: #d3ff61; color: #1c2811; font-size: .875rem; font-weight: 700; }
 .site-header { background: #121a15; border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; min-height: 76px; padding-block: .5rem; }
 .header-actions { display: flex; align-items: center; gap: clamp(.65rem, 2vw, 1.5rem); }
 .cart-count { display: flex; align-items: center; gap: .35rem; color: var(--lime); font-variant-numeric: tabular-nums; font-weight: 800; }
-.brand { flex: none; font-weight: 950; font-size: 1.25rem; line-height: 1; letter-spacing: -.055em; }
-.brand small { display: block; margin-top: .28rem; font-size: .65rem; letter-spacing: .15em; color: var(--muted); }
-.brand-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 10px; background: var(--lime); color: #1c2811; }
-.brand-dot { color: var(--lime); }
+.brand { position: relative; display: block; flex: none; width: 7.5rem; height: 6.25rem; overflow: hidden; isolation: isolate; border-radius: 10px; background: var(--lime); }
+.brand img { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: 10.5rem; height: auto; max-width: none; mix-blend-mode: multiply; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #dce4dc; font-size: .94rem; }
 nav a:hover { color: var(--lime); }
 .hero { margin-block: clamp(1rem, 4vw, 3rem); overflow: hidden; border: 1px solid #344539; border-radius: 22px; background: #17271c; }
 .hero-copy { padding: clamp(1.4rem, 5vw, 4rem); }
 .eyebrow { display: flex; align-items: center; gap: .55rem; color: var(--lime); font-size: .875rem; letter-spacing: .12em; font-weight: 800; }
 .eyebrow span { width: 1.1rem; height: 2px; background: currentColor; }
-h1, h2, h3, .brand { font-family: system-ui, sans-serif; }
+h1, h2, h3 { font-family: system-ui, sans-serif; }
 h1 { margin-block: 1rem; font-size: clamp(2.45rem, 6.25vw, 5rem); line-height: .99; font-weight: 900; letter-spacing: -.078em; }
 h1 em { color: var(--lime); font-style: normal; }
 .hero h1 em { white-space: nowrap; }
@@ -134,8 +133,24 @@ h1 em { color: var(--lime); font-style: normal; }
 .cart-totals dd { white-space: nowrap; font-weight: 800; }
 .cart-total { border-top: 1px solid var(--line); padding-top: .7rem; font-size: 1.125rem; font-weight: 900; }
 .cart-total dd { color: var(--lime); }
+.checkout-cta { width: 100%; text-align: center; }
+.checkout-cta:disabled { opacity: .7; cursor: wait; }
+.checkout-fields { min-width: 0; }
+.checkout-field { display: grid; gap: .35rem; margin-top: .9rem; }
+.checkout-field label { font-weight: 700; }
+.checkout-field input { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid #667764; border-radius: 8px; background: #101713; }
+.checkout-field input[aria-invalid="true"] { border-color: #ffb5a4; }
+.checkout-error { color: #ffb5a4; margin-top: .55rem; }
+.checkout-age { margin-top: 1rem; }
+.checkout-age label { display: flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 700; }
+.checkout-age input { flex: none; width: 1rem; height: 1rem; accent-color: var(--lime); }
+.checkout-items { margin-top: .9rem; }
+.checkout-items li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .8rem; border-bottom: 1px solid var(--line); padding-block: .65rem; }
+.checkout-items li span { color: var(--muted); }
+.order-panel { max-width: 48rem; margin-top: 1rem; overflow-wrap: anywhere; }
+.order-notice { color: var(--lime); font-weight: 700; }
+.order-facts { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.4rem; color: var(--muted); font-size: .9rem; }
-.site-footer .brand { color: #f3f6f1; }
 .hero-visual { background-image: url("/images/previa.jpg"); }
 
 @media (max-width: 639px) {

@@ -1,11 +1,10 @@
-import { Beer, ShoppingBag } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import { useCart } from '../features/cart/CartProvider'
 import { countUnits } from '../features/cart/cart'
 
 export function Brand() {
-  return <a className="brand inline-flex items-center gap-2.5" href="#inicio">
-    <span className="brand-icon"><Beer size={21} aria-hidden="true" /></span>
-    <span>LA PREVIA<span className="brand-dot">.</span><small>BOTILLERÍA</small></span>
+  return <a className="brand" href="#inicio">
+    <img src={`${import.meta.env.BASE_URL}images/la-previa-logo.png`} alt="LA PREVIA BOTILLERÍA" width={1280} height={1280} />
   </a>
 }
 

@@ -4,14 +4,18 @@ import { CircleAlert } from 'lucide-react'
 import { Brand, Header } from './components/Header'
 import { demoCatalog } from './data/demoCatalog'
 import { demoDeliveryOptions } from './data/demoDelivery'
+import { localOrderRepository } from './data/localOrderRepository'
 import { CartProvider, useCart } from './features/cart/CartProvider'
 import { CartView } from './features/cart/CartView'
 import { Catalog } from './features/catalog/Catalog'
 import { ProductDetail } from './features/catalog/ProductDetail'
 import type { Product } from './features/catalog/products'
+import { CheckoutView } from './features/checkout/CheckoutView'
+import { OrderView } from './features/checkout/OrderView'
 import './styles.css'
 
 const productPrefix = '#producto/'
+const orderPrefix = '#pedido/'
 
 function subscribeToHashChange(listener: () => void) {
   window.addEventListener('hashchange', listener)
@@ -31,7 +35,10 @@ function App() {
   const hash = useSyncExternalStore(subscribeToHashChange, readHash)
   const productId = hash.startsWith(productPrefix) ? hash.slice(productPrefix.length) : null
   const isCart = hash === '#carrito'
-  const previousView = useRef({ productId: null as string | null, isCart: false })
+  const isCheckout = hash === '#checkout'
+  const orderId = hash.startsWith(orderPrefix) ? hash.slice(orderPrefix.length) : null
+  const subpage = productId !== null || isCart || isCheckout || orderId !== null
+  const previousView = useRef({ productId: null as string | null, subpage: false })
   const { feedback } = useCart()
   const [deliveryId, setDeliveryId] = useState<string>(demoDeliveryOptions[0].id)
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' })
@@ -47,12 +54,15 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (catalog.status === 'loading') return
-    if (productId !== null || isCart) {
-      const titleId = isCart && catalog.status === 'ready' ? 'cart-title' : 'product-title'
+    if (catalog.status === 'loading' && orderId === null) return
+    if (subpage) {
+      let titleId = 'product-title'
+      if (orderId !== null) titleId = 'order-title'
+      else if (catalog.status === 'ready' && isCheckout) titleId = 'checkout-title'
+      else if (catalog.status === 'ready' && isCart) titleId = 'cart-title'
       document.getElementById(titleId)?.focus({ preventScroll: true })
       window.scrollTo(0, 0)
-    } else if (previousView.current.productId !== null || previousView.current.isCart) {
+    } else if (previousView.current.subpage) {
       if (hash === '#inicio') {
         document.getElementById('hero-title')?.focus({ preventScroll: true })
         window.scrollTo(0, 0)
@@ -65,8 +75,8 @@ function App() {
     } else if (hash === '#catalogo') {
       document.getElementById('catalogo')?.scrollIntoView()
     }
-    previousView.current = { productId, isCart }
-  }, [catalog.status, hash, isCart, productId])
+    previousView.current = { productId, subpage }
+  }, [catalog.status, hash, isCart, isCheckout, orderId, productId, subpage])
 
   return <>
     <a className="skip-link" href="#contenido" onClick={(event) => {
@@ -79,7 +89,7 @@ function App() {
     </div>
     <Header isCart={isCart} />
     <main id="contenido" tabIndex={-1}>
-      <div hidden={productId !== null || isCart}>
+      <div hidden={subpage}>
         <section className="wrap hero grid lg:grid-cols-2" aria-labelledby="hero-title">
           <div className="hero-copy flex flex-col items-start justify-center">
             <p className="eyebrow"><span /> BOTILLERÍA CHILENA</p>
@@ -91,7 +101,7 @@ function App() {
         </section>
         {catalog.status === 'ready' && <Catalog products={catalog.products} />}
       </div>
-      <p className="sr-only" role="status" hidden={productId !== null || isCart}>
+      <p className="sr-only" role="status" hidden={subpage}>
         {feedback && <span key={feedback.revision}>{feedback.text}</span>}
       </p>
       {isCart && catalog.status === 'ready' && <CartView
@@ -99,12 +109,19 @@ function App() {
         deliveryId={deliveryId}
         onDeliveryChange={setDeliveryId}
       />}
+      {isCheckout && catalog.status === 'ready' && <CheckoutView
+        products={catalog.products}
+        deliveryId={deliveryId}
+        onDeliveryChange={setDeliveryId}
+        orders={localOrderRepository}
+      />}
+      {orderId !== null && <OrderView key={orderId} id={orderId} orders={localOrderRepository} />}
       {productId !== null && catalog.status === 'ready' && <ProductDetail
         key={productId}
         product={catalog.products.find((product) => product.id === productId)}
       />}
-      {catalog.status === 'loading' && <p role="status" className="wrap catalog">Cargando catálogo…</p>}
-      {catalog.status === 'error' && <section className="wrap catalog">
+      {orderId === null && catalog.status === 'loading' && <p role="status" className="wrap catalog">Cargando catálogo…</p>}
+      {orderId === null && catalog.status === 'error' && <section className="wrap catalog">
         <h1 id="product-title" tabIndex={-1}>Catálogo no disponible</h1>
         <p role="alert">No pudimos cargar los productos de demostración. Recarga la página para reintentar.</p>
       </section>}
@@ -113,6 +130,7 @@ function App() {
       <div className="wrap flex flex-wrap items-center justify-between gap-5">
         <Brand />
         <p>Proyecto académico. Productos y precios ficticios.</p>
+        <a className="text-link" href="#pedido/">Consultar pedido</a>
       </div>
     </footer>
   </>

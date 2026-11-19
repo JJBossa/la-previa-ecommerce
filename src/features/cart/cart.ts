@@ -7,6 +7,13 @@ export interface CartLine {
 
 export type Cart = readonly CartLine[]
 
+export function resolveCartItems(cart: Cart, products: readonly Product[]) {
+  return cart.flatMap((line) => {
+    const product = products.find((item) => item.id === line.productId)
+    return product ? [{ product, quantity: line.quantity, unitPrice: product.price }] : []
+  })
+}
+
 export function countUnits(cart: Cart) {
   return cart.reduce((total, line) => total + line.quantity, 0)
 }
