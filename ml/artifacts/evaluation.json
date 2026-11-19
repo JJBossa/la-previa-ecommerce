@@ -1,0 +1,160 @@
+{
+  "seed": 42,
+  "scikitLearn": "1.7.2",
+  "synthetic": true,
+  "supervised": {
+    "trainingRows": 1350,
+    "testRows": 450,
+    "classes": [
+      "cervezas",
+      "destilados",
+      "sin-alcohol",
+      "vinos"
+    ],
+    "trainingSupport": {
+      "cervezas": 312,
+      "destilados": 445,
+      "sin-alcohol": 237,
+      "vinos": 356
+    },
+    "testSupport": {
+      "cervezas": 104,
+      "destilados": 148,
+      "sin-alcohol": 79,
+      "vinos": 119
+    },
+    "accuracy": 0.7,
+    "macroF1": 0.674521,
+    "baselineAccuracy": 0.328889,
+    "confusionMatrix": [
+      [
+        70,
+        16,
+        10,
+        8
+      ],
+      [
+        7,
+        125,
+        4,
+        12
+      ],
+      [
+        11,
+        16,
+        37,
+        15
+      ],
+      [
+        13,
+        13,
+        10,
+        83
+      ]
+    ]
+  },
+  "clustering": {
+    "candidateScores": [
+      {
+        "k": 2,
+        "silhouette": 0.679063,
+        "sizes": [
+          6,
+          8
+        ],
+        "eligible": true
+      },
+      {
+        "k": 3,
+        "silhouette": 0.712589,
+        "sizes": [
+          3,
+          3,
+          8
+        ],
+        "eligible": true
+      },
+      {
+        "k": 4,
+        "silhouette": 0.865129,
+        "sizes": [
+          3,
+          3,
+          4,
+          4
+        ],
+        "eligible": true
+      },
+      {
+        "k": 5,
+        "silhouette": 0.796809,
+        "sizes": [
+          1,
+          2,
+          3,
+          4,
+          4
+        ],
+        "eligible": false
+      }
+    ],
+    "selectedK": 4,
+    "silhouette": 0.865129,
+    "groups": [
+      {
+        "group": 0,
+        "productIds": [
+          "onda-tonica",
+          "onda-ginger",
+          "onda-pomelo",
+          "onda-limon"
+        ],
+        "categoryCounts": {
+          "sin-alcohol": 4
+        },
+        "averagePriceClp": 1215.0,
+        "averageVolumeMl": 350.0
+      },
+      {
+        "group": 1,
+        "productIds": [
+          "altoclaro-pisco",
+          "altoclaro-gin",
+          "altoclaro-ron"
+        ],
+        "categoryCounts": {
+          "destilados": 3
+        },
+        "averagePriceClp": 10990.0,
+        "averageVolumeMl": 733.33
+      },
+      {
+        "group": 2,
+        "productIds": [
+          "quebrada-carmenere",
+          "quebrada-sauvignon",
+          "quebrada-rosado"
+        ],
+        "categoryCounts": {
+          "vinos": 3
+        },
+        "averagePriceClp": 6223.33,
+        "averageVolumeMl": 750.0
+      },
+      {
+        "group": 3,
+        "productIds": [
+          "brava-lager",
+          "brava-ipa",
+          "brava-stout",
+          "brava-ambar"
+        ],
+        "categoryCounts": {
+          "cervezas": 4
+        },
+        "averagePriceClp": 2465.0,
+        "averageVolumeMl": 473.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "seed": 42,
+  "profiles": [
+    {
+      "id": "malta-tostada",
+      "label": "Malta tostada",
+      "preferences": {
+        "budgetClp": 4000,
+        "fruit": 1,
+        "roast": 5,
+        "freshness": 3,
+        "mixing": 1,
+        "packaging": "lata"
+      },
+      "predictedCategory": "cervezas",
+      "probabilities": {
+        "cervezas": 0.843621,
+        "destilados": 0.036242,
+        "sin-alcohol": 0.072216,
+        "vinos": 0.047921
+      },
+      "productIds": [
+        "brava-lager",
+        "brava-ambar",
+        "brava-ipa",
+        "brava-stout",
+        "onda-limon",
+        "onda-pomelo",
+        "onda-tonica",
+        "onda-ginger"
+      ]
+    },
+    {
+      "id": "frutal-en-botella",
+      "label": "Frutal en botella",
+      "preferences": {
+        "budgetClp": 8500,
+        "fruit": 5,
+        "roast": 1,
+        "freshness": 2,
+        "mixing": 1,
+        "packaging": "botella"
+      },
+      "predictedCategory": "vinos",
+      "probabilities": {
+        "cervezas": 0.037659,
+        "destilados": 0.069082,
+        "sin-alcohol": 0.055816,
+        "vinos": 0.837442
+      },
+      "productIds": [
+        "quebrada-rosado",
+        "quebrada-sauvignon",
+        "quebrada-carmenere",
+        "onda-limon",
+        "onda-pomelo",
+        "onda-tonica",
+        "onda-ginger",
+        "brava-lager",
+        "brava-ambar",
+        "brava-ipa",
+        "brava-stout"
+      ]
+    }
+  ],
+  "clusters": {
+    "k": 4,
+    "products": {
+      "onda-tonica": {
+        "group": 0,
+        "relatedProductIds": [
+          "onda-limon",
+          "onda-pomelo",
+          "onda-ginger"
+        ]
+      },
+      "onda-ginger": {
+        "group": 0,
+        "relatedProductIds": [
+          "onda-limon",
+          "onda-pomelo",
+          "onda-tonica"
+        ]
+      },
+      "onda-pomelo": {
+        "group": 0,
+        "relatedProductIds": [
+          "onda-limon",
+          "onda-tonica",
+          "onda-ginger"
+        ]
+      },
+      "onda-limon": {
+        "group": 0,
+        "relatedProductIds": [
+          "onda-pomelo",
+          "onda-tonica",
+          "onda-ginger"
+        ]
+      },
+      "altoclaro-pisco": {
+        "group": 1,
+        "relatedProductIds": [
+          "altoclaro-ron",
+          "altoclaro-gin"
+        ]
+      },
+      "altoclaro-gin": {
+        "group": 1,
+        "relatedProductIds": [
+          "altoclaro-ron",
+          "altoclaro-pisco"
+        ]
+      },
+      "altoclaro-ron": {
+        "group": 1,
+        "relatedProductIds": [
+          "altoclaro-pisco",
+          "altoclaro-gin"
+        ]
+      },
+      "quebrada-carmenere": {
+        "group": 2,
+        "relatedProductIds": [
+          "quebrada-sauvignon",
+          "quebrada-rosado"
+        ]
+      },
+      "quebrada-sauvignon": {
+        "group": 2,
+        "relatedProductIds": [
+          "quebrada-rosado",
+          "quebrada-carmenere"
+        ]
+      },
+      "quebrada-rosado": {
+        "group": 2,
+        "relatedProductIds": [
+          "quebrada-sauvignon",
+          "quebrada-carmenere"
+        ]
+      },
+      "brava-lager": {
+        "group": 3,
+        "relatedProductIds": [
+          "brava-ambar",
+          "brava-ipa",
+          "brava-stout"
+        ]
+      },
+      "brava-ipa": {
+        "group": 3,
+        "relatedProductIds": [
+          "brava-ambar",
+          "brava-lager",
+          "brava-stout"
+        ]
+      },
+      "brava-stout": {
+        "group": 3,
+        "relatedProductIds": [
+          "brava-ipa",
+          "brava-ambar",
+          "brava-lager"
+        ]
+      },
+      "brava-ambar": {
+        "group": 3,
+        "relatedProductIds": [
+          "brava-ipa",
+          "brava-lager",
+          "brava-stout"
+        ]
+      }
+    }
+  }
+}

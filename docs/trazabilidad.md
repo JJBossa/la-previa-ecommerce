@@ -36,7 +36,7 @@ La pauta permite un negocio real o ficticio. La adaptación de cupos, reservas o
 
 | Requisito | Evidencia disponible y siguiente verificación | Estado |
 | --- | --- | --- |
-| Diagrama de componentes utilizados, incluyendo interfaz, lógica, datos, recomendación y alojamiento. Explicar almacenamiento de catálogo y conservación del pedido. | [README](../README.md) documenta React/Vite, JSON local, carrito en memoria y el adaptador local de pedidos. Faltan el diagrama final y los modelos. | Parcial |
+| Diagrama de componentes utilizados, incluyendo interfaz, lógica, datos, recomendación y alojamiento. Explicar almacenamiento de catálogo y conservación del pedido. | [README](../README.md) documenta React/Vite, JSON local, carrito en memoria y el adaptador local de pedidos. La [guía de ML](../ml/README.md) describe los modelos y su integración por JSON. Falta el diagrama final. | Parcial |
 | Demostración mediante enlace o entorno local reproducible, operativo el 9 de diciembre. Identificar como propuesta cualquier alojamiento futuro. | Instrucciones locales en [README](../README.md) y ejecución de producción con Playwright. Falta validar la versión final de entrega. Un dominio, hosting o suscripción de IA de pago son opcionales. | Parcial |
 | Si se usa persistencia local, limitarla a datos ficticios, declarar su alcance y recuperar el pedido al recargar. | [README](../README.md) documenta los límites por origen y navegador. La suite de checkout verifica el registro sin datos personales y la recuperación íntegra tras recargar. | Implementado y verificado |
 | Dos piezas de campaña, una para atraer y otra para orientar. Especificar público, mensaje, llamada a la acción, destino concreto y recorrido hasta producto o categoría. | Faltan ambas piezas y los recorridos comprobados. Publicar en una red social real es opcional. | Pendiente |
@@ -49,12 +49,12 @@ La pauta permite un negocio real o ficticio. La adaptación de cupos, reservas o
 
 ## Aprendizaje automático y uso crítico de IA · p. 5
 
-| Requisito | Evidencia que falta | Estado |
+| Requisito | Evidencia disponible y siguiente verificación | Estado |
 | --- | --- | --- |
-| Ejecutar un componente supervisado y otro de agrupamiento no supervisado. Entender y documentar sus entradas y salidas. | Ambos modelos ejecutables y explicables por el equipo, con sus resultados verificables. | Pendiente |
-| Identificar los datos sintéticos, describir cómo se generaron y conservarlos en la entrega. | Dataset, método de generación y alcance didáctico. Los resultados sintéticos no validan preferencias de clientes reales. | Pendiente |
-| Vincular resultados con los identificadores del catálogo, consumir las salidas y actualizar recomendaciones para dos perfiles o preferencias. Respetar la disponibilidad. | Existen IDs en [products.json](../src/data/products.json). Falta demostrar la integración, los dos perfiles, el cambio de resultados y el manejo de agotados. Si se usa notebook, entregar salidas exportadas y pasos para regenerarlas. | Pendiente |
-| Bitácora de al menos cinco intervenciones de IA, con fecha, herramienta, objetivo o prompt, resultado, decisión y prueba. Incluir una salida modificada y otra descartada, evidencia de la corrección y responsable de revisión. | La [bitácora](bitacora-ia.md) registra la etapa 4. Falta completar el conjunto de intervenciones, fuentes, evidencias y revisión por el equipo. | Parcial |
+| Ejecutar un componente supervisado y otro de agrupamiento no supervisado. Entender y documentar sus entradas y salidas. | [Guía](../ml/README.md), [entrenamiento](../ml/train.py) y [evaluación](../ml/artifacts/evaluation.json). Random Forest obtuvo exactitud 0,70 y F1 macro 0,674521. K-Means eligió cuatro grupos con silueta 0,865129. Una prueba reentrena ambos modelos y compara los resultados. Queda la explicación del equipo durante la defensa. | Implementado y verificado |
+| Identificar los datos sintéticos, describir cómo se generaron y conservarlos en la entrega. | El [generador](../ml/generate_data.py) y el [CSV](../ml/data/preferences.csv) conservan el proceso y las 1.800 observaciones ficticias. La guía declara sus límites didácticos. Falta incorporar los archivos al ZIP final. | Implementado y verificado |
+| Vincular resultados con los identificadores del catálogo, consumir las salidas y actualizar recomendaciones para dos perfiles o preferencias. Respetar la disponibilidad. | [Exportación](../src/data/recommendations.json) consumida por React. [Pruebas de Chrome](../tests/recommendations.spec.ts) verifican perfiles distintos, grupos, disponibilidad, enlaces y ajuste en 390 y 1366 px. | Implementado y verificado |
+| Bitácora de al menos cinco intervenciones de IA, con fecha, herramienta, objetivo o prompt, resultado, decisión y prueba. Incluir una salida modificada y otra descartada, evidencia de la corrección y responsable de revisión. | La [bitácora](bitacora-ia.md) registra checkout y recomendaciones. Falta completar las demás intervenciones, sus fuentes, evidencias y revisión por el equipo. | Parcial |
 
 ## Adopción y verificación final · p. 6
 
@@ -65,7 +65,7 @@ La pauta permite un negocio real o ficticio. La adaptación de cupos, reservas o
 | Promediar primero los dos ítems por usuario y luego los resultados de cada una de las siete dimensiones. Interpretar una fortaleza y dos dificultades con las observaciones. | Falta tabla de promedios e interpretación descriptiva. Los tres casos no se generalizan ni requieren contrastes de significancia o una encuesta de 20 personas. | Pendiente |
 | Implementar dos correcciones derivadas de tareas, comentarios o A/B y comprobarlas. | Faltan, para cada corrección, la captura anterior, el cambio, la captura posterior y la comprobación del resultado. | Pendiente |
 | Repetir una compra normal y otra con error de formulario. Verificar totales y disponibilidad, recargar el pedido y repetir en móvil. | Suites de tienda, carrito y checkout verifican el flujo completo y los errores en 390 y 1366 px. Se verificó la recuperación al recargar. | Implementado y verificado |
-| Verificar destinos de campaña, ayuda y políticas. Ejecutar ambos modelos y cotejar las salidas con la tienda. | Faltan las superficies y sus comprobaciones. | Pendiente |
+| Verificar destinos de campaña, ayuda y políticas. Ejecutar ambos modelos y cotejar las salidas con la tienda. | Se ejecutaron ambos modelos y Playwright cotejó sus salidas con las tarjetas y fichas. Faltan las superficies de campaña, ayuda y políticas y sus comprobaciones. | Parcial |
 | Probar el acceso desde otro equipo o siguiendo el LEEME. Conservar lista con caso, resultado esperado, obtenido y estado final. | [README](../README.md), suites reproducibles y registro de esta etapa. Falta la verificación final del paquete y el registro de todos los casos. Una captura o un video sirven como respaldo del sitio ejecutable. | Parcial |
 
 ## Entrega, demostración y evaluación · pp. 1, 7–8
@@ -73,7 +73,7 @@ La pauta permite un negocio real o ficticio. La adaptación de cupos, reservas o
 | Requisito | Evidencia disponible y entregable final | Estado |
 | --- | --- | --- |
 | Trabajo en equipo de tres integrantes y tienda con compra ficticia completa, sin cobros reales. Entrega del sitio ejecutable y evidencias antes de presentar el miércoles 9 de diciembre de 2026. | Prototipo con compra ficticia completa y recuperación del pedido. Faltan documentar la organización del equipo y preparar la versión final para el ambiente de aprendizaje. La pauta no exige un informe extenso. | Parcial |
-| `PROYECTO_ECOMMERCE_APELLIDOS.ZIP` con fuente o exportación editable, catálogo, datos, modelos o notebook, salidas y LEEME de ejecución con datos de prueba. | Código, catálogo, instrucciones y datos ficticios de checkout en el README. Faltan modelos, salidas y empaquetado. Incluir enlace e instrucciones de acceso si existe. Para plataformas sin exportación, mantener acceso editable de revisión y entregar datos y configuración. | Parcial |
+| `PROYECTO_ECOMMERCE_APELLIDOS.ZIP` con fuente o exportación editable, catálogo, datos, modelos o notebook, salidas y LEEME de ejecución con datos de prueba. | Código, catálogo, instrucciones, datos ficticios de checkout, scripts de los modelos y salidas disponibles. Falta empaquetar e incluir enlace e instrucciones de acceso si existe. Para plataformas sin exportación, mantener acceso editable de revisión y entregar datos y configuración. | Parcial |
 | `PRESENTACION_ECOMMERCE_APELLIDOS.PPTX` de hasta 10 diapositivas. | Falta cubrir negocio, arquitectura, decisiones visuales, recorrido, marketing y operación, modelos, validación, correcciones y conclusión. | Pendiente |
 | Carpeta `EVIDENCIAS_ECOMMERCE_APELLIDOS` dentro del ZIP. | Hay pruebas funcionales parciales y capturas. Integrar paleta y contrastes, A/B, cuestionario y respuestas anónimas, siete promedios, dos correcciones, pruebas funcionales completas, bitácora de IA y fuentes. | Parcial |
 | Demostración funcional de hasta 15 minutos por equipo y defensa individual. La versión mostrada debe coincidir con la entregada y funcionar sin botones o enlaces pendientes. | Falta ensayar y realizar la presentación, demostrar el flujo completo y responder preguntas individuales. | Pendiente |
@@ -89,10 +89,11 @@ Las suites de [tienda](../tests/storefront.spec.ts), [carrito](../tests/cart.spe
 | Caso | Resultado esperado | Resultado obtenido | Estado |
 | --- | --- | --- | --- |
 | Compilación de producción | TypeScript y Vite generan `dist/`. | `npm test` completó la comprobación de tipos y la compilación local con Vite. | Aprobado |
-| Pruebas unitarias | Reglas de carrito y totales, validación del checkout, copia de importes y recuperación de pedidos. | 14 de 14 casos aprobados, incluidos cuatro nuevos de pedido. | Aprobado |
-| Pruebas en Chrome | Compra completa y consulta del pedido a 390 y 1366 px con teclado, sin desbordamiento y con el total actualizado. | 34 de 34 casos aprobados, 17 por resolución. El nuevo pedido de cerveza, vino y tónica conservó sus líneas y totales tras recargar con otro nombre y precio para la cerveza en el catálogo. El subtotal fue $13.250, el despacho $2.990 y el total $16.240. Las capturas de encabezado y pie muestran el logotipo completo en ambos anchos. | Aprobado |
+| Pruebas unitarias | Reglas de carrito, totales, pedidos y filtrado de recomendaciones. | 15 de 15 aprobadas. | Aprobado |
+| Pruebas de ML | Regenerar dataset, entrenar ambos modelos y comprobar las salidas, métricas e IDs. | 3 de 3 aprobadas con Python 3.13 y scikit-learn 1.7.2. | Aprobado |
+| Pruebas en Chrome | Compra completa y recomendaciones a 390 y 1366 px. | 38 de 38 aprobadas, 19 por resolución. Incluyen las regresiones F01–F08 y cuatro casos de perfiles y agrupamiento en ambos anchos. Capturas en `test-results/`. | Aprobado |
 | GitHub Actions | Los eventos push y pull request ejecutan la compilación y las pruebas con Chrome disponible. | `actionlint` 1.7.12 validó el workflow en la revisión anterior. En GitHub, la ejecución del PR `44464100422` registró `startup_failure` sin crear trabajos ni logs. GitHub también rechazó el reintento directo de la ejecución anterior `44463839168`. | Pendiente de ejecución alojada satisfactoria |
-| Adopción e integraciones pendientes | Evidencias de usuarios, campañas y modelos. | Fuera del alcance de esta revisión. | Pendiente |
+| Adopción e integraciones pendientes | Evidencias de usuarios y campañas. | Fuera del alcance de esta revisión. | Pendiente |
 
 ## Diagnóstico de GitHub Actions
 
