@@ -38,6 +38,9 @@ async function contrast(text: Locator, surface: Locator) {
 
 test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ page }, info) => {
   await page.goto('/')
+  await expect(page.getByRole('banner').getByRole('link', { name: /LA PREVIA/ })).toBeVisible()
+  await expect(page.getByText('Cervezas, vinos, destilados y opciones sin alcohol para compartir en tu próxima junta.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver catálogo' })).toHaveAttribute('href', '#catalogo')
   await expect(page.getByRole('heading', { level: 1, name: /Toda junta\s+parte en La Previa/ })).toBeVisible()
   await expect(results(page)).toHaveText(allResults)
   await expect(page.getByText('Catálogo de demostración. Productos, precios y stock ficticios.')).toBeVisible()

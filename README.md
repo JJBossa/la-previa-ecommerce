@@ -24,9 +24,11 @@ npm run preview
 
 ## Pruebas
 
-Con Google Chrome instalado, ejecuta `npm test`. El comando compila el proyecto, sirve `dist/` en el puerto local 4173 y cierra el servidor al terminar. Deja ese puerto disponible para las pruebas.
+Ejecuta `npm run test:unit` para comprobar las reglas del carrito y los totales sin abrir un navegador. Con Google Chrome instalado, ejecuta `npm test` para compilar el proyecto y correr también las pruebas de extremo a extremo. Estas sirven `dist/` en el puerto 4173 y cierran el servidor al terminar. Si ya compilaste, puedes repetirlas con `npm run test:e2e`.
 
 Playwright ejecuta los mismos recorridos a 390 y 1366 píxeles. Las pruebas cubren catálogo, fichas, teclado, contraste, stock, edición de cantidades, eliminación, vaciado, cambio de modalidad de entrega y totales. La [matriz de trazabilidad](docs/trazabilidad.md) registra las verificaciones de esta etapa.
+
+GitHub Actions ejecuta `npm ci`, comprueba Google Chrome y corre `npm test` con Node.js 22 en cada push y pull request. El [workflow](.github/workflows/ci.yml) instala el navegador si falta en el entorno.
 
 ## Arquitectura
 
@@ -52,7 +54,7 @@ src/
     totals.ts             Cálculos independientes de React en CLP enteros
   main.tsx                 Carga del catálogo y navegación por fragmentos
   styles.css               Tailwind y estilos del sitio
-tests/                     Pruebas de catálogo, accesibilidad y carrito
+tests/                     Pruebas de extremo a extremo y unitarias
 docs/trazabilidad.md       Matriz de evaluación y verificación
 ```
 
@@ -68,6 +70,8 @@ Los importes se calculan como enteros en pesos chilenos. Para modificar el costo
 
 ## Etapas siguientes
 
-1. Contrastar la trazabilidad de F01 a F08 con la pauta oficial del docente.
-2. Incorporar el catálogo desde Excel y desarrollar, en etapas separadas, checkout, simulación de pagos y persistencia de pedidos ficticios.
-3. Integrar los dos modelos de recomendación en Python y scikit-learn con datos de demostración.
+La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
+
+1. Completar F07 y F08 con checkout, pago de prueba y recuperación de pedidos ficticios.
+2. Incorporar el catálogo desde Excel y preparar las evidencias de operación y validación con usuarios.
+3. Integrar los componentes de recomendación supervisado y de agrupamiento no supervisado en Python y scikit-learn con datos de demostración.

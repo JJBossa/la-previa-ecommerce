@@ -1,0 +1,26 @@
+name: Compilación y pruebas
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Comprobar Google Chrome para Playwright
+        run: |
+          if ! command -v google-chrome >/dev/null; then
+            npx playwright install --with-deps chrome
+          fi
+          google-chrome --version
+      - name: Compilar y ejecutar pruebas
+        run: npm test
