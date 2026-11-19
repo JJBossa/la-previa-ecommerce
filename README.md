@@ -1,6 +1,6 @@
 # La Previa
 
-Tienda académica para una botillería chilena. Incluye portada, aviso de mayoría de edad, un catálogo de 12 productos ficticios, fichas individuales y un carrito de demostración en memoria.
+Tienda académica para una botillería chilena. Incluye portada, aviso de mayoría de edad, un catálogo de 12 productos ficticios, fichas individuales y un carrito de demostración con cálculo de totales.
 
 ## Ejecutar en local
 
@@ -26,7 +26,7 @@ npm run preview
 
 Con Google Chrome instalado, ejecuta `npm test`. El comando compila el proyecto, sirve `dist/` en el puerto local 4173 y cierra el servidor al terminar. Deja ese puerto disponible para las pruebas.
 
-Playwright ejecuta los mismos recorridos a 390 y 1366 píxeles. Comprueba el ancho del contenido, las columnas de la grilla, tres contrastes de texto, la navegación por teclado, la búsqueda y los filtros, las 12 fichas, los estados de disponibilidad y el límite del carrito.
+Playwright ejecuta los mismos recorridos a 390 y 1366 píxeles. Las pruebas cubren catálogo, fichas, teclado, contraste, stock, edición de cantidades, eliminación, vaciado, cambio de modalidad de entrega y totales. La [matriz de trazabilidad](docs/trazabilidad.md) registra las verificaciones de esta etapa.
 
 ## Arquitectura
 
@@ -37,6 +37,7 @@ src/
   data/
     products.json          Catálogo ficticio editable
     demoCatalog.ts         Adaptador JSON con validación de datos e IDs
+    demoDelivery.ts        Modalidades ficticias con costos y plazos
   features/catalog/
     products.ts            Contrato de catálogo, búsqueda y formato CLP
     Catalog.tsx            Búsqueda, filtros y resultados
@@ -44,21 +45,29 @@ src/
     ProductDetail.tsx      Ficha, disponibilidad y acción de agregar
     ProductImage.tsx       Imagen compartida entre ficha y tarjeta
   features/cart/
-    cart.ts                Reglas de stock y actualización de líneas
+    AddProduct.tsx         Acción compartida por tarjetas y fichas
+    cart.ts                Reglas de stock y operaciones sobre el carrito
     CartProvider.tsx       Estado de carrito compartido en memoria
+    CartView.tsx           Líneas editables, opciones de entrega y resumen
+    totals.ts             Cálculos independientes de React en CLP enteros
   main.tsx                 Carga del catálogo y navegación por fragmentos
   styles.css               Tailwind y estilos del sitio
-tests/storefront.spec.ts   Pruebas de navegación y compra simulada
+tests/                     Pruebas de catálogo, accesibilidad y carrito
+docs/trazabilidad.md       Matriz de evaluación y verificación
 ```
 
 Las fichas tienen enlaces directos como `/#producto/brava-lager`. Al volver desde una ficha se conservan la búsqueda y el filtro de la sesión, y se restaura el foco en la tarjeta si sigue visible.
 
 `CatalogRepository.list()` define la lectura asíncrona del catálogo. Un adaptador HTTP futuro podrá implementar ese contrato y resolver sus propias URLs de imágenes. El adaptador de demostración lee el JSON local y rechaza registros con identificadores duplicados, campos obligatorios inválidos o precios y existencias fuera de rango.
 
-El catálogo separa la habilitación del producto (`available`) de las existencias (`stock`). Un producto habilitado con cero unidades se muestra agotado. Un producto fuera de oferta permanece visible con su estado y no se puede agregar, aunque tenga unidades registradas. El carrito agrupa las unidades por identificador y aplica la regla de stock a cada actualización. Sus datos se reinician al recargar.
+El catálogo separa la habilitación del producto (`available`) de las existencias (`stock`). Un producto habilitado con cero unidades se muestra agotado. Un producto fuera de oferta permanece visible con su estado y queda inhabilitado para el carrito.
+
+El carrito se abre en `/#carrito`. Agrupa las unidades por identificador y valida cada operación contra el catálogo cargado. Para editar una cantidad, escribe un entero de 1 al stock disponible y confirma con **Actualizar** o Enter. Un intento inválido conserva la cantidad confirmada y los importes. El retiro es la modalidad inicial. El carrito y la modalidad elegida se conservan durante la navegación y se reinician al recargar.
+
+Los importes se calculan como enteros en pesos chilenos. Para modificar el costo fijo o el plazo ficticio, edita `src/data/demoDelivery.ts`. Una integración comercial deberá calcular y validar precios, inventario y entrega en el servidor.
 
 ## Etapas siguientes
 
-1. Completar F05 con la vista del carrito, edición de cantidades y eliminación de productos.
+1. Contrastar la trazabilidad de F01 a F08 con la pauta oficial del docente.
 2. Incorporar el catálogo desde Excel y desarrollar, en etapas separadas, checkout, simulación de pagos y persistencia de pedidos ficticios.
 3. Integrar los dos modelos de recomendación en Python y scikit-learn con datos de demostración.
