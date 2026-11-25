@@ -2,7 +2,7 @@
 
 ## Antes de invitar
 
-1. Consigue las **14 afirmaciones y los anclajes de escala originales de Evaluación 2**. El equipo comprueba su correspondencia con las siete dimensiones en el [cuestionario](../validacion/cuestionario-tam-utaut.md) y adapta únicamente el nombre a La Previa. Haz esto antes de aplicar las sesiones para que el cuestionario siga a la tarea en las tres.
+1. Revisa el [cuestionario](../validacion/cuestionario-tam-utaut.md) con las doce afirmaciones recuperadas y los anclajes de Evaluación 2. Antes de invitar a participantes, recupera y coteja los originales de ED1 y ED2 o registra la aprobación expresa de ambas propuestas y su procedencia. Prepara una única versión para aplicar después de la compra en las tres sesiones.
 2. Define quién facilita, quién registra y quién consolida. Invita a tres personas adultas, voluntarias y externas al equipo. Prepara un navegador limpio por participante, una sola compilación y una tarjeta de datos ficticios. Verifica que ambas variantes y el checkout estén operativos.
 3. Prepara copias en blanco del [registro A/B](../validacion/prueba-ab.md) y de la [guía con registro funcional](../validacion/guia-de-sesion.md). Usa solo U01, U02 y U03. Conserva el commit, el dispositivo, el ancho y el medio de interacción.
 

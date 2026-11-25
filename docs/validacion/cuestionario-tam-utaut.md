@@ -1,31 +1,40 @@
 # Cuestionario TAM y UTAUT
 
-**Pendiente de las 14 afirmaciones originales de la Evaluación 2.** No aparecieron en el repositorio, su historial, los adjuntos ni los documentos locales revisados. Esta estructura se completa antes de aplicarla.
+**Estado.** Doce afirmaciones recuperadas y adaptadas. ED1 y ED2 son propuestas pendientes de aprobación. El PDF disponible no las contenía completas. Antes de aplicar el cuestionario, el equipo debe recuperar y cotejar su redacción original o documentar la aprobación expresa de las propuestas y conservar su procedencia.
 
-1. Dejar constancia del documento de origen, su versión y la correspondencia entre el ítem original y su dimensión.
-2. Trasladar las 14 afirmaciones exactas, dos por dimensión. Adaptar el nombre de la tienda a «La Previa», conservando el sentido, la polaridad y los anclajes de respuesta de Evaluación 2. Si una afirmación requiere codificación inversa, anotarlo antes de calcular y conservar además la respuesta original.
-3. Aplicar después del pedido ficticio e indicar que se responde según la experiencia recién realizada. Usar una sola respuesta entera en la escala **1, 2, 3, 4 o 5** por afirmación. Incorporar aquí los anclajes originales antes de aplicar. Registrar únicamente el código U01, U02 o U03.
-4. Guardar la versión aplicada y sus respuestas codificadas en las evidencias académicas. Para calcular, usar [la plantilla de resultados](resultados-tam-utaut.xlsx).
+**Fuente.** Formulario de la Evaluación 2 «Evaluación de usabilidad y adopción tecnológica – Librería Labraña», según las afirmaciones y los anclajes recuperados y facilitados por el equipo. La columna «Procedencia» identifica las doce afirmaciones recuperadas y adaptadas a La Previa. Los códigos corresponden a la plantilla de este proyecto.
 
-**Fuente y versión de Evaluación 2** —
+## Aplicación y escala
 
-**Anclajes originales de la escala 1 a 5** —
+Después del pedido ficticio, indica que se responda según la experiencia recién realizada. Registra únicamente U01, U02 o U03 y una respuesta entera por afirmación.
 
-| Ítem | Dimensión | Referencia al original | Afirmación adaptada pendiente |
+| Valor | Respuesta |
+| --- | --- |
+| 1 | Totalmente en desacuerdo. |
+| 2 | En desacuerdo. |
+| 3 | Ni de acuerdo ni en desacuerdo. |
+| 4 | De acuerdo. |
+| 5 | Totalmente de acuerdo. |
+
+## Afirmaciones
+
+| Código | Dimensión | Procedencia | Afirmación |
 | --- | --- | --- | --- |
-| UP1 | Utilidad percibida | | |
-| UP2 | Utilidad percibida | | |
-| FU1 | Facilidad de uso | | |
-| FU2 | Facilidad de uso | | |
-| ED1 | Expectativa de desempeño | | |
-| ED2 | Expectativa de desempeño | | |
-| EE1 | Expectativa de esfuerzo | | |
-| EE2 | Expectativa de esfuerzo | | |
-| IS1 | Influencia social | | |
-| IS2 | Influencia social | | |
-| CF1 | Condiciones facilitadoras | | |
-| CF2 | Condiciones facilitadoras | | |
-| IU1 | Intención de uso | | |
-| IU2 | Intención de uso | | |
+| UP1 | Utilidad percibida | Evaluación 2, recuperada y adaptada | La tienda online me resultó útil para encontrar información sobre el producto solicitado. |
+| UP2 | Utilidad percibida | Evaluación 2, recuperada y adaptada | La información presentada en la página me ayudó a evaluar si consideraría comprar el producto. |
+| FU1 | Facilidad de uso | Evaluación 2, recuperada y adaptada | Me resultó fácil encontrar el buscador de productos en la página. |
+| FU2 | Facilidad de uso | Evaluación 2, recuperada y adaptada | La organización de la página me permitió identificar fácilmente las funciones e información que necesitaba. |
+| ED1 | Expectativa de desempeño | **Propuesta pendiente de aprobación** | Utilizar La Previa me permitiría encontrar los productos que necesito de manera más rápida. |
+| ED2 | Expectativa de desempeño | **Propuesta pendiente de aprobación** | Utilizar La Previa facilitaría la realización de una compra en comparación con buscar los productos directamente en una tienda física. |
+| EE1 | Expectativa de esfuerzo | Evaluación 2, recuperada y adaptada | Aprender a navegar por La Previa me requirió poco esfuerzo. |
+| EE2 | Expectativa de esfuerzo | Evaluación 2, recuperada y adaptada | Me resultó sencillo comprender la información presentada en la ficha del producto. |
+| IS1 | Influencia social | Evaluación 2, recuperada y adaptada | La recomendación de personas cercanas aumentaría mi disposición a utilizar La Previa. |
+| IS2 | Influencia social | Evaluación 2, recuperada y adaptada | Las opiniones de personas en quienes confío influirían en mi decisión de comprar en La Previa. |
+| CF1 | Condiciones facilitadoras | Evaluación 2, recuperada y adaptada | Conté con un dispositivo y una conexión a internet adecuados para utilizar La Previa. |
+| CF2 | Condiciones facilitadoras | Evaluación 2, recuperada y adaptada | Conté con las instrucciones y recursos necesarios para realizar la actividad sin ayuda externa. |
+| IU1 | Intención de uso | Evaluación 2, recuperada y adaptada | Consideraría volver a utilizar La Previa para buscar productos en el futuro. |
+| IU2 | Intención de uso | Evaluación 2, recuperada y adaptada | Estaría dispuesto a realizar una compra en La Previa. |
 
-En la hoja, registra valores de 1 a 5 en las celdas de entrada. Si el cuestionario original requiere invertir algún ítem, conserva las respuestas originales en la evidencia y registra en la hoja el valor de puntuación correspondiente, documentando la transformación. Cada promedio individual aparece con ambos ítems válidos. El promedio general aparece al tener los tres promedios individuales. Las celdas vacías reflejan datos pendientes.
+## Registro y cálculo
+
+Guarda la versión aplicada y las respuestas codificadas. Usa la [plantilla de resultados](resultados-tam-utaut.xlsx) para registrar los valores de 1 a 5. Cada promedio individual requiere los dos ítems válidos de su dimensión. Cada uno de los siete promedios generales requiere los tres promedios individuales. Una respuesta omitida queda vacía.

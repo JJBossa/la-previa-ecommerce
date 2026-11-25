@@ -25,13 +25,13 @@ El script genera el LEEME en la raíz, ordena las capturas y registra el commit.
 | `01-paleta-contrastes` | Justificación de paleta, contraste medido y capturas de portada a ambos anchos. | Actualizar capturas si las correcciones cambian la versión mostrada. |
 | `02-prueba-ab` | Protocolo, registro vacío y capturas técnicas de A y B. | Seis intentos reales y decisión basada en lo observado. |
 | `03-validacion-funcional` | Guion y registro funcional, compra normal, errores y pedido recuperado. | Tres recorridos de personas voluntarias y sus notas codificadas. |
-| `04-cuestionario-respuestas` | Estructura original del proyecto con 14 espacios. | Afirmaciones y anclajes de Evaluación 2, instrumento aplicado y respuestas anónimas. |
+| `04-cuestionario-respuestas` | Doce afirmaciones recuperadas de Evaluación 2, dos propuestas identificadas como pendientes y anclajes de 1 a 5. | Cerrar ED1 y ED2, aplicar el instrumento y adjuntar respuestas anónimas. |
 | `05-promedios-tam-utaut` | Plantilla Excel vacía con cálculos. | Siete medias e interpretación de una fortaleza y dos dificultades. |
 | `06-correcciones` | Plantilla de dos cambios. | Hallazgo, capturas anterior y posterior, cambio y comprobación de cada caso. |
 | `07-modelos-ia` | Evaluación reproducible, perfiles, vecinos y capturas de ambos modelos. | Ensayar la explicación de entradas, salidas y límites. |
 | `08-pruebas-tecnicas` | Registro de casos, resultados, capturas técnicas, campañas, ayuda y postventa. | Repetir la lista de verificación sobre la versión que se entregará. |
 | `09-bitacora-ia` | Intervenciones, commits y pruebas. | Confirmar responsables de revisión y completar la comprobación colectiva. |
-| `10-fuentes` | Inventario, arquitectura, seguridad, contexto comercial y marketing. | Añadir caso de clase, fuente de Evaluación 2 y procedencia de recursos sin confirmar. |
+| `10-fuentes` | Inventario, referencia del formulario de Evaluación 2, arquitectura, seguridad, contexto comercial y marketing. | Añadir el caso de clase y la procedencia de recursos sin confirmar. |
 
 ## Cierre
 
