@@ -41,6 +41,7 @@ h1 em { color: var(--lime); font-style: normal; }
 .hero-description { max-width: 35ch; color: #c9d8c9; font-size: 1.06rem; line-height: 1.55; }
 .primary { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; margin-top: 1.6rem; border-radius: 10px; padding: .75rem 1.15rem; min-height: 46px; font-weight: 800; color: #17230e; background: var(--lime); }
 .primary:hover, .filters button[aria-pressed="true"]:hover { background: #e4ff9c; }
+.primary[data-catalog-cta="B"]:not(:hover) { background-color: #ffdb8a; }
 .hero-visual { min-height: clamp(200px, 46vw, 330px); background: radial-gradient(ellipse at 45% 65%, #58a554, #173b24 55%, #102516 90%); background-position: center; background-size: cover; }
 .catalog { scroll-margin-top: 1rem; padding-block: .75rem 4rem; }
 .catalog h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 850; letter-spacing: -.055em; line-height: 1.1; }
@@ -152,6 +153,10 @@ h1 em { color: var(--lime); font-style: normal; }
 .order-notice { color: var(--lime); font-weight: 700; }
 .order-facts { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.4rem; color: var(--muted); font-size: .9rem; }
+.ab-control { margin-top: 1rem; border-top: 1px solid var(--line); }
+.ab-control legend { padding-right: .6rem; font-weight: 750; }
+.ab-control label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; margin-right: 1rem; cursor: pointer; }
+.ab-control input { accent-color: var(--lime); }
 .footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.25rem; }
 .footer-demo { margin-top: .45rem; }
 .footer-business h2, .business-panel h3, .delivery-business h3, .after-sales-proposal { font-size: 1rem; font-weight: 750; }

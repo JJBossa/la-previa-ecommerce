@@ -55,6 +55,8 @@ function App() {
   const subpage = productId !== null || isCart || isCheckout || isRecommendations || orderId !== null || Boolean(OperationView)
   const previousView = useRef({ productId: null as string | null, subpage: false })
   const { feedback } = useCart()
+  const showAbControl = new URLSearchParams(window.location.search).get('evaluacion') === 'ab'
+  const [catalogCtaVersion, setCatalogCtaVersion] = useState<'A' | 'B'>('A')
   const [deliveryId, setDeliveryId] = useState<string>(demoDeliveryOptions[0].id)
   const [catalog, setCatalog] = useState<CatalogState>({ status: 'loading' })
 
@@ -112,7 +114,9 @@ function App() {
             <p className="eyebrow"><span /> BOTILLERÍA CHILENA</p>
             <h1 id="hero-title" tabIndex={-1}>Toda junta<br />parte en <em>La Previa.</em></h1>
             <p className="hero-description">Cervezas, vinos, destilados y opciones sin alcohol para compartir en tu próxima junta.</p>
-            <a className="primary" href="#catalogo">Ver catálogo</a>
+            <a className="primary" href="#catalogo" data-catalog-cta={showAbControl ? catalogCtaVersion : undefined}>
+              Ver catálogo
+            </a>
           </div>
           <div className="hero-visual" aria-hidden="true" />
         </section>
@@ -166,6 +170,13 @@ function App() {
             aria-current={route.hash === hash ? 'page' : undefined}>{route.label}</a>)}
         </nav>
       </div>
+      {showAbControl && !subpage && <fieldset className="wrap ab-control">
+        <legend>Evaluación A/B</legend>
+        <label><input type="radio" name="catalog-cta-version" checked={catalogCtaVersion === 'A'}
+          onChange={() => setCatalogCtaVersion('A')} /> Versión A</label>
+        <label><input type="radio" name="catalog-cta-version" checked={catalogCtaVersion === 'B'}
+          onChange={() => setCatalogCtaVersion('B')} /> Versión B</label>
+      </fieldset>}
     </footer>
   </>
 }
