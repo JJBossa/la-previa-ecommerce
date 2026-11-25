@@ -98,8 +98,17 @@ Los datos comerciales reales se mantienen en [business.ts](src/data/business.ts)
 
 Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [operación y las fuentes oficiales](docs/operacion-comercial.md) y la [estrategia de campañas](docs/marketing.md). La suite [operations.spec.ts](tests/operations.spec.ts) verifica navegación, datos comerciales y enlaces, ambas modalidades hasta la recuperación del pedido, registro local y destinos de campañas. Deja capturas a 390 y 1366 px bajo `test-results/`.
 
+## Validación con usuarios
+
+La [guía de sesión](docs/validacion/guia-de-sesion.md) prepara las tareas para U01, U02 y U03. Para ensayar el [protocolo A/B](docs/validacion/prueba-ab.md), abre `/?evaluacion=ab` y busca «Evaluación A/B» en el pie de la portada. Ambas versiones muestran **Ver catálogo** con fondo blanco y texto verde oscuro. El borde interior mide 1 px en A y 4 px en B. Sin el parámetro se muestra la variante habitual y el selector está ausente.
+
+Antes de aplicar el [cuestionario TAM/UTAUT](docs/validacion/cuestionario-tam-utaut.md), incorpora las 14 afirmaciones originales de Evaluación 2, con sus anclajes de respuesta. La [plantilla Excel](docs/validacion/resultados-tam-utaut.xlsx) calcula los promedios de las siete dimensiones con datos válidos. Usa los registros de las sesiones para [documentar dos correcciones](docs/validacion/correcciones.md) y contrastar las [decisiones visuales](docs/validacion/neuromarketing.md). Las sesiones y las correcciones derivadas siguen pendientes.
+
+`npm test` verifica ambas variantes y el recorrido de compra a 390 y 1366 px. Las capturas del navegador quedan en `test-results/`. Las copias de trabajo de los instrumentos se guardan en `docs/validacion/resultados-locales/`, fuera de Git.
+
 ## Etapas siguientes
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
 
-1. Incorporar el catálogo desde Excel y preparar las evidencias de operación y validación con usuarios.
+1. Recuperar el cuestionario original, realizar las sesiones y reunir las evidencias para dos correcciones y la entrega.
+2. Incorporar el catálogo desde Excel cuando se disponga del catálogo comercial.

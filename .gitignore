@@ -5,6 +5,7 @@ playwright-report/
 playwright/.cache/
 coverage/
 /docs/referencias/*.pdf
+/docs/validacion/resultados-locales/
 .env
 .env.*
 !.env.example
