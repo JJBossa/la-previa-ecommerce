@@ -15,7 +15,7 @@ test('agrega desde catálogo y ficha, agrupa repetidos y calcula F06 en ambos mo
   await expect(cartLink(page)).toContainText('demostración: 1')
   await expect(page.getByText('En el carrito: 1', { exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Brava Lager', exact: true }).click()
-  await page.getByRole('button', { name: 'Agregar al carrito' }).click()
+  await page.getByRole('button', { name: 'Agregar al carrito', exact: true }).click()
   await expect(cartLink(page)).toContainText('demostración: 2')
   await cartLink(page).click()
 

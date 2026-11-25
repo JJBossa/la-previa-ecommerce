@@ -152,6 +152,60 @@ h1 em { color: var(--lime); font-style: normal; }
 .order-notice { color: var(--lime); font-weight: 700; }
 .order-facts { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.4rem; color: var(--muted); font-size: .9rem; }
+.footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.25rem; }
+.footer-demo { margin-top: .45rem; }
+.footer-business h2, .business-panel h3, .delivery-business h3, .after-sales-proposal { font-size: 1rem; font-weight: 750; }
+.business-links { display: flex; flex-wrap: wrap; column-gap: .9rem; }
+.business-links-stacked { display: grid; justify-items: start; }
+.business-panel { margin-top: 1.65rem; display: grid; gap: 1rem; }
+.business-hours { display: grid; gap: .45rem; margin-block: .45rem; }
+.business-hours dt { color: var(--muted); }
+.delivery-business { display: grid; justify-items: start; gap: .45rem; }
+.after-sales-proposal { margin-top: .9rem; }
+.operation-nav { display: flex; flex-wrap: wrap; column-gap: 1rem; }
+.operation-nav [aria-current="page"] { color: #f3f6f1; }
+.operations-page { overflow-wrap: anywhere; }
+.operations-intro, .operations-copy { max-width: 76ch; }
+.operations-options, .operations-help, .campaigns { display: grid; gap: 1.15rem; margin-top: 1.65rem; }
+.operations-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid var(--line); border-radius: 14px; background: #19231c; }
+.operations-panel h2 { margin-bottom: .45rem; }
+.operations-icon { color: var(--lime); margin-bottom: .65rem; }
+.operations-facts { border-block: 1px solid var(--line); margin-block: 1rem; }
+.operations-facts > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; padding-block: .55rem; }
+.operations-facts dt { color: var(--muted); }
+.operations-facts dd { font-weight: 750; }
+.operations-copy > section { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.operations-copy p, .operations-list li { margin-top: .55rem; }
+.operations-list { list-style: disc; padding-left: 1.35rem; }
+.operations-faq h2 { margin-bottom: .7rem; }
+.operations-faq details { border-top: 1px solid var(--line); padding: .65rem 0; }
+.operations-faq details:last-child { border-bottom: 1px solid var(--line); }
+.operations-faq summary { cursor: pointer; font-weight: 700; min-height: 44px; align-content: center; }
+.operations-faq details p { color: var(--muted); padding-bottom: .4rem; }
+.checkout-field textarea, .checkout-field .operations-select { width: 100%; min-height: 44px; padding: .65rem .7rem; border: 1px solid #667764; border-radius: 8px; background-color: #101713; color-scheme: dark; }
+.checkout-field textarea { resize: vertical; }
+.checkout-field .operations-select { appearance: none; padding-right: 2rem; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right 17px center, right 12px center; background-size: 5px 5px; background-repeat: no-repeat; }
+.operations-panel :is(select, textarea)[aria-invalid="true"] { border-color: #ffb4ab; }
+.inquiry-status:not(:empty) { margin-top: 1rem; border-inline-start: 3px solid var(--lime); padding-inline-start: .8rem; }
+.inquiry-status strong { color: var(--lime); }
+.campaign-piece { display: grid; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #17251a; }
+.campaign-content { padding: clamp(1.1rem, 4vw, 2.8rem); }
+.campaign-content h2 { font-size: clamp(2rem, 4.5vw, 4.15rem); line-height: 1; letter-spacing: -.055em; margin-block: .9rem .7rem; }
+.campaign-content > p { max-width: 45ch; color: var(--muted); }
+.campaign-content .campaign-note { margin-top: .85rem; font-size: .875rem; }
+.campaign-art { min-height: clamp(180px, 40vw, 330px); }
+.campaign-orientation { background: #202c23; }
+.campaign-orientation .product-art { min-height: 220px; }
+.campaign-orientation .product-art img { width: min(72%, 290px); height: auto; }
+@media (min-width: 850px) {
+  .operations-options, .operations-help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .business-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .operations-help { align-items: start; }
+  .campaign-piece { grid-template-columns: 1.06fr .94fr; }
+}
+@media (forced-colors: active) {
+  .checkout-field .operations-select { appearance: auto; }
+}
 .hero-visual { background-image: url("/images/previa.jpg"); }
 
 @media (max-width: 639px) {

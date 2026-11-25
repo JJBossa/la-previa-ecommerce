@@ -87,6 +87,17 @@ La [bitácora de IA](docs/bitacora-ia.md) registra las decisiones y verificacion
 
 El catálogo enlaza a **Ver recomendaciones por perfil**, donde se pueden alternar dos preferencias ficticias. Las fichas ofrecen productos relacionados del mismo grupo. Ambos recorridos filtran activos con stock y enlazan a las fichas del catálogo. La [guía de aprendizaje automático](ml/README.md) explica cómo regenerar el dataset, entrenar los modelos y verificar las salidas con Python y scikit-learn. La tienda consume el JSON generado.
 
+## Entrega, ayuda y campañas
+
+- **Entrega y postventa** `/#entrega` está enlazada desde el carrito y el pie de página. Muestra los costos y plazos simulados del checkout, la ubicación de retiro, la cobertura confirmada en Santa Juana y una propuesta de postventa pendiente de aprobación.
+- **Ayuda y contacto** `/#ayuda` presenta los horarios y enlaces del negocio para llamadas, WhatsApp, correo y Google Maps, además del formulario ficticio. Prueba con el motivo `Retiro` y el mensaje `¿Cómo pruebo el retiro de un pedido ficticio?`. El formulario entrega un código local y conserva los campos si falla el almacenamiento.
+- **Condiciones y privacidad** `/#politicas` distingue la administración académica del negocio e informa el alcance de la demostración. Documenta el cambio de vigencia de la reforma de protección de datos al 15 de octubre de 2027 conforme a la Ley 21.855.
+- **Campañas de La Previa** `/#campanas` presenta dos piezas capturables y enlazadas al catálogo y a la ficha de Onda Tónica Original.
+
+Los datos comerciales reales se mantienen en [business.ts](src/data/business.ts). Los montos y plazos de ejemplo se mantienen en [demoDelivery.ts](src/data/demoDelivery.ts). Los pedidos académicos no generan reservas, pagos ni solicitudes al negocio.
+
+Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [operación y las fuentes oficiales](docs/operacion-comercial.md) y la [estrategia de campañas](docs/marketing.md). La suite [operations.spec.ts](tests/operations.spec.ts) verifica navegación, datos comerciales y enlaces, ambas modalidades hasta la recuperación del pedido, registro local y destinos de campañas. Deja capturas a 390 y 1366 px bajo `test-results/`.
+
 ## Etapas siguientes
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.

@@ -63,6 +63,7 @@ export function CartView({ products, deliveryId, onDeliveryChange }: {
       <aside className="cart-summary" aria-labelledby="cart-summary-title">
         <h2 id="cart-summary-title">Resumen del carrito</h2>
         <DeliveryChoices value={delivery.id} onChange={onDeliveryChange} />
+        <a href="#entrega" className="text-link">Ver condiciones de entrega</a>
         <dl className="cart-totals">
           <div><dt>Subtotal de productos</dt><dd>{formatPrice(totals.subtotal)}</dd></div>
           <div><dt>Costo de entrega</dt><dd>{formatPrice(totals.delivery)}</dd></div>
