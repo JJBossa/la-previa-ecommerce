@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { business } from '../../data/business'
 import { demoDeliveryOptions } from '../../data/demoDelivery'
 import { useCart } from '../cart/CartProvider'
 import { DeliveryChoices } from '../cart/DeliveryChoices'
@@ -72,9 +73,13 @@ export function CheckoutView({ products, deliveryId, onDeliveryChange, orders }:
         {hasErrors && <p className="checkout-error" role="alert">Corrige los campos indicados. Los datos ingresados se conservan.</p>}
         {visibleFields.map((key) => <div className="checkout-field" key={key}>
           <label htmlFor={`checkout-${key}`}>{fields[key].label}</label>
+          {key === 'address' && <p id="checkout-address-help" className="product-format">
+            Este despacho simula un pedido dentro de {business.deliveryArea}. Ingresa una dirección inventada. El costo y el plazo son de demostración.
+          </p>}
           <input id={`checkout-${key}`} type={fields[key].type} placeholder={fields[key].placeholder}
             maxLength={fields[key].maxLength} required disabled={saving} value={values[key]}
-            aria-invalid={Boolean(errors[key])} aria-describedby={errors[key] ? `error-${key}` : undefined}
+            aria-invalid={Boolean(errors[key])}
+            aria-describedby={[key === 'address' && 'checkout-address-help', errors[key] && `error-${key}`].filter(Boolean).join(' ') || undefined}
             onChange={(event) => setValues({ ...values, [key]: event.target.value })} />
           {errors[key] && <p className="checkout-error" id={`error-${key}`}>{errors[key]}</p>}
         </div>)}

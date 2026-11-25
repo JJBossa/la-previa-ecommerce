@@ -1,7 +1,9 @@
 import { StrictMode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CircleAlert } from 'lucide-react'
+import { BusinessContact } from './components/BusinessDetails'
 import { Brand, Header } from './components/Header'
+import { business } from './data/business'
 import { demoCatalog } from './data/demoCatalog'
 import { demoDeliveryOptions } from './data/demoDelivery'
 import { localOrderRepository } from './data/localOrderRepository'
@@ -146,9 +148,18 @@ function App() {
       </section>}
     </main>
     <footer className="site-footer">
-      <div className="wrap flex flex-wrap items-center justify-between gap-5">
-        <Brand />
-        <p>Proyecto académico. Productos y precios ficticios.</p>
+      <div className="wrap footer-content">
+        <div>
+          <Brand />
+          <p className="footer-demo">Proyecto académico. Productos, precios y pedidos ficticios.</p>
+        </div>
+        <section className="footer-business" aria-label="Información comercial">
+          <h2>{business.name}</h2>
+          <a className="text-link" href={business.links.maps} aria-label={`Ver ${business.shortAddress} en Google Maps`}>
+            {business.shortAddress}
+          </a>
+          <BusinessContact compact />
+        </section>
         <nav className="operation-nav" aria-label="Información de La Previa">
           <a className="text-link" href="#pedido/">Consultar pedido</a>
           {operationRoutes.map((route) => <a className="text-link" key={route.hash} href={route.hash}

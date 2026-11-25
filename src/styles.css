@@ -152,6 +152,16 @@ h1 em { color: var(--lime); font-style: normal; }
 .order-notice { color: var(--lime); font-weight: 700; }
 .order-facts { margin-top: 1rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.4rem; color: var(--muted); font-size: .9rem; }
+.footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1.25rem; }
+.footer-demo { margin-top: .45rem; }
+.footer-business h2, .business-panel h3, .delivery-business h3, .after-sales-proposal { font-size: 1rem; font-weight: 750; }
+.business-links { display: flex; flex-wrap: wrap; column-gap: .9rem; }
+.business-links-stacked { display: grid; justify-items: start; }
+.business-panel { margin-top: 1.65rem; display: grid; gap: 1rem; }
+.business-hours { display: grid; gap: .45rem; margin-block: .45rem; }
+.business-hours dt { color: var(--muted); }
+.delivery-business { display: grid; justify-items: start; gap: .45rem; }
+.after-sales-proposal { margin-top: .9rem; }
 .operation-nav { display: flex; flex-wrap: wrap; column-gap: 1rem; }
 .operation-nav [aria-current="page"] { color: #f3f6f1; }
 .operations-page { overflow-wrap: anywhere; }
@@ -189,6 +199,7 @@ h1 em { color: var(--lime); font-style: normal; }
 .campaign-orientation .product-art img { width: min(72%, 290px); height: auto; }
 @media (min-width: 850px) {
   .operations-options, .operations-help { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .business-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .operations-help { align-items: start; }
   .campaign-piece { grid-template-columns: 1.06fr .94fr; }
 }

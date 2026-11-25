@@ -1,4 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
+import { BusinessContact, BusinessHours } from '../../components/BusinessDetails'
+import { business } from '../../data/business'
 import { localInquiryRepository } from '../../data/localInquiryRepository'
 import { inquiryTopics, isInquiryTopic, maxInquiryLength, validateInquiry, type InquiryRepository } from './inquiry'
 import { OperationsPage } from './OperationsPage'
@@ -48,7 +50,7 @@ function InquiryForm({ repository }: { repository: InquiryRepository }) {
 
   return <form className="operations-panel" aria-labelledby="inquiry-title" noValidate onSubmit={submit}>
     <h2 id="inquiry-title">Registrar una consulta ficticia</h2>
-    <p className="cart-intro">Escribe una situación inventada. Evita nombres, teléfonos, direcciones y otros datos personales reales.</p>
+    <p className="cart-intro">Escribe una situación inventada. Evita nombres, teléfonos, direcciones y otros datos personales reales. El formulario guarda la consulta solo en este navegador.</p>
     <div className="checkout-field">
       <label htmlFor="inquiry-topic">Motivo</label>
       <select ref={topicField} id="inquiry-topic" className="operations-select" required disabled={saving}
@@ -83,7 +85,24 @@ function InquiryForm({ repository }: { repository: InquiryRepository }) {
 
 export function HelpView() {
   return <OperationsPage title="Ayuda y contacto"
-    intro="Consulta cómo funciona la tienda académica o registra una consulta de prueba en este navegador.">
+    intro="Encuentra los canales del negocio y las respuestas sobre el funcionamiento de la tienda académica.">
+    <section className="operations-panel business-panel" aria-labelledby="business-contact-title">
+      <div>
+        <h2 id="business-contact-title">Contacto comercial</h2>
+        <p>{business.name}</p>
+        <p>{business.address}</p>
+        <a className="text-link" href={business.links.maps}>Ver ubicación en Google Maps</a>
+      </div>
+      <div>
+        <h3>Horario de atención</h3>
+        <BusinessHours />
+      </div>
+      <div>
+        <h3>Canales de contacto</h3>
+        <BusinessContact />
+        <p className="product-format">WhatsApp y el correo se abren en aplicaciones externas. El envío se realiza desde la aplicación que elijas.</p>
+      </div>
+    </section>
     <div className="operations-help">
       <section className="operations-faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Preguntas frecuentes</h2>
@@ -103,7 +122,7 @@ export function HelpView() {
         </details>
         <details>
           <summary>¿Alguien responderá mi consulta?</summary>
-          <p>El formulario guarda un registro en este navegador. La demostración no tiene un canal atendido y no envía mensajes.</p>
+          <p>El formulario es un ejercicio local y no envía mensajes ni genera respuestas. Para una consulta comercial puedes usar WhatsApp o correo desde los enlaces de esta página.</p>
         </details>
       </section>
       <InquiryForm repository={localInquiryRepository} />

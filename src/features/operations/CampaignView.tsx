@@ -7,7 +7,7 @@ export function CampaignView({ products }: { products: readonly Product[] }) {
   const tonic = products.find(({ id }) => id === 'onda-tonica')
 
   return <OperationsPage title="Campañas de La Previa"
-    intro="Dos piezas de demostración dirigidas a personas adultas. Sus enlaces abren el catálogo y la ficha destacada.">
+    intro="Dos piezas académicas para personas adultas. El catálogo y la ficha destacada son de demostración. Estas campañas no ofrecen promociones reales.">
     <div className="campaigns">
       <article className="campaign-piece" aria-label="Campaña A de atracción">
         <div className="campaign-content">

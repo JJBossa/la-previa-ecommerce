@@ -1,6 +1,6 @@
 # Campañas de demostración de La Previa
 
-Las dos piezas se pueden abrir en `/#campanas` y capturar por separado. Usan el logotipo oficial, la fotografía de portada o el envase del catálogo. Las piezas están identificadas como académicas.
+Las dos piezas se pueden abrir en `/#campanas` y capturar por separado. La pieza A usa la fotografía de portada para presentar el surtido. La pieza B destaca la imagen de una tónica ficticia sin alcohol. Ambas usan el logotipo oficial, llevan la indicación de pieza académica y carecen de ofertas comerciales reales.
 
 | Pieza | Público | Mensaje y acción | Destino | Justificación |
 | --- | --- | --- | --- | --- |

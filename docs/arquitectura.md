@@ -33,6 +33,7 @@ React lee el catálogo y la exportación de recomendaciones incluida en la compi
 | Carrito y datos introducidos en el checkout | Memoria de la aplicación. El resumen confirmado omite nombre, correo y dirección. |
 | Pedido | `localStorage`, clave `la-previa:pedido:v1:<id>`. Se puede recuperar por número en el mismo origen y navegador. |
 | Consulta ficticia | `localStorage`, clave `la-previa:consulta:v1:<id>`. Se conserva el tema, texto, fecha e identificador. La tienda informa el registro local y no envía el contenido. |
+| Datos del negocio | [Configuración comercial](../src/data/business.ts) con los datos confirmados por el propietario. WhatsApp y correo enlazan hacia aplicaciones externas, separados del registro de consultas ficticias. |
 
 El proyecto ejecuta el sitio con Vite en local. GitHub aloja el código y los Pull Requests. La configuración de GitHub Actions y el fallo de arranque registrado se describen en la [matriz de trazabilidad](trazabilidad.md#diagnóstico-de-github-actions).
 

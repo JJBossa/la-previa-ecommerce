@@ -1,3 +1,4 @@
+import { business } from '../../data/business'
 import { OperationsPage } from './OperationsPage'
 
 export function PolicyView() {
@@ -6,7 +7,8 @@ export function PolicyView() {
     <div className="operations-copy">
       <section aria-labelledby="demo-owner">
         <h2 id="demo-owner">Responsable de la demostración</h2>
-        <p>El equipo académico del proyecto La Previa mantiene este prototipo. La identidad legal y los datos de contacto de un eventual proveedor comercial están pendientes de definición.</p>
+        <p>El equipo académico del proyecto La Previa mantiene este prototipo. El negocio se identifica con el nombre comercial <strong>{business.name}</strong>. La identificación legal del proveedor en una futura tienda en línea queda pendiente.</p>
+        <a href="#ayuda" className="text-link">Ver información y contacto comercial</a>
       </section>
       <section aria-labelledby="demo-terms">
         <h2 id="demo-terms">Condiciones de compra de prueba</h2>
@@ -26,11 +28,15 @@ export function PolicyView() {
       <section aria-labelledby="reference-laws">
         <h2 id="reference-laws">Marco chileno de referencia</h2>
         <p>Para una tienda real, la Ley 19.496 y el Reglamento de Comercio Electrónico regulan información previa, costo total, despacho y postventa. La Ley 19.925 establece reglas de expendio de alcohol, incluida la restricción de edad.</p>
-        <p>Para el corte académico del 9 de diciembre de 2026, la Ley 19.628 debe leerse con las modificaciones de la Ley 21.719, cuya entrada en vigor está fijada para el 1 de diciembre de 2026 según su disposición transitoria. La implementación comercial requiere revisión jurídica y operativa.</p>
+        <p>La pauta de INACAP recoge la fecha originalmente prevista para la Ley 21.719, el 1 de diciembre de 2026. La Ley 21.855, publicada el 23 de noviembre de 2026, postergó la vigencia de la reforma al <strong>15 de octubre de 2027</strong>.</p>
+        <p>Para la evaluación del 9 de diciembre de 2026 resulta aplicable la Ley 19.628 en su versión vigente a esa fecha, anterior a la reforma de la Ley 21.719.</p>
+        <p>Para preparar una futura operación comercial se recomienda definir la finalidad del tratamiento, pedir solo los datos necesarios, limitar el acceso y la conservación, y prever cómo atender los derechos de las personas. Los procesos comerciales requieren revisión jurídica y operativa.</p>
         <ul className="operations-list">
           <li><a className="text-link" href="https://www.sernac.cl/portal/618/w3-propertyvalue-20982.html">SERNAC · Derechos en comercio electrónico</a></li>
           <li><a className="text-link" href="https://www.bcn.cl/leychile/navegar?idNorma=1165504">BCN · Reglamento de Comercio Electrónico</a></li>
+          <li><a className="text-link" href="https://www.bcn.cl/leychile/navegar?idNorma=141599">BCN · Ley 19.628 sobre protección de la vida privada</a></li>
           <li><a className="text-link" href="https://www.bcn.cl/leychile/navegar?idNorma=1209272">BCN · Ley 21.719 sobre datos personales</a></li>
+          <li><a className="text-link" href="https://www.bcn.cl/leychile/navegar?idNorma=1230520">BCN · Ley 21.855 y nueva fecha de vigencia</a></li>
           <li><a className="text-link" href="https://www.bcn.cl/leychile/navegar?idNorma=220208">BCN · Ley 19.925 sobre bebidas alcohólicas</a></li>
         </ul>
       </section>
