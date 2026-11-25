@@ -80,9 +80,10 @@ test('checkout por teclado, cálculo de entrega y recuperación íntegra del ped
   await page.getByRole('button', { name: 'Buscar pedido' }).click()
   await expect(page).toHaveURL(confirmation)
   await expect(number).toHaveText(id)
+  await page.screenshot({ path: info.outputPath('pedido-recuperado.png'), fullPage: true })
 })
 
-test('valida obligatorios, formatos y edad y conserva los datos al corregir', async ({ page }) => {
+test('valida obligatorios, formatos y edad y conserva los datos al corregir', async ({ page }, info) => {
   await openCheckout(page)
   await page.getByRole('radio', { name: /Despacho local simulado/ }).check()
   const submit = page.getByRole('button', { name: 'Confirmar compra simulada' })
@@ -106,6 +107,7 @@ test('valida obligatorios, formatos y edad y conserva los datos al corregir', as
   await expect(name).toHaveValue('Demo123')
   await expect(email).toHaveValue('sin-arroba')
   await expect(address).toHaveValue('Calle sin número')
+  await page.screenshot({ path: info.outputPath('checkout-validacion.png'), fullPage: true })
 
   await page.getByRole('radio', { name: /Retiro en tienda/ }).check()
   await expect(address).toHaveCount(0)

@@ -110,5 +110,7 @@ Antes de aplicar el [cuestionario TAM/UTAUT](docs/validacion/cuestionario-tam-ut
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
 
+El [LEEME de entrega](docs/entrega/LEEME.md) describe la estructura provisional, las evidencias técnicas y las tareas que faltan para el ZIP y la presentación. El [registro de verificación](docs/entrega/verificacion-tecnica.md) guarda la versión y el resultado de la instalación limpia.
+
 1. Recuperar el cuestionario original, realizar las sesiones y reunir las evidencias para dos correcciones y la entrega.
 2. Incorporar el catálogo desde Excel cuando se disponga del catálogo comercial.
