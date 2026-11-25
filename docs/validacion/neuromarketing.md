@@ -4,17 +4,23 @@ La tienda se dirige a personas adultas que buscan bebidas para una junta, inclui
 
 ## 1. Paleta y legibilidad
 
-El lima de marca `#D3FF61` destaca acciones sobre el fondo oscuro `#101713`. El texto principal `#F3F6F1` prioriza legibilidad. El CTA usa texto oscuro `#17230E` sobre lima. El cambio de relleno para B explora si separar visualmente el CTA del resto de acentos ayuda a encontrarlo. Se observarán elecciones y comentarios de los participantes antes de interpretar el efecto.
+El blanco `#F3F6F1` se usa en texto principal, navegación y enlaces sobre el fondo oscuro `#101713`. El blanco suave `#DCE4DC` se usa en categorías, subtítulos e información complementaria. El lima de marca `#D3FF61` destaca acciones principales, iconos, foco, elementos seleccionados y cifras como el total. El logotipo conserva su tratamiento original.
+
+Los enlaces de texto están subrayados. Al pasar el puntero, el verde aparece en el subrayado y el texto sigue blanco. La navegación indica la página activa con subrayado reforzado e identificación accesible. Las acciones deshabilitadas mantienen el texto legible sobre una superficie verde grisácea `#344539`.
 
 | Uso | Texto | Fondo | Contraste |
 | --- | --- | --- | ---: |
 | Texto principal | `#F3F6F1` | `#101713` | 16,69:1 |
+| Navegación principal | `#F3F6F1` | `#121A15` | 16,27:1 |
 | Acción principal A | `#17230E` | `#D3FF61` | 14,22:1 |
 | Acción principal B | `#17230E` | `#FFDB8A` | 12,28:1 |
 | Aviso de edad | `#1C2811` | `#D3FF61` | 13,41:1 |
-| Texto secundario de producto | `#B6C2B8` | `#19231C` | 8,78:1 |
+| Texto secundario de producto | `#DCE4DC` | `#19231C` | 12,46:1 |
+| Acción deshabilitada | `#DCE4DC` | `#344539` | 7,87:1 |
 
-Relaciones calculadas con la luminancia relativa sRGB. La [suite de tienda](../../tests/storefront.spec.ts) mide el contraste de acciones, del aviso y del texto secundario en Chrome a 390 y 1366 px.
+Relaciones calculadas con la luminancia relativa sRGB. La [suite de tienda](../../tests/storefront.spec.ts) mide el contraste de acciones, aviso, navegación, enlaces y texto secundario en Chrome a 390 y 1366 px.
+
+El ajuste se aplica por igual al contexto visual de A y B. El botón «Ver catálogo» conserva el relleno, el texto, el hover y los contrastes originales en ambas variantes. Como cambia el contexto de la portada, para las sesiones se debe usar una única compilación y registrar su commit. Si ya existieran observaciones de la portada anterior, conviene mantenerlas identificadas por separado.
 
 ## 2. Jerarquía visual
 

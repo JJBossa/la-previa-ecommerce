@@ -89,6 +89,37 @@ test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ pag
   await page.screenshot({ path: info.outputPath('ficha.png') })
 })
 
+test('mantiene el contraste en navegación, enlaces y acción deshabilitada', async ({ page, isMobile }) => {
+  const white = 'rgb(243, 246, 241)'
+  const green = 'rgb(211, 255, 97)'
+  await page.goto('/#producto/brava-stout')
+  const back = page.getByRole('link', { name: 'Volver al catálogo', exact: true })
+  const nav = page.getByRole('navigation', { name: 'Navegación principal' })
+  const catalog = nav.getByRole('link', { name: 'Catálogo', exact: true })
+  const unavailable = page.getByRole('button', { name: 'Agregar al carrito', exact: true })
+  await expect(back).toHaveCSS('color', white)
+  await expect(catalog).toHaveCSS('color', white)
+  expect(await contrast(back, page.locator('html'))).toBeGreaterThanOrEqual(4.5)
+  expect(await contrast(catalog, page.getByRole('banner'))).toBeGreaterThanOrEqual(4.5)
+  await expect(unavailable).toBeDisabled()
+  expect(await contrast(unavailable, unavailable)).toBeGreaterThanOrEqual(4.5)
+  if (!isMobile) {
+    await back.hover()
+    await expect(back).toHaveCSS('color', white)
+    await expect(back).toHaveCSS('text-decoration-color', green)
+  }
+  await page.keyboard.press('Tab')
+  await expect(unavailable).toBeFocused()
+  await expect(unavailable).toHaveCSS('outline-color', green)
+  await expect(unavailable).toHaveCSS('outline-style', 'solid')
+  const cart = nav.getByRole('link', { name: /Unidades en el carrito/ })
+  await cart.press('Enter')
+  await expect(cart).toHaveAttribute('aria-current', 'page')
+  await expect(cart).toHaveCSS('color', white)
+  await expect(cart).toHaveCSS('text-decoration-color', green)
+  await expect(cart).toHaveCSS('text-decoration-line', 'underline')
+})
+
 for (const version of ['A', 'B'] as const) {
   test(`versión ${version} del CTA conserva el acceso y la compra simulada`, async ({ page }, info) => {
     await page.goto('/?evaluacion=ab')
