@@ -2,12 +2,12 @@
 
 ## Qué cambia
 
-| Versión | Relleno en reposo | Texto | Contraste texto/fondo |
-| --- | --- | --- | --- |
-| A, actual | Lima `#D3FF61` | `#17230E` | 14,22:1 |
-| B, alternativa | Ámbar claro `#FFDB8A` | `#17230E` | 12,28:1 |
+| Versión | Grosor del borde interior | Relleno en reposo | Texto y borde | Contraste texto/fondo |
+| --- | --- | --- | --- | --- |
+| A, habitual | 1 px | `#FFFFFF` | `#17230E` | 16,37:1 |
+| B, alternativa | 4 px | `#FFFFFF` | `#17230E` | 16,37:1 |
 
-Las dos versiones usan el mismo texto, tamaño, posición, borde, foco, efecto al pasar el puntero y destino `#catalogo`. El relleno en reposo permite explorar si destacar el enlace con un color distinto del lima de marca facilita encontrar el acceso. La versión habitual de la tienda muestra A.
+Las versiones solo difieren en el grosor del borde interior. Conservan sus dimensiones exteriores, posición, tipografía, foco, efecto al pasar el puntero y destino `#catalogo`. El ejercicio explora si un contorno más marcado facilita encontrar el acceso. El texto conserva 15,01:1 en hover con el fondo `#F3F6F1`. La versión habitual muestra A. Usa únicamente estas variantes en las sesiones y registra el commit de la compilación.
 
 ## Aplicación
 

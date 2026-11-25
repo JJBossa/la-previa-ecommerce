@@ -100,7 +100,7 @@ Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [oper
 
 ## Validación con usuarios
 
-La [guía de sesión](docs/validacion/guia-de-sesion.md) prepara las tareas para U01, U02 y U03. Para ensayar el [protocolo A/B](docs/validacion/prueba-ab.md), abre `/?evaluacion=ab` y busca «Evaluación A/B» en el pie de la portada. A conserva el relleno lima del botón **Ver catálogo** y B usa ámbar claro. Sin el parámetro se muestra la variante habitual y el selector está ausente.
+La [guía de sesión](docs/validacion/guia-de-sesion.md) prepara las tareas para U01, U02 y U03. Para ensayar el [protocolo A/B](docs/validacion/prueba-ab.md), abre `/?evaluacion=ab` y busca «Evaluación A/B» en el pie de la portada. Ambas versiones muestran **Ver catálogo** con fondo blanco y texto verde oscuro. El borde interior mide 1 px en A y 4 px en B. Sin el parámetro se muestra la variante habitual y el selector está ausente.
 
 Antes de aplicar el [cuestionario TAM/UTAUT](docs/validacion/cuestionario-tam-utaut.md), incorpora las 14 afirmaciones originales de Evaluación 2, con sus anclajes de respuesta. La [plantilla Excel](docs/validacion/resultados-tam-utaut.xlsx) calcula los promedios de las siete dimensiones con datos válidos. Usa los registros de las sesiones para [documentar dos correcciones](docs/validacion/correcciones.md) y contrastar las [decisiones visuales](docs/validacion/neuromarketing.md). Las sesiones y las correcciones derivadas siguen pendientes.
 

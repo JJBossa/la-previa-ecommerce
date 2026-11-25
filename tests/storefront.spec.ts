@@ -38,10 +38,13 @@ async function contrast(text: Locator, surface: Locator) {
 
 test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ page }, info) => {
   await page.goto('/')
-  await expect(page.getByRole('banner').getByRole('link', { name: /LA PREVIA/ })).toBeVisible()
+  const logo = page.getByRole('banner').getByRole('link', { name: /LA PREVIA/ })
+  await expect(logo).toBeVisible()
+  await expect(logo).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(logo.getByRole('img')).toHaveCSS('mix-blend-mode', 'normal')
   await expect(page.getByText('Cervezas, vinos, destilados y opciones sin alcohol para compartir en tu próxima junta.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Ver catálogo' })).toHaveAttribute('href', '#catalogo')
-  await expect(page.getByRole('link', { name: 'Ver catálogo' })).toHaveCSS('background-color', 'rgb(211, 255, 97)')
+  await expect(page.getByRole('link', { name: 'Ver catálogo' })).toHaveCSS('background-color', 'rgb(255, 255, 255)')
   await expect(page.getByRole('group', { name: 'Evaluación A/B' })).toHaveCount(0)
   await expect(page.getByRole('heading', { level: 1, name: /Toda junta\s+parte en La Previa/ })).toBeVisible()
   await expect(results(page)).toHaveText(allResults)
@@ -65,6 +68,8 @@ test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ pag
   }
 
   const age = page.locator('.age-banner')
+  await expect(age).toHaveCSS('background-color', 'rgb(23, 39, 28)')
+  await expect(age).toHaveCSS('color', 'rgb(255, 255, 255)')
   const secondary = cards.first().getByText('Lata · 473 ml')
   const heroImage = await page.request.get('/images/previa.jpg')
   expect(heroImage.ok()).toBe(true)
@@ -91,7 +96,7 @@ test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ pag
 
 test('mantiene el contraste en navegación, enlaces y acción deshabilitada', async ({ page, isMobile }) => {
   const white = 'rgb(243, 246, 241)'
-  const green = 'rgb(211, 255, 97)'
+  const accent = 'rgb(255, 255, 255)'
   await page.goto('/#producto/brava-stout')
   const back = page.getByRole('link', { name: 'Volver al catálogo', exact: true })
   const nav = page.getByRole('navigation', { name: 'Navegación principal' })
@@ -106,17 +111,17 @@ test('mantiene el contraste en navegación, enlaces y acción deshabilitada', as
   if (!isMobile) {
     await back.hover()
     await expect(back).toHaveCSS('color', white)
-    await expect(back).toHaveCSS('text-decoration-color', green)
+    await expect(back).toHaveCSS('text-decoration-color', accent)
   }
   await page.keyboard.press('Tab')
   await expect(unavailable).toBeFocused()
-  await expect(unavailable).toHaveCSS('outline-color', green)
+  await expect(unavailable).toHaveCSS('outline-color', accent)
   await expect(unavailable).toHaveCSS('outline-style', 'solid')
   const cart = nav.getByRole('link', { name: /Unidades en el carrito/ })
   await cart.press('Enter')
   await expect(cart).toHaveAttribute('aria-current', 'page')
   await expect(cart).toHaveCSS('color', white)
-  await expect(cart).toHaveCSS('text-decoration-color', green)
+  await expect(cart).toHaveCSS('text-decoration-color', accent)
   await expect(cart).toHaveCSS('text-decoration-line', 'underline')
 })
 
@@ -129,21 +134,24 @@ for (const version of ['A', 'B'] as const) {
     const a = control.getByRole('radio', { name: 'Versión A' })
     const b = control.getByRole('radio', { name: 'Versión B' })
     await expect(a).toBeChecked()
+    const borderWidth = () => action.evaluate((element) => getComputedStyle(element, '::after').borderTopWidth)
+    expect(await borderWidth()).toBe('1px')
     const initialSize = await action.boundingBox()
     expect(initialSize).not.toBeNull()
     await a.press('ArrowRight')
     await expect(b).toBeChecked()
     await expect(b).toBeFocused()
-    await expect(action).toHaveCSS('background-color', 'rgb(255, 219, 138)')
+    expect(await borderWidth()).toBe('4px')
     if (version === 'A') {
       await b.press('ArrowLeft')
       await expect(a).toBeChecked()
-      await expect(action).toHaveCSS('background-color', 'rgb(211, 255, 97)')
+      expect(await borderWidth()).toBe('1px')
     }
     await page.evaluate(() => window.scrollTo(0, 0))
     expect(await action.boundingBox()).toEqual(initialSize)
     await expect(action).toHaveAttribute('href', '#catalogo')
     await expect(action).toHaveCSS('color', 'rgb(23, 35, 14)')
+    await expect(action).toHaveCSS('background-color', 'rgb(255, 255, 255)')
     expect(await contrast(action, action)).toBeGreaterThanOrEqual(4.5)
     await expectNoHorizontalOverflow(page)
     await hero.screenshot({ path: info.outputPath(`portada-${version}.png`) })
@@ -229,7 +237,7 @@ test('navegación por teclado, foco visible y regreso al producto filtrado', asy
   const add = page.getByRole('button', { name: 'Agregar al carrito' })
   await expect(add).toBeFocused()
   await expect(add).toHaveCSS('outline-style', 'solid')
-  await expect(add).toHaveCSS('outline-color', 'rgb(211, 255, 97)')
+  await expect(add).toHaveCSS('outline-color', 'rgb(255, 255, 255)')
   await page.keyboard.press('Enter')
   await expect(page.getByRole('status')).toContainText('1 unidad de Pisco Altoclaro')
 
