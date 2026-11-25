@@ -3,7 +3,7 @@
 ## Versión y entorno
 
 - **Aplicación verificada:** `c41cc0d928c5dc6e298ad812ba64136fe745fc91`, punta del [PR #5](https://github.com/JJBossa/la-previa-ecommerce/pull/5) al iniciar la auditoría. Las capturas se regeneraron desde una exportación limpia de ese commit. La Etapa 8 añade puntos de captura en las pruebas de checkout y recomendaciones. La aplicación, el logotipo, la paleta y los modelos son los mismos.
-- **`main` remoto al iniciar el trabajo:** `9f3d20f368b41f739b0384ef6e9351e80ddf1ae4`. En ese momento el PR #5 seguía abierto.
+- **Base de la rama de entrega:** `849c7f449c6993692b05cbfa563e15441db7acb7`, fusión del PR #5. Al iniciar la auditoría, `main` estaba en `9f3d20f368b41f739b0384ef6e9351e80ddf1ae4`. La punta auditada del PR #5 y el commit de fusión contienen el mismo árbol.
 - **Entorno:** Windows, Node.js 26.13.1, npm 11.20.0, Google Chrome 158.0.8127.37, Python 3.13.17 y scikit-learn 1.7.2. La ejecución de Python usó un entorno virtual nuevo con las dependencias de `ml/requirements.txt`.
 - **Instalación limpia:** `npm ci` terminó e informó 87 paquetes instalados. npm avisó del script de instalación de esbuild en su control `allowScripts`. Las pruebas y el arranque funcionaron con la configuración existente. El navegador Chrome debe estar instalado. El entorno de pruebas necesita libres los puertos que usa Vite.
 
@@ -14,6 +14,7 @@
 | Arranque con el README | Vite sirve la tienda y se puede abrir el catálogo. | Tras `npm ci`, `npm run dev` respondió HTTP 200. Chrome abrió la portada y navegó al catálogo con productos. | Aprobado |
 | Producción | Comprobación TypeScript y compilación de Vite. | `npm test` generó `dist/` y Playwright lo sirvió con Vite Preview. | Aprobado |
 | F01–F04 | Marca y CTA, al menos 12 ítems comprables, búsqueda y ficha con datos, condiciones y acción. | La [suite de tienda](../../tests/storefront.spec.ts) confirmó las 14 fichas, 12 comprables, filtros combinados y mensajes sin coincidencias en ambos anchos. | Aprobado |
+| Carga del catálogo | Mostrar un aviso mientras el catálogo se resuelve y retirarlo al cargar los resultados. | La [prueba de Chrome](../../tests/storefront.spec.ts) observó el aviso visible con rol de estado antes del catálogo y luego verificó su retirada y el recuento de productos a 390 y 1366 px. Se usó la app de producción sin introducir esperas en el sitio. | Aprobado |
 | F05–F06 | Editar, eliminar, restringir por stock y recalcular cada modalidad. | La [suite de carrito](../../tests/cart.spec.ts) verificó montos, invalidez de cantidades y bloqueos. Retiro $0 y despacho simulado $2.990. | Aprobado |
 | Compra completa y F07 | Validar obligatorios, formatos, edad y carrito vacío. Poder corregir sin perder datos. | La [suite de checkout](../../tests/checkout.spec.ts) llegó a confirmación normal y tras corregir el formulario. Las capturas `checkout.png` y `checkout-validacion.png` registran ambos estados. | Aprobado |
 | F08 | Recuperar número, ítems, cantidades, importe, modalidad y estado. | Chrome recuperó el mismo pedido tras recargar y por número. Verificó también que el catálogo modificado no cambia el histórico. Capturas `confirmacion.png` y `pedido-recuperado.png`. | Aprobado |
@@ -23,10 +24,10 @@
 | Integración ML | Cambiar de perfil y mostrar vecinos comprables. | Chrome verificó ambos perfiles y el filtrado por stock. Capturas `perfil-inicial.png`, `perfil-alternativo.png` y `relacionados.png`. | Aprobado |
 | Operación | Abrir ambos CTA de campaña, ayuda, entrega y políticas. Guardar una consulta de prueba solo si el almacenamiento funciona. | Pasaron las [pruebas de operación](../../tests/operations.spec.ts), incluido fallo y reintento del guardado. Capturas de las dos campañas, ayuda, consulta registrada, entrega y políticas en ambos tamaños. | Aprobado |
 | Arquitectura y seguridad | Documentar componentes, límites locales y medidas aplicadas. | El [diagrama](../arquitectura.md) explica datos, alojamiento y los riesgos. Las pruebas verifican validación de compras, guardado sin datos del formulario y recuperación local. | Verificado en el alcance del prototipo |
-| Totales de suites | Compilación, unitarias y navegador desde la copia limpia. | 15 unitarias y 56 de Chrome, 28 por resolución. | Aprobado |
+| Totales de suites | Compilación, unitarias y navegador desde la copia limpia. | 15 unitarias y 58 de Chrome, 29 por resolución. | Aprobado |
 
 ## Evidencias y límites
 
-Los resultados de Playwright y Python son técnicos. Quedan pendientes las sesiones, las correcciones derivadas, la verificación específica del estado transitorio de carga y la repetición del checklist en el paquete definitivo. La ejecución alojada del PR #5 reportó [`startup_failure`](https://github.com/JJBossa/la-previa-ecommerce/actions/runs/45639791010).
+Los resultados de Playwright y Python son técnicos. Quedan pendientes las sesiones, las correcciones derivadas y la repetición del checklist en el paquete definitivo. La ejecución alojada del PR #5 reportó [`startup_failure`](https://github.com/JJBossa/la-previa-ecommerce/actions/runs/45639791010).
 
 La [carpeta provisional](LEEME.md) organiza las capturas y los registros sin incluir sesiones ficticias. Los avisos de consola y resultados de instalación se conservan en los logs locales.

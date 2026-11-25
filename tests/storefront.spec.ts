@@ -36,6 +36,27 @@ async function contrast(text: Locator, surface: Locator) {
   return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)
 }
 
+test('anuncia la carga del catálogo y la sustituye por los resultados', async ({ page }) => {
+  // El catálogo local se resuelve enseguida. Observamos la primera actualización
+  // del DOM desde antes del arranque, sin introducir una espera en la aplicación.
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const loading = Array.from(document.querySelectorAll('[role="status"]'))
+        .find((element) => element.textContent === 'Cargando catálogo…')
+      if (loading?.getClientRects().length && !document.getElementById('catalogo')) {
+        document.documentElement.setAttribute('data-test-catalog-loading-observed', 'true')
+      }
+      if (document.getElementById('catalogo')) observer.disconnect()
+    })
+    observer.observe(document, { childList: true, subtree: true })
+  })
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-test-catalog-loading-observed', 'true')
+  await expect(page.getByRole('heading', { name: 'Explora el catálogo' })).toBeVisible()
+  await expect(results(page)).toHaveText(allResults)
+  await expect(page.getByText('Cargando catálogo…', { exact: true })).toHaveCount(0)
+})
+
 test('catálogo adaptable y textos con contraste mínimo de 4,5:1', async ({ page }, info) => {
   await page.goto('/')
   const logo = page.getByRole('banner').getByRole('link', { name: /LA PREVIA/ })

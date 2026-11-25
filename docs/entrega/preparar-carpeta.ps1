@@ -66,7 +66,9 @@ $evidence = Join-Path $destino 'EVIDENCIAS_ECOMMERCE_APELLIDOS'
 New-Item -ItemType Directory -Path $evidence | Out-Null
 $version = if ($BorradorLocal) { "$revision más los borradores locales de documentación y capturas de prueba." } else { $revision }
 @("# Evidencias provisionales", "", "- Fuente incluida: $version", "- Aplicación de las capturas: $base",
-  "", "Los resultados de participantes y las dos correcciones siguen pendientes.",
+  "", "- Evidencias técnicas: capturas, registros de ejecución, contrastes, modelos y recorridos simulados.",
+  "- Instrumentos preparados: guiones, registros en blanco y plantilla de promedios.",
+  "- Pendientes: observaciones de participantes, resultados A/B, respuestas TAM/UTAUT y dos correcciones derivadas.",
   "", "Consulta el [LEEME](../LEEME.md) para el contenido y las evidencias por completar.") |
     Set-Content -LiteralPath (Join-Path $evidence 'INDICE.md') -Encoding utf8
 
@@ -87,7 +89,11 @@ if ($Registros) {
     foreach ($name in @('npm-ci.log','npm-test.log','python-test.log','pip-install.log','vite-dev.log')) {
         $log = Join-Path $Registros $name
         if (Test-Path -LiteralPath $log -PathType Leaf) {
-            Copy-Item -LiteralPath $log -Destination (Join-Path $evidence '08-pruebas-tecnicas')
+            $content = Get-Content -LiteralPath $log -Encoding utf8 -Raw
+            if ($env:USERPROFILE) {
+                $content = $content -replace [regex]::Escape($env:USERPROFILE), '<perfil-local>'
+            }
+            $content | Set-Content -LiteralPath (Join-Path $evidence "08-pruebas-tecnicas/$name") -Encoding utf8
         }
     }
 }
