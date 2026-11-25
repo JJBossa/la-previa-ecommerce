@@ -87,6 +87,15 @@ La [bitácora de IA](docs/bitacora-ia.md) registra las decisiones y verificacion
 
 El catálogo enlaza a **Ver recomendaciones por perfil**, donde se pueden alternar dos preferencias ficticias. Las fichas ofrecen productos relacionados del mismo grupo. Ambos recorridos filtran activos con stock y enlazan a las fichas del catálogo. La [guía de aprendizaje automático](ml/README.md) explica cómo regenerar el dataset, entrenar los modelos y verificar las salidas con Python y scikit-learn. La tienda consume el JSON generado.
 
+## Entrega, ayuda y campañas
+
+- **Entrega y postventa** `/#entrega` está enlazada desde el carrito y el pie de página. Muestra los costos y plazos que usa el checkout y explica el alcance del pedido de prueba.
+- **Ayuda y contacto** `/#ayuda` incluye preguntas frecuentes y un formulario ficticio. Prueba con el motivo `Retiro` y el mensaje `¿Cómo pruebo el retiro de un pedido ficticio?`. La confirmación entrega un código local. El formulario conserva los campos si falla el almacenamiento.
+- **Condiciones y privacidad** `/#politicas` explica la administración académica, el uso de datos ficticios y los límites de la demostración.
+- **Campañas de La Previa** `/#campanas` presenta dos piezas capturables y enlazadas al catálogo y a la ficha de Onda Tónica Original.
+
+Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [operación y las fuentes oficiales](docs/operacion-comercial.md) y la [estrategia de campañas](docs/marketing.md). La suite [operations.spec.ts](tests/operations.spec.ts) verifica navegación, coherencia de los plazos y montos, registro local y destinos. Deja capturas a 390 y 1366 px bajo `test-results/`.
+
 ## Etapas siguientes
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
