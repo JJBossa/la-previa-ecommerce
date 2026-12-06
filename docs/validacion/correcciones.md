@@ -1,6 +1,6 @@
 # Etapa 9 · Correcciones derivadas de la validación
 
-Tres personas externas al equipo, U01, U02 y U03, probaron la versión [`4572999`](https://github.com/JJBossa/la-previa-ecommerce/commit/45729996092a536901a0421711d8fcc61241035c). El equipo proporcionó tiempos, observaciones y promedios. El dispositivo, el ancho, el medio de interacción y la fecha de cada sesión no se registraron en el resumen recibido. La implementación posterior es [`d14b1f0`](https://github.com/JJBossa/la-previa-ecommerce/commit/d14b1f0c65c6825485d3945cf7b230e61dd5338e), en la rama `fix/etapa-9-correcciones-validacion-usuarios`.
+Tres personas externas al equipo, U01, U02 y U03, probaron la versión [`4572999`](https://github.com/JJBossa/la-previa-ecommerce/commit/45729996092a536901a0421711d8fcc61241035c). Los registros de compra indican computador y resolución de 1920 × 1080. El medio específico de interacción no consta en el resumen disponible. Google Forms registró las respuestas el 6 de diciembre de 2026. No constan horas de inicio o término de las tareas. La implementación posterior es [`d14b1f0`](https://github.com/JJBossa/la-previa-ecommerce/commit/d14b1f0c65c6825485d3945cf7b230e61dd5338e), en la rama `fix/etapa-9-correcciones-validacion-usuarios`.
 
 ## Registro funcional
 
@@ -9,6 +9,8 @@ Tres personas externas al equipo, U01, U02 y U03, probaron la versión [`4572999
 | U01 | Completa | 55,00 s | Requirió aclaración sobre las modalidades de entrega. |
 | U02 | Completa | 68,06 s | Observación y ayuda durante la tarea sin registro en el resumen recibido. |
 | U03 | Completa | 240,55 s | Le costó encontrar el carrito, identificar las condiciones del producto y comprender el siguiente paso. Ayuda específica sin registro en el resumen recibido. |
+
+**Resultado funcional.** 3/3 compras completas. Promedio de 121,20 s y mediana de 68,06 s.
 
 Los seis intentos de identificación de «Ver catálogo» y la elección de B se registran con sus tiempos en [Prueba A/B](prueba-ab.md).
 
@@ -24,7 +26,7 @@ Los seis intentos de identificación de «Ver catálogo» y la elección de B se
 | Condiciones facilitadoras | 4,83 |
 | Intención de uso | 4,33 |
 
-El promedio más alto fue el de condiciones facilitadoras, 4,83. La expectativa de esfuerzo, 3,83, fue la dimensión con el promedio más bajo. Las observaciones del recorrido y los comentarios señalan dificultades de orientación y legibilidad. El resumen recibido contiene promedios por dimensión, sin respuestas por afirmación ni confirmación de la redacción aplicada de ED1 y ED2.
+El promedio más alto fue el de condiciones facilitadoras, 4,83. La expectativa de esfuerzo, 3,83, fue la dimensión con el promedio más bajo. La expectativa de esfuerzo (3,83/5) se vincula con la orientación, y la facilidad de uso (4,17/5) con la legibilidad y claridad de los controles. El equipo facilitó las respuestas codificadas por ítem para cotejar los siete promedios. La [redacción aplicada](cuestionario-tam-utaut.md) registra ED1 y ED2. La hoja de trabajo con respuestas individuales permanece fuera de Git.
 
 Comentarios textuales del formulario:
 
@@ -42,7 +44,7 @@ Comentarios textuales del formulario:
 
 **Comprobación técnica.** A 390 y 1366 px se prueba agregar desde tarjeta y ficha, comprobar producto y cantidad, abrir el carrito, volver a la tarjeta del catálogo filtrado e impedir altas de productos agotados o fuera de oferta. El acceso al carrito sigue disponible cuando se alcanza el stock.
 
-**Comprobación pendiente por el equipo.** Con Onda Limón, repetir la identificación de condiciones, el alta de una unidad y la llegada al carrito. Preguntar qué modalidad elegirían y por qué. Registrar comprensión, ayudas y dificultades. El efecto sobre la orientación de participantes se evaluará en esa comprobación.
+**Comprobación posterior.** U01 comprendió las modalidades de entrega sin dificultad ni ayuda. U03 mostró una mejora parcial en orientación y ajuste de cantidades, sin ayuda. El alcance se detalla en el registro posterior.
 
 ## Corrección 2 · Lectura y ajuste de cantidades
 
@@ -54,11 +56,23 @@ Comentarios textuales del formulario:
 
 **Comprobación técnica.** A 390 y 1366 px se comprueban lectura, contraste, foco, ausencia de desbordamiento, altura de controles y totales. Con Onda Limón en retiro, el total pasa de $1.190 a $2.380 al aumentar de una a dos unidades. La suite también comprueba límites, validación manual y despacho.
 
-**Comprobación pendiente por el equipo.** Leer la ficha y el carrito, cambiar de una a dos unidades y verificar el subtotal. Probar una cantidad manual inválida y luego un paso disponible. Registrar dificultades en los dispositivos de la sesión.
+**Comprobación posterior.** U02 leyó textos y botones sin dificultad ni ayuda. U03 mostró una mejora parcial en la actividad que incluyó el ajuste de cantidades. La comprobación manual de Onda Limón registró dos unidades a $1.190, subtotal de $2.380, retiro a $0 y total de $2.380.
+
+## Comprobación posterior informada por el equipo
+
+| Código | Actividad | Resultado | Ayuda requerida | Observación |
+| --- | --- | --- | --- | --- |
+| U01 | Comprensión de modalidades de entrega | Sin dificultades | No | Sin comentario adicional |
+| U02 | Legibilidad de textos y botones | Sin dificultades | No | Sin comentario adicional |
+| U03 | Orientación y ajuste de cantidades | Mejora parcial | No | «demoró aproximadamente la mitad del tiempo, lo cual es una mejora considerable» |
+
+Tres de tres participantes realizaron estas actividades sin ayuda. Dos de tres lo hicieron sin dificultades y uno de tres mostró una mejora parcial. La observación de U03 es aproximada. Los tiempos exactos, la fecha y la versión puntual de esta comprobación no constan en el resumen. Las actividades fueron parciales y sus resultados se interpretan por separado de los tiempos de la compra completa. La muestra pequeña y la familiarización limitan el alcance de las mejoras observadas.
+
+El equipo también informó una comprobación manual de las correcciones y conserva capturas posteriores de Onda Limón y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. Consulta el [inventario](../entrega/evidencias.md) para incorporar los archivos.
 
 ## Evidencia técnica anterior y posterior
 
-Las capturas se regeneraron en Chromium con Onda Limón a 390 × 844 y 1366 × 900 px. Los archivos del equipo `ficha_antes.webp`, `despuesdeagregar_antes.webp`, `catalogo_antes.webp` y `carrito_antes.webp` se conservan como evidencia independiente. Esos originales no se aportaron al entorno de Codex.
+Las capturas se regeneraron en Chromium con Onda Limón a 390 × 844 y 1366 × 900 px. Las 18 capturas técnicas están disponibles en el entorno. Las capturas originales anteriores y posteriores del equipo se conservan por separado, según el [inventario de evidencias](../entrega/evidencias.md).
 
 Las rutas son relativas al checkout. Sustituye `{390px,1366px}` por el ancho correspondiente.
 
@@ -70,7 +84,7 @@ Las rutas son relativas al checkout. Sustituye `{390px,1366px}` por el ancho cor
 | Carrito con una unidad | `docs/validacion/resultados-locales/etapa-9/{390px,1366px}/antes/correccion_2_carrito_antes.png` | `docs/validacion/resultados-locales/etapa-9/{390px,1366px}/despues/correccion_2_carrito_despues.png` |
 | Carrito con dos unidades | | `docs/validacion/resultados-locales/etapa-9/{390px,1366px}/despues/correccion_2_carrito_2unidades_despues.png` |
 
-El [registro técnico](../entrega/verificacion-tecnica.md) contiene la comparación de tamaños y la ejecución automatizada. Las capturas y mediciones se guardan fuera de Git.
+El [registro técnico](../entrega/verificacion-tecnica.md) contiene la comparación de tamaños y la ejecución automatizada de la Etapa 9. Las capturas y mediciones se guardan fuera de Git.
 
 ## Recorrido de comprobación manual
 

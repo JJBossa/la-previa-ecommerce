@@ -20,7 +20,13 @@ El botón experimental conserva la posición antes/después, con origen superior
 
 La comprobación con Onda Limón registró $1.190 con una unidad y $2.380 con dos, para retiro. Las pruebas de navegador también comprueban costos de despacho, validación manual, recuperación de pedidos y recomendaciones. El [registro de correcciones](../validacion/correcciones.md) incluye las rutas de cada captura y las comprobaciones previstas por el equipo.
 
-La ejecución final de `npm test -- -- --config playwright/.cache/cloud.config.ts` con Node.js 24.22.3 y Chromium 156 compiló la aplicación y aprobó 15 pruebas unitarias y 68 de navegador, 34 por ancho. La configuración local usa Chromium en Codex Cloud. Pasaron además las tres pruebas existentes de Python 3.13 sobre recomendaciones. Queda pendiente la comprobación manual por el equipo.
+La ejecución final de `npm test -- -- --config playwright/.cache/cloud.config.ts` con Node.js 24.22.3 y Chromium 156 compiló la aplicación y aprobó 15 pruebas unitarias y 68 de navegador, 34 por ancho. La configuración local usa Chromium en Codex Cloud. Pasaron además las tres pruebas existentes de Python 3.13 sobre recomendaciones. El registro histórico suma 86 pruebas aprobadas. La Etapa 10 revisó la evidencia documental sobre `3368fc3`. Las 86 pruebas corresponden a la ejecución de la Etapa 9, sobre `d14b1f0`.
+
+### Comprobación manual posterior informada por el equipo
+
+En la comprobación manual, el equipo informó que la vista de Onda Limón con dos unidades muestra precio unitario $1.190, subtotal $2.380, retiro $0 y total final $2.380. El equipo conserva la captura original de ese estado y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. La disponibilidad de los originales y los destinos se detallan en el [inventario](evidencias.md).
+
+El equipo también informó actividades con U01–U03 después de las correcciones. Las tres personas participaron sin ayuda. Dos realizaron su actividad sin dificultades y U03 mostró mejora parcial. El [registro posterior](../validacion/correcciones.md#comprobación-posterior-informada-por-el-equipo) conserva el alcance y la observación original.
 
 ## Actualización del botón A/B
 
@@ -60,6 +66,6 @@ Las capturas `portada-A.png` y `portada-B.png` están en las carpetas de la prue
 
 ### Evidencias y límites
 
-Los resultados de Playwright y Python son técnicos. Quedan pendientes las sesiones, las correcciones derivadas y la repetición del checklist en el paquete definitivo. La ejecución alojada del PR #5 reportó [`startup_failure`](https://github.com/JJBossa/la-previa-ecommerce/actions/runs/45639791010).
+En el momento de esta auditoría histórica quedaban pendientes las sesiones, las correcciones derivadas y la repetición del checklist en el paquete definitivo. Los resultados posteriores están en el registro de la Etapa 9 y el documento de correcciones. La ejecución alojada del PR #5 reportó [`startup_failure`](https://github.com/JJBossa/la-previa-ecommerce/actions/runs/45639791010).
 
 La [carpeta provisional](LEEME.md) organiza las capturas y los registros sin incluir sesiones ficticias. Los avisos de consola y resultados de instalación se conservan en los logs locales.

@@ -102,7 +102,7 @@ Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [oper
 
 La [guía de sesión](docs/validacion/guia-de-sesion.md) prepara las tareas para U01, U02 y U03. Para ensayar el [protocolo A/B](docs/validacion/prueba-ab.md), abre `/?evaluacion=ab` y busca «Evaluación A/B» en el pie de la portada. La versión A de **Ver catálogo** tiene fondo transparente, texto blanco y contorno blanco. La B tiene relleno blanco y texto verde oscuro, con el mismo contorno. El selector cambia la versión sin recargar. Sin el parámetro, la portada muestra el botón blanco habitual y oculta el selector.
 
-Las sesiones con U01, U02 y U03 usaron `4572999`. En la [prueba A/B](docs/validacion/prueba-ab.md) se eligió B por su menor promedio y mediana. El [registro de correcciones](docs/validacion/correcciones.md) documenta los resultados funcionales, los promedios TAM/UTAUT y las mejoras de orientación y legibilidad. El equipo aún debe comprobar la versión corregida. El [cuestionario](docs/validacion/cuestionario-tam-utaut.md) y la [plantilla Excel](docs/validacion/resultados-tam-utaut.xlsx) se conservan como instrumentos.
+Las sesiones con U01, U02 y U03 usaron `4572999`. En la [prueba A/B](docs/validacion/prueba-ab.md) se eligió B por su menor promedio y mediana. El [registro de correcciones](docs/validacion/correcciones.md) documenta los resultados funcionales, los promedios TAM/UTAUT y las mejoras de orientación y legibilidad. El equipo comprobó las correcciones y repitió actividades parciales con las mismas personas. Dos las realizaron sin dificultades y U03 mostró una mejora parcial. Ninguna necesitó ayuda. El [cuestionario](docs/validacion/cuestionario-tam-utaut.md) y la [plantilla Excel](docs/validacion/resultados-tam-utaut.xlsx) se conservan como instrumentos.
 
 `npm test` verifica ambas variantes y el recorrido de compra a 390 y 1366 px. Las capturas del navegador quedan en `test-results/`. Las copias de trabajo de los instrumentos se guardan en `docs/validacion/resultados-locales/`, fuera de Git.
 
@@ -112,5 +112,5 @@ La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pa
 
 El [LEEME de entrega](docs/entrega/LEEME.md) describe la estructura provisional, las evidencias técnicas y las tareas que faltan para el ZIP y la presentación. El [registro de verificación](docs/entrega/verificacion-tecnica.md) guarda la versión y el resultado de la instalación limpia.
 
-1. Comprobar las correcciones de la Etapa 9 con el equipo y reunir registros originales y evidencias para la entrega.
+1. Incorporar copias anonimizadas de los originales y cerrar las confirmaciones del [inventario de entrega](docs/entrega/evidencias.md).
 2. Incorporar el catálogo desde Excel cuando se disponga del catálogo comercial.

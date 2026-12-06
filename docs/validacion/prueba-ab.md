@@ -34,6 +34,8 @@ Participan tres personas voluntarias externas al equipo, de 18 años o más.
 | Promedio | 3,10 s | 1,94 s |
 | Mediana | 2,37 s | 1,55 s |
 
-**Selección.** El equipo eligió B, con relleno blanco sólido, por su menor promedio y mediana y por conservar la identidad visual. B fue más rápida en U01 y U03, ambas con B en segundo lugar. A fue más rápida en U02, con A en segundo lugar. Con tres participantes y un reparto 2 a 1 del orden, la práctica puede influir. Los tiempos describen estos intentos de identificación del botón. El resumen recibido no recoge dificultades, rutas alternativas ni comentarios o dispositivos por intento.
+El tiempo promedio observado con B fue 37,24 % menor que con A. El cálculo usa las sumas de los seis tiempos antes de redondear los promedios: `(9,29 − 5,83) / 9,29 × 100`.
+
+**Selección.** El equipo eligió B, con relleno blanco sólido, por su menor promedio y mediana y por conservar la identidad visual. U01, U02 y U03 fueron más rápidos en su segundo intento con independencia de la variante. El aprendizaje puede explicar parte de la diferencia. El resultado describe estos seis intentos de identificación del botón y el alcance de una muestra de tres personas. En el resumen de A/B no constan dificultades, rutas alternativas, comentarios ni dispositivos por intento. La resolución de 1920 × 1080 consta en los registros de compra.
 
 El sitio conserva el botón blanco habitual y las variantes experimentales. Las correcciones de la Etapa 9 se hicieron después de las sesiones.

@@ -1,8 +1,8 @@
 # Cuestionario TAM y UTAUT
 
-**Estado.** Doce afirmaciones recuperadas y adaptadas. ED1 y ED2 son propuestas pendientes de aprobación. El PDF disponible no las contenía completas. Antes de aplicar el cuestionario, el equipo debe recuperar y cotejar su redacción original o documentar la aprobación expresa de las propuestas y conservar su procedencia.
+**Versión aplicada.** Este documento registra la redacción usada en las sesiones sobre `4572999`. El equipo cotejó ED1 y ED2 con su exportación original de Google Forms, cuyas respuestas se registraron el 6 de diciembre de 2026. La exportación original se conserva localmente con el equipo.
 
-**Fuente.** Formulario de la Evaluación 2 «Evaluación de usabilidad y adopción tecnológica – Librería Labraña», según las afirmaciones y los anclajes recuperados y facilitados por el equipo. La columna «Procedencia» identifica las doce afirmaciones recuperadas y adaptadas a La Previa. Los códigos corresponden a la plantilla de este proyecto.
+**Fuente.** Formulario de la Evaluación 2 «Evaluación de usabilidad y adopción tecnológica – Librería Labraña», según las afirmaciones y los anclajes recuperados y facilitados por el equipo. La columna «Procedencia» identifica las doce afirmaciones recuperadas y adaptadas a La Previa. Los códigos corresponden a la plantilla de este proyecto. ED1 y ED2 quedan documentadas como las adaptaciones efectivamente aplicadas. Falta recuperar los enunciados originales de Evaluación 2 y confirmar la aprobación documental de ambas adaptaciones.
 
 ## Aplicación y escala
 
@@ -24,8 +24,8 @@ Después del pedido ficticio, indica que se responda según la experiencia reci�
 | UP2 | Utilidad percibida | Evaluación 2, recuperada y adaptada | La información presentada en la página me ayudó a evaluar si consideraría comprar el producto. |
 | FU1 | Facilidad de uso | Evaluación 2, recuperada y adaptada | Me resultó fácil encontrar el buscador de productos en la página. |
 | FU2 | Facilidad de uso | Evaluación 2, recuperada y adaptada | La organización de la página me permitió identificar fácilmente las funciones e información que necesitaba. |
-| ED1 | Expectativa de desempeño | **Propuesta pendiente de aprobación** | Utilizar La Previa me permitiría encontrar los productos que necesito de manera más rápida. |
-| ED2 | Expectativa de desempeño | **Propuesta pendiente de aprobación** | Utilizar La Previa facilitaría la realización de una compra en comparación con buscar los productos directamente en una tienda física. |
+| ED1 | Expectativa de desempeño | Adaptación aplicada, original de Evaluación 2 sin recuperar | Utilizar La Previa me permitiría encontrar los productos que necesito de manera más rápida. |
+| ED2 | Expectativa de desempeño | Adaptación aplicada, original de Evaluación 2 sin recuperar | Utilizar La Previa me permitiría completar el proceso de compra de manera más eficiente. |
 | EE1 | Expectativa de esfuerzo | Evaluación 2, recuperada y adaptada | Aprender a navegar por La Previa me requirió poco esfuerzo. |
 | EE2 | Expectativa de esfuerzo | Evaluación 2, recuperada y adaptada | Me resultó sencillo comprender la información presentada en la ficha del producto. |
 | IS1 | Influencia social | Evaluación 2, recuperada y adaptada | La recomendación de personas cercanas aumentaría mi disposición a utilizar La Previa. |
@@ -37,4 +37,4 @@ Después del pedido ficticio, indica que se responda según la experiencia reci�
 
 ## Registro y cálculo
 
-Guarda la versión aplicada y las respuestas codificadas. Usa la [plantilla de resultados](resultados-tam-utaut.xlsx) para registrar los valores de 1 a 5. Cada promedio individual requiere los dos ítems válidos de su dimensión. Cada uno de los siete promedios generales requiere los tres promedios individuales. Una respuesta omitida queda vacía.
+Conserva como histórica la versión aplicada. Los valores por ítem y los promedios individuales permanecen fuera de Git. Los siete promedios generales están en [Correcciones](correcciones.md). Usa la [plantilla de resultados](resultados-tam-utaut.xlsx) para registrar los valores de 1 a 5. Cada promedio individual requiere los dos ítems válidos de su dimensión. Cada uno de los siete promedios generales requiere los tres promedios individuales. Una respuesta omitida queda vacía.

@@ -1,16 +1,8 @@
-# Preparar y cerrar las sesiones U01–U03
+# Cierre de los registros U01–U03
 
-## Antes de invitar
+Las sesiones originales se realizaron sobre `4572999`. El equipo informó una comprobación posterior con las mismas tres personas. El [guion de sesión](../validacion/guia-de-sesion.md) conserva el procedimiento de aplicación y la [prueba A/B](../validacion/prueba-ab.md) y las [correcciones](../validacion/correcciones.md) conservan los resultados.
 
-1. Revisa el [cuestionario](../validacion/cuestionario-tam-utaut.md) con las doce afirmaciones recuperadas y los anclajes de Evaluación 2. Antes de invitar a participantes, recupera y coteja los originales de ED1 y ED2 o registra la aprobación expresa de ambas propuestas y su procedencia. Prepara una única versión para aplicar después de la compra en las tres sesiones.
-2. Define quién facilita, quién registra y quién consolida. Invita a tres personas adultas, voluntarias y externas al equipo. Prepara un navegador limpio por participante, una sola compilación y una tarjeta de datos ficticios. Verifica que ambas variantes y el checkout estén operativos.
-3. Prepara copias en blanco del [registro A/B](../validacion/prueba-ab.md) y de la [guía con registro funcional](../validacion/guia-de-sesion.md). Usa solo U01, U02 y U03. Conserva el commit, el dispositivo, el ancho y el medio de interacción.
-
-## Durante y después de cada sesión
-
-1. Lee el guion de participación. Aplica A→B a U01 y U03, y B→A a U02. Reinicia la portada entre intentos y usa las mismas instrucciones. El cronómetro y la nota de dificultad registran lo observado.
-2. Abre la tienda habitual y aplica el recorrido de compra ficticia. Usa el mismo criterio de finalización y anota ayuda y comentarios sin datos identificables. Aplica TAM/UTAUT inmediatamente después, con los enunciados ya cotejados.
-3. Registra los datos codificados en una copia local de la [plantilla de resultados](../validacion/resultados-tam-utaut.xlsx), sin completar casillas omitidas por la persona. Conserva por separado el cuestionario aplicado y las respuestas anónimas.
-4. Resume A/B descriptivamente con las seis observaciones y consigna la razón de la decisión o un resultado inconcluso. Relaciona los siete promedios con una fortaleza y dos dificultades observadas. Elige dos problemas y después documenta cada cambio y su comprobación con la [plantilla de correcciones](../validacion/correcciones.md).
-
-Guarda las respuestas y registros de trabajo en `docs/validacion/resultados-locales/`. Incluye en la entrega solo las evidencias codificadas. A la fecha de la auditoría el proyecto contiene instrumentos en blanco y evidencias técnicas.
+1. Reúne los registros originales de A/B, compra y comprobación posterior. Conserva la distinción entre los seis intentos A/B, las tres compras completas y las tres actividades parciales posteriores.
+2. Coteja el formulario y el CSV con el [cuestionario aplicado](../validacion/cuestionario-tam-utaut.md). ED1 y ED2 ya están documentadas con los enunciados utilizados. La procedencia original de Evaluación 2 sigue por confirmar. Las marcas de Google Forms del 6 de diciembre de 2026 acreditan el registro de respuestas del día.
+3. Coteja los valores codificados y los promedios con el Excel del equipo. Guarda copias de trabajo en `docs/validacion/resultados-locales/` y conserva únicamente códigos de participante en las copias para la entrega. La [plantilla Excel](../validacion/resultados-tam-utaut.xlsx) se conserva como instrumento reutilizable.
+4. Incorpora las capturas originales en las rutas del [inventario](evidencias.md). Mantén separados los originales y las 18 capturas técnicas de la Etapa 9. Conserva la observación aproximada de U03 y los campos que quedaron sin dato en los registros disponibles.
