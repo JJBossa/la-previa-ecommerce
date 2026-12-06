@@ -12,7 +12,7 @@ Instrumento para la Evaluación 3 de E-Commerce de INACAP, pp. 3 y 6. Preparado 
 
 > Probamos una tienda académica de demostración. Participar es voluntario y puedes detenerte en cualquier momento. Usaremos solo un código y notas sobre la tarea. No ingreses tus datos personales. El pedido es ficticio. Si algo te resulta difícil, sigue como lo harías normalmente y cuéntanos qué esperabas encontrar.
 
-1. Aplica el [procedimiento A/B](prueba-ab.md) con el orden asignado. Lee la misma consigna en ambos intentos y evita anticipar la diferencia visual. Toma nota de cualquier ayuda.
+1. Aplica el [procedimiento A/B](prueba-ab.md) de «Ver catálogo» con el orden asignado. A tiene contorno y B relleno sólido. Lee la misma consigna en ambos intentos, con un máximo de 60 segundos por intento, y evita anticipar la diferencia visual. Registra cumplimiento, tiempo, observaciones y cualquier ayuda.
 2. Abre la portada habitual sin `?evaluacion=ab`, con el carrito vacío y el catálogo sin filtros. Lee la tarea funcional al pie de este apartado y da la señal «Puedes comenzar». Cronometra desde la señal hasta que la persona muestre la confirmación y ubique el número del pedido. Si se retira o se detiene después del límite práctico de 8 minutos, registra «Incompleta», la duración y el último paso observado. Si pide ayuda, ofrece una pista sin operar el sitio y registra qué pista recibió y cuándo.
 3. Haz la misma pregunta final: «¿Qué te facilitó la tarea y dónde tuviste dudas?». Anota un comentario breve sin datos personales.
 4. Aplica [TAM/UTAUT](cuestionario-tam-utaut.md) inmediatamente después de la tarea. Antes de iniciar las sesiones, cierra ED1 y ED2 con la redacción original cotejada o con aprobación expresa de las propuestas, y registra qué versión se aplicará.

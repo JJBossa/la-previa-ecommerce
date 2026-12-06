@@ -6,21 +6,23 @@ La tienda se dirige a personas adultas que buscan bebidas para una junta, inclui
 
 El blanco `#FFFFFF` destaca las acciones principales, los iconos de acción, el foco y los estados seleccionados. El blanco suave `#F3F6F1` se usa en texto principal, navegación y enlaces. Las categorías, subtítulos e información complementaria usan `#DCE4DC`. El fondo general se mantiene en `#101713` y la advertencia de edad usa verde oscuro `#17271C`. El logotipo se muestra con sus colores originales sobre un contenedor blanco.
 
-Los enlaces tienen subrayado blanco al pasar el puntero. La navegación indica la página activa con subrayado reforzado e identificación accesible. Los botones principales pasan a blanco suave al pasar el puntero y el foco por teclado se marca con un contorno blanco. Las acciones deshabilitadas mantienen el texto legible sobre verde grisáceo `#344539`.
+Los enlaces tienen subrayado blanco al pasar el puntero. La navegación indica la página activa con subrayado reforzado e identificación accesible. Los botones principales habituales pasan a blanco suave al pasar el puntero. En la evaluación A/B, ambas variantes conservan sus colores y subrayan «Ver catálogo» al pasar el puntero. El foco por teclado se marca con un contorno blanco. Las acciones deshabilitadas mantienen el texto legible sobre verde grisáceo `#344539`.
 
 | Uso | Texto | Fondo | Contraste |
 | --- | --- | --- | ---: |
 | Texto principal | `#F3F6F1` | `#101713` | 16,69:1 |
 | Navegación principal | `#F3F6F1` | `#121A15` | 16,27:1 |
-| Acción principal A y B | `#17230E` | `#FFFFFF` | 16,37:1 |
-| Acción principal en hover | `#17230E` | `#F3F6F1` | 15,01:1 |
+| Acción habitual y variante B | `#17230E` | `#FFFFFF` | 16,37:1 |
+| Variante A sobre la portada | `#FFFFFF` | `#17271C` | 15,63:1 |
+| Contorno y foco A/B sobre la portada | `#FFFFFF` | `#17271C` | 15,63:1 |
+| Acción habitual al pasar el puntero | `#17230E` | `#F3F6F1` | 15,01:1 |
 | Aviso de edad | `#FFFFFF` | `#17271C` | 15,63:1 |
 | Texto secundario de producto | `#DCE4DC` | `#19231C` | 12,46:1 |
 | Acción deshabilitada | `#DCE4DC` | `#344539` | 7,87:1 |
 
 Relaciones calculadas con la luminancia relativa sRGB. La [suite de tienda](../../tests/storefront.spec.ts) mide el contraste de acciones, aviso, navegación, enlaces y texto secundario en Chrome a 390 y 1366 px.
 
-La comparación actual de «Ver catálogo» aísla el grosor del borde interior. A usa 1 px y B usa 4 px sobre el mismo relleno blanco. Las sesiones siguen pendientes.
+La [comparación de «Ver catálogo»](prueba-ab.md) evalúa si el relleno blanco de B facilita identificar la acción principal frente al contorno blanco de A. Las sesiones siguen pendientes.
 
 ## 2. Jerarquía visual
 
