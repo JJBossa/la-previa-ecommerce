@@ -89,12 +89,12 @@ El catálogo enlaza a **Ver recomendaciones por perfil**, donde se pueden altern
 
 ## Entrega, ayuda y campañas
 
-- **Entrega y postventa** `/#entrega` está enlazada desde el carrito y el pie de página. Muestra los costos y plazos simulados del checkout, la ubicación de retiro, la cobertura confirmada en Santa Juana y una propuesta de postventa pendiente de aprobación.
+- **Entrega y postventa** `/#entrega` está enlazada desde el carrito y el pie de página. Muestra los costos y plazos simulados del checkout, la ubicación de retiro, la cobertura confirmada en Santa Juana y un procedimiento de postventa para la simulación académica.
 - **Ayuda y contacto** `/#ayuda` presenta los horarios y enlaces del negocio para llamadas, WhatsApp, correo y Google Maps, además del formulario ficticio. Prueba con el motivo `Retiro` y el mensaje `¿Cómo pruebo el retiro de un pedido ficticio?`. El formulario entrega un código local y conserva los campos si falla el almacenamiento.
 - **Condiciones y privacidad** `/#politicas` distingue la administración académica del negocio e informa el alcance de la demostración. Documenta el cambio de vigencia de la reforma de protección de datos al 15 de octubre de 2027 conforme a la Ley 21.855.
 - **Campañas de La Previa** `/#campanas` presenta dos piezas capturables y enlazadas al catálogo y a la ficha de Onda Tónica Original.
 
-Los datos comerciales reales se mantienen en [business.ts](src/data/business.ts). Los montos y plazos de ejemplo se mantienen en [demoDelivery.ts](src/data/demoDelivery.ts). Los pedidos académicos no generan reservas, pagos ni solicitudes al negocio.
+Los datos comerciales reales se mantienen en [business.ts](src/data/business.ts). El catálogo, los precios y el stock son de demostración. Los montos y plazos de ejemplo se mantienen en [demoDelivery.ts](src/data/demoDelivery.ts). Los pedidos académicos no generan reservas, pagos ni solicitudes al negocio.
 
 Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [operación y las fuentes oficiales](docs/operacion-comercial.md) y la [estrategia de campañas](docs/marketing.md). La suite [operations.spec.ts](tests/operations.spec.ts) verifica navegación, datos comerciales y enlaces, ambas modalidades hasta la recuperación del pedido, registro local y destinos de campañas. Deja capturas a 390 y 1366 px bajo `test-results/`.
 
@@ -106,11 +106,11 @@ Las sesiones con U01, U02 y U03 usaron `4572999`. En la [prueba A/B](docs/valida
 
 `npm test` verifica ambas variantes y el recorrido de compra a 390 y 1366 px. Las capturas del navegador quedan en `test-results/`. Las copias de trabajo de los instrumentos se guardan en `docs/validacion/resultados-locales/`, fuera de Git.
 
-## Etapas siguientes
+## Entrega académica
 
 La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pauta de INACAP y la evidencia disponible. La copia local de la pauta, cuando se dispone de ella, se guarda en `docs/referencias/` y queda excluida de Git.
 
-El [LEEME de entrega](docs/entrega/LEEME.md) describe la estructura provisional, las evidencias técnicas y las tareas que faltan para el ZIP y la presentación. El [registro de verificación](docs/entrega/verificacion-tecnica.md) guarda la versión y el resultado de la instalación limpia.
+El equipo está integrado por Juan José Bossa Canto, Ricardo Andrés Labra Parra y Giuliana Ayline Salazar Martínez. El [LEEME](docs/entrega/LEEME.md) identifica los productos finales y cómo actualizar la carpeta provisional en Windows. El [registro técnico](docs/entrega/verificacion-tecnica.md) conserva las 83 pruebas locales aprobadas sobre `c975fbb` y los resultados históricos en sus respectivas secciones.
 
-1. Incorporar copias anonimizadas de los originales y cerrar las confirmaciones del [inventario de entrega](docs/entrega/evidencias.md).
+1. Aplicar los índices actualizados y comprobar la ejecución desde la carpeta de entrega. El [inventario](docs/entrega/evidencias.md) distingue los archivos auditados, los ajustes confirmados por el equipo y las comprobaciones que aún faltan.
 2. Incorporar el catálogo desde Excel cuando se disponga del catálogo comercial.

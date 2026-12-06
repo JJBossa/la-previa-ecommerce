@@ -1,5 +1,41 @@
 # Registro de verificación técnica
 
+## Ejecución local en Windows · `c975fbb`
+
+El equipo ejecutó `npm test` sobre [`c975fbb`](https://github.com/JJBossa/la-previa-ecommerce/commit/c975fbb8c9ffd99e09910751c970d86c25324a86), fusión del PR #10. El equipo facilitó los siguientes resultados de la salida de PowerShell. La ejecución se hizo desde el proyecto local. La comprobación desde la carpeta exportada sigue pendiente.
+
+| Caso | Resultado esperado | Resultado obtenido en Windows | Estado |
+| --- | --- | --- | --- |
+| Compilación | TypeScript verifica el código y Vite genera la versión de producción. | Compilación aprobada con Vite 6.4.6 en 3,12 s. | Aprobado |
+| Reglas de carrito, pedido y recomendaciones | Las pruebas unitarias respetan las reglas de cantidades, totales y disponibilidad. | 15/15 aprobadas en 809 ms. | Aprobado |
+| Tienda, carrito y checkout | Los recorridos automatizados comprueban catálogo, compra simulada y recuperación del pedido. | Casos incluidos en las 68 pruebas de navegador aprobadas. | Aprobado |
+| Navegación adaptable | Los recorridos se ejecutan en escritorio y móvil. | 34/34 a 1366 px y 34/34 a 390 px. Suite de navegador 68/68 en 31,5 s. | Aprobado |
+| A/B, contraste y confirmación al agregar | Ambas variantes del botón funcionan y los textos medidos alcanzan al menos 4,5:1. | Casos incluidos en la suite aprobada y valores de contraste registrados abajo. | Aprobado |
+| Recomendaciones, operaciones y políticas | La tienda muestra recomendaciones y conserva los flujos de demostración de entrega, ayuda y políticas. | Casos incluidos en la suite de navegador aprobada. | Aprobado |
+| Capturas automatizadas | La ejecución deja archivos PNG para la evidencia visual. | 44 capturas PNG generadas. | Confirmado |
+| Total local | Completar las pruebas unitarias y de navegador. | 83/83 pruebas aprobadas. | Aprobado |
+
+| Medición | Contraste registrado |
+| --- | ---: |
+| Acción principal | 16,37:1 |
+| Aviso de mayoría de edad | 15,63:1 |
+| Texto secundario | 12,46:1 |
+| Variante A | 15,63:1 |
+| Variante B | 16,37:1 |
+| Confirmación posterior al agregado | 9,95:1 |
+
+Las tres pruebas de Python permanecen registradas en la Etapa 9. El total de 83 corresponde a esta ejecución de Windows. La nueva comprobación local de los modelos sigue pendiente.
+
+## Preparación y auditoría de la entrega provisional
+
+El equipo ejecutó el exportador desde el proyecto local y creó `C:\Users\bossa\Desktop\LP-entrega-provisional`. Después añadió manualmente las evidencias al árbol exportado. Este es el comando histórico de la preparación:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\docs\entrega\preparar-carpeta.ps1" -Destino "..\LP-entrega-provisional" -Resultados ".\test-results" -CommitAplicacion c975fbb
+```
+
+La auditoría anterior de ChatGPT inspeccionó el comprimido de la carpeta provisional. Los hallazgos se documentan en el [inventario](evidencias.md). La auditoría comprobó archivos y registros. La ejecución de 83 pruebas proviene del proyecto local en Windows. La organización por problema, el registro independiente de compras y el reemplazo del PDF se incorporaron posteriormente según confirmó el equipo.
+
 ## Etapa 9 · Orientación y legibilidad
 
 Comparación de [`4572999`](https://github.com/JJBossa/la-previa-ecommerce/commit/45729996092a536901a0421711d8fcc61241035c), versión utilizada en las sesiones, y [`d14b1f0`](https://github.com/JJBossa/la-previa-ecommerce/commit/d14b1f0c65c6825485d3945cf7b230e61dd5338e), implementación posterior. Las mediciones se obtuvieron en Chromium 156 con los mismos viewports de 390 × 844 y 1366 × 900 px y una unidad de Onda Limón en el carrito. Los estilos usan unidades relativas.
