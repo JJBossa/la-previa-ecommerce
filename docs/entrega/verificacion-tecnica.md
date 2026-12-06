@@ -1,5 +1,27 @@
 # Registro de verificación técnica
 
+## Etapa 9 · Orientación y legibilidad
+
+Comparación de [`4572999`](https://github.com/JJBossa/la-previa-ecommerce/commit/45729996092a536901a0421711d8fcc61241035c), versión utilizada en las sesiones, y [`d14b1f0`](https://github.com/JJBossa/la-previa-ecommerce/commit/d14b1f0c65c6825485d3945cf7b230e61dd5338e), implementación posterior. Las mediciones se obtuvieron en Chromium 156 con los mismos viewports de 390 × 844 y 1366 × 900 px y una unidad de Onda Limón en el carrito. Los estilos usan unidades relativas.
+
+| Elemento | Antes | Después |
+| --- | ---: | ---: |
+| Categoría y filtro | 14 px | 16 px |
+| Formato y disponibilidad en tarjeta | 15 px | 16 px |
+| Texto del botón de compra en tarjeta y «Actualizar» | 14 px | 16 px |
+| Ayuda de cantidad y plazo de entrega | 14 px | 16 px |
+| Altura de búsqueda, filtro, botón de compra en tarjeta y «Actualizar» | 44 px | 48 px |
+| Campo de cantidad, ancho × alto | 64 × 44 px | 52 × 48 px |
+| Botones de cantidad «−» y «+» | Sin controles | 48 × 48 px |
+| Alto del acceso al carrito en encabezado | 44 px | 48 px |
+| Botón experimental, ancho × alto (redondeado) | 137,06 × 48 px | 137,06 × 48 px |
+
+El botón experimental conserva la posición antes/después, con origen superior izquierdo en (36,19; 426,16) a 390 px y (128; 662,95) a 1366 px. El contraste medido es 12,46:1 para categoría, condiciones, ayuda de cantidad y plazos, y 9,95:1 para el texto secundario de la confirmación. El A/B conserva 15,63:1 para A y 16,37:1 para B.
+
+La comprobación con Onda Limón registró $1.190 con una unidad y $2.380 con dos, para retiro. Las pruebas de navegador también comprueban costos de despacho, validación manual, recuperación de pedidos y recomendaciones. El [registro de correcciones](../validacion/correcciones.md) incluye las rutas de cada captura y las comprobaciones previstas por el equipo.
+
+La ejecución final de `npm test -- -- --config playwright/.cache/cloud.config.ts` con Node.js 24.22.3 y Chromium 156 compiló la aplicación y aprobó 15 pruebas unitarias y 68 de navegador, 34 por ancho. La configuración local usa Chromium en Codex Cloud. Pasaron además las tres pruebas existentes de Python 3.13 sobre recomendaciones. Queda pendiente la comprobación manual por el equipo.
+
 ## Actualización del botón A/B
 
 La prueba de «Ver catálogo» compara A con contorno y B con relleno sólido a 390 y 1366 px. Los estilos computados dan 15,63:1 para el texto de A y 16,37:1 para el de B. El contorno y el foco blancos dan 15,63:1 frente a la portada en ambas variantes. La comparación visual verifica la portada completa excluyendo el botón y el selector, y las pruebas de interacción comprueban acceso por teclado, clic y toque. El botón habitual se verifica sin el parámetro experimental.

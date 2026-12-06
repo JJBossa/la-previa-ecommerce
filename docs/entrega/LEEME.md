@@ -8,7 +8,7 @@
 2. Añade dos unidades de Brava Lager. El subtotal de ejemplo es **$4.380**. Retiro agrega **$0** y despacho simulado agrega **$2.990** para un total de **$7.370**. Usa **Cliente Demo**, **cliente@example.com** y, para despacho, **Calle de prueba 123**. La confirmación indica que el pedido es ficticio.
 3. Anota el número del pedido de prueba. Recarga y prueba también **Consultar pedido** dentro del mismo navegador, perfil y origen. El almacenamiento es local.
 4. Ejecuta `npm test` con Google Chrome instalado. Python 3.13 es necesario para regenerar y probar los modelos. El sitio sirve la exportación JSON y funciona sin Python. Sigue la [guía de modelos](../../ml/README.md).
-5. Para ver las variantes de borde abre `/?evaluacion=ab`. El selector está al final de la portada. Los procedimientos para el equipo están en [preparar las sesiones](preparar-sesiones.md).
+5. Para ver las variantes de contorno y relleno abre `/?evaluacion=ab`. El selector está al final de la portada. Los procedimientos para el equipo están en [preparar las sesiones](preparar-sesiones.md).
 
 ## Estructura provisional
 
@@ -23,11 +23,11 @@ El script genera el LEEME en la raíz, ordena las capturas y registra el commit.
 | Carpeta dentro de `EVIDENCIAS_ECOMMERCE_APELLIDOS` | Material disponible | Completar antes de entregar |
 | --- | --- | --- |
 | `01-paleta-contrastes` | Justificación de paleta, contraste medido y capturas de portada a ambos anchos. | Actualizar capturas si las correcciones cambian la versión mostrada. |
-| `02-prueba-ab` | Protocolo, registro vacío y capturas técnicas de A y B. | Seis intentos reales y decisión basada en lo observado. |
-| `03-validacion-funcional` | Guion y registro funcional, compra normal, errores y pedido recuperado. | Tres recorridos de personas voluntarias y sus notas codificadas. |
-| `04-cuestionario-respuestas` | Doce afirmaciones recuperadas de Evaluación 2, dos propuestas identificadas como pendientes y anclajes de 1 a 5. | Cerrar ED1 y ED2, aplicar el instrumento y adjuntar respuestas anónimas. |
-| `05-promedios-tam-utaut` | Plantilla Excel vacía con cálculos. | Siete medias e interpretación de una fortaleza y dos dificultades. |
-| `06-correcciones` | Plantilla de dos cambios. | Hallazgo, capturas anterior y posterior, cambio y comprobación de cada caso. |
+| `02-prueba-ab` | Protocolo, seis intentos, selección de B y capturas técnicas de ambas variantes. | Incorporar los registros originales codificados. |
+| `03-validacion-funcional` | Guion, tres recorridos registrados, compra normal, errores y pedido recuperado. | Incorporar las notas originales codificadas. |
+| `04-cuestionario-respuestas` | Doce afirmaciones recuperadas de Evaluación 2, dos propuestas identificadas como pendientes y anclajes de 1 a 5. | Cotejar ED1 y ED2 con la versión aplicada y adjuntar las respuestas anónimas. |
+| `05-promedios-tam-utaut` | Plantilla Excel y siete promedios informados en [Correcciones](../validacion/correcciones.md). | Cotejar los promedios con las respuestas originales. |
+| `06-correcciones` | Dos cambios, hallazgos y capturas técnicas de antes y después. | Incorporar las capturas originales y comprobar ambas correcciones con el equipo. |
 | `07-modelos-ia` | Evaluación reproducible, perfiles, vecinos y capturas de ambos modelos. | Ensayar la explicación de entradas, salidas y límites. |
 | `08-pruebas-tecnicas` | Registro de casos, resultados, capturas técnicas, campañas, ayuda y postventa. | Repetir la lista de verificación sobre la versión que se entregará. |
 | `09-bitacora-ia` | Intervenciones, commits y pruebas. | Confirmar responsables de revisión y completar la comprobación colectiva. |
