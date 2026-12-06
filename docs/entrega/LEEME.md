@@ -24,17 +24,14 @@ La distribución de responsabilidades y exposición está pendiente. Los nombres
 4. Ejecuta `npm test` con Google Chrome instalado. Python 3.13 es necesario para regenerar y probar los modelos. El sitio sirve la exportación JSON y funciona sin Python. Sigue la [guía de modelos](../../ml/README.md).
 5. Para ver las variantes de contorno y relleno abre `/?evaluacion=ab`. El selector está al final de la portada. Los procedimientos para el equipo están en [preparar las sesiones](preparar-sesiones.md).
 
-## Actualizar LP-entrega-provisional
+## Aplicar el complemento de la Etapa 12
 
-La carpeta provisional ya fue creada desde el proyecto local en Windows sobre `c975fbb`. El equipo incorporó manualmente las evidencias y confirmó los ajustes tras la auditoría. Para aplicar la Etapa 11B, usa la carpeta existente. [Registro técnico](verificacion-tecnica.md#preparación-y-auditoría-de-la-entrega-provisional)
+La carpeta `LP-entrega-provisional` fue exportada desde el proyecto local en Windows sobre `c975fbb`. El responsable informó que después ejecutó el proyecto y verificó los modelos en esa carpeta. Se aprobaron diez comprobaciones manuales y tres pruebas de Python, aparte de las 83 pruebas web ejecutadas previamente desde el repositorio. [Verificación técnica](verificacion-tecnica.md#verificación-de-la-etapa-12-desde-la-carpeta-exportada)
 
-1. Descomprime el ZIP complementario de la Etapa 11B en una carpeta temporal. Copia `README.md` y `docs/` a las mismas rutas dentro de `LP-entrega-provisional`.
-2. En la carpeta de evidencias existente, reemplaza el `INDICE.md` general y el `06-correcciones/INDICE.md` con las copias del ZIP. El ZIP usa el nombre provisional `EVIDENCIAS_ECOMMERCE_APELLIDOS` que generó el script. Si la carpeta local ya tiene el nombre final, copia los índices en ella. Para aplicar los Markdown descargados por separado, usa el índice general en la raíz de evidencias y el índice de correcciones en `06-correcciones/`, ambos con el nombre `INDICE.md`.
-3. Conserva las capturas, los registros, el CSV y el Excel en sus carpetas actuales. Abre ambos índices desde su destino. El documento de referencia de la entrega es `docs/entrega/LEEME.md`. Si el `LEEME.md` de la raíz exportada sigue mostrando instrucciones antiguas, actualiza su enlace a esta guía.
-4. Prueba la ejecución desde la carpeta de entrega y registra el resultado aparte de las 83 pruebas realizadas en el proyecto local. Realiza también la nueva comprobación de los modelos.
+1. Descomprime el ZIP complementario en una carpeta temporal. Copia su `LEEME.md`, su `README.md` y su directorio `docs/` a las mismas rutas de la carpeta de entrega existente.
+2. Si la carpeta de evidencias todavía tiene el nombre provisional, renombra esa misma carpeta a `EVIDENCIAS_ECOMMERCE_BOSSA_LABRA_SALAZAR`. Copia los dos archivos `INDICE.md` del complemento en la raíz de esa carpeta y en `06-correcciones/`, respectivamente. Conserva los demás archivos de evidencias.
+3. Incorpora los tres registros de la Etapa 12 que preparó el equipo en las rutas del [inventario](evidencias.md#registros-locales-de-la-etapa-12). Conserva los CSV, el Excel, las observaciones y los archivos históricos. Abre el índice general y el de correcciones desde sus destinos y comprueba los enlaces.
 
 ## Cierre
 
-Revisa los [pendientes del inventario](evidencias.md#pendientes-reales). Comprueba la compra completa posterior con los tres participantes, coteja «Compra usuarios», completa la procedencia visual y confirma con el docente la ponderación de la pauta. Mantén las copias de evaluación codificadas y los datos identificables en la ubicación controlada del equipo.
-
-Usa el [esquema de presentación](presentacion.md) de diez diapositivas y 14 minutos para distribuir la exposición y ensayar la defensa individual. El ZIP académico definitivo y el PPTX se prepararán después de cerrar las comprobaciones.
+La validación completa final, el arranque desde la carpeta y la revisión de procedencia ya están documentados. Quedan el [PPTX y la distribución de la exposición](presentacion.md), el ZIP académico definitivo, el ensayo y la defensa individual. Confirma con la docente la ponderación de la pauta y consulta su criterio sobre ED1 y ED2. El [inventario](evidencias.md#pendientes-finales) reúne estos puntos.
