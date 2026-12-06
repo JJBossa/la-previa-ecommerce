@@ -66,13 +66,13 @@ Comentarios textuales del formulario:
 | U02 | Legibilidad de textos y botones | Sin dificultades | No | Sin comentario adicional |
 | U03 | Orientación y ajuste de cantidades | Mejora parcial | No | «demoró aproximadamente la mitad del tiempo, lo cual es una mejora considerable» |
 
-Tres de tres participantes realizaron estas actividades sin ayuda. Dos de tres lo hicieron sin dificultades y uno de tres mostró una mejora parcial. La observación de U03 es aproximada. Los tiempos exactos, la fecha y la versión puntual de esta comprobación no constan en el resumen. Las actividades fueron parciales y sus resultados se interpretan por separado de los tiempos de la compra completa. La muestra pequeña y la familiarización limitan el alcance de las mejoras observadas.
+Tres de tres participantes realizaron estas actividades sin ayuda. Dos de tres lo hicieron sin dificultades y uno de tres mostró una mejora parcial. La observación de U03 es aproximada. Los tiempos exactos, la fecha y la versión puntual de esta comprobación no constan en el resumen. Las actividades fueron parciales. Las compras completas originales se realizaron antes de las correcciones. Para una interpretación estricta del apartado 5.1 todavía debe acreditarse una compra completa de U01, U02 y U03 en la versión corregida. La muestra pequeña y la familiarización limitan el alcance de las mejoras observadas.
 
-El equipo también informó una comprobación manual de las correcciones y conserva capturas posteriores de Onda Limón y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. Consulta el [inventario](../entrega/evidencias.md) para incorporar los archivos.
+El equipo también informó una comprobación manual de las correcciones y conserva capturas posteriores de Onda Limón y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. La auditoría previa del comprimido confirmó las nueve capturas manuales en JPG y el registro posterior. El equipo informó que, después de la auditoría, reorganizó las capturas por problema e incorporó un registro de compra independiente. La hoja «Compra usuarios» del Excel incluye observaciones y asistencia adicionales. El cotejo puntual de sus detalles queda pendiente porque el Excel original no está disponible en Codex. [Inventario y rutas](../entrega/evidencias.md)
 
 ## Evidencia técnica anterior y posterior
 
-Las capturas se regeneraron en Chromium con Onda Limón a 390 × 844 y 1366 × 900 px. Las 18 capturas técnicas están disponibles en el entorno. Las capturas originales anteriores y posteriores del equipo se conservan por separado, según el [inventario de evidencias](../entrega/evidencias.md).
+Las capturas se regeneraron en Chromium con Onda Limón a 390 × 844 y 1366 × 900 px. Las 18 capturas técnicas y sus dos mediciones JSON se conservan por separado de las capturas manuales JPG que auditó ChatGPT. Los nombres con extensión WebP correspondían a documentación anterior. Las carpetas de destino y los nombres base se detallan en el [inventario de evidencias](../entrega/evidencias.md).
 
 Las rutas son relativas al checkout. Sustituye `{390px,1366px}` por el ancho correspondiente.
 

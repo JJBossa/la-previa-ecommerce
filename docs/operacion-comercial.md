@@ -10,6 +10,18 @@
 
 Después de confirmar, el número permite recuperar el resumen del pedido simulado. En la postventa, una solicitud de ejemplo queda como registro en el navegador y el pedido conserva su estado. El formulario confirma el guardado solo si su adaptador termina correctamente y explica que la consulta no se envió. Borrar los datos del sitio elimina los registros de ese origen. El navegador puede impedir el guardado por ajustes, modo privado o cuota. El formulario no pide nombre ni contacto e indica que se debe usar texto ficticio sin datos personales reales.
 
+## Alcance académico de las condiciones
+
+El equipo confirmó que las condiciones comerciales propuestas sirven para la simulación académica. Los datos reales del establecimiento se detallan en la sección siguiente.
+
+| Componente | Alcance |
+| --- | --- |
+| Catálogo, precios y stock | Datos de demostración para recorrer el catálogo y validar las cantidades. |
+| Costos y plazos | Valores simulados para calcular el total y mostrar la entrega. |
+| Modalidades de entrega | Retiro en tienda y despacho local como alternativas del prototipo. La cobertura confirmada del establecimiento se documenta por separado. |
+| Postventa | Procedimientos propuestos y registro local de consultas ficticias para la demostración. |
+| Pedidos y pagos | Checkout y confirmaciones ficticias. El flujo académico carece de cobros, reservas y solicitudes de despacho reales. |
+
 ## Datos comerciales confirmados por el propietario
 
 La [configuración del negocio](../src/data/business.ts) alimenta el pie de página, Ayuda y contacto, Entrega y postventa y Condiciones y privacidad.
@@ -30,7 +42,7 @@ Los costos y plazos de la [configuración de demostración](../src/data/demoDeli
 
 ## Propuesta de cambios, devoluciones y cancelaciones
 
-**Pendiente de revisión y aprobación del propietario.**
+**Propuesta para la simulación académica.** Cualquier uso comercial futuro requiere condiciones efectivas y, cuando corresponda, aprobación del propietario.
 
 1. Recibir solicitudes de cancelación voluntaria antes de comenzar la preparación y evaluar qué gestiones siguen siendo posibles si el pedido ya está en preparación y aún no fue entregado. Informar la respuesta y las acciones acordadas al cliente. Mantener este trámite independiente de la garantía legal y del retracto cuando correspondan.
 2. Si el producto recibido es incorrecto, revisar el pedido y lo entregado para corregir el error. Si está dañado o presenta defectos, atender la solicitud y ofrecer las soluciones que correspondan según el caso y los derechos del consumidor.
