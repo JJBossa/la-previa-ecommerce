@@ -16,13 +16,14 @@ export function Header({ isCart }: { isCart: boolean }) {
     <div className="wrap header-inner">
       <Brand />
       <div className="header-actions">
-        <nav aria-label="Navegación principal" className="flex items-center gap-3 sm:gap-8">
+        <nav aria-label="Navegación principal" className="flex flex-wrap items-center gap-x-1 sm:gap-x-8">
           <a href="#inicio">Inicio</a>
           <a href="#catalogo">Catálogo</a>
           <a href="#carrito" className="cart-count" aria-current={isCart ? 'page' : undefined}>
             <ShoppingBag size={18} aria-hidden="true" />
-            <span className="sr-only">Unidades en el carrito de demostración: </span>
-            <span>{units}</span>
+            <span>Carrito</span>
+            <span className="sr-only"> · Unidades en el carrito de demostración: </span>
+            <span className="cart-badge">{units}</span>
           </a>
         </nav>
       </div>

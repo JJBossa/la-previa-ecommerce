@@ -15,7 +15,7 @@ export function ProductDetail({ product }: { product?: Product }) {
         <dl className="detail-facts">
           <div><dt>Disponibilidad</dt><dd>{stockLabel(product)} · Stock de demostración: {product.stock}</dd></div>
           <div><dt>Presentación</dt><dd>{product.format}</dd></div>
-          <div><dt>Condiciones</dt><dd>{product.conditions}</dd></div>
+          <div className="detail-conditions"><dt>Condiciones del producto</dt><dd>{product.conditions}</dd></div>
         </dl>
         <AddProduct product={product} />
       </div>

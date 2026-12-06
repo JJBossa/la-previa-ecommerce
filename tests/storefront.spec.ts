@@ -373,6 +373,61 @@ test('las fichas tienen datos e imágenes propias y al menos doce permiten compr
   }
 })
 
+test('condiciones, confirmación y controles del catálogo y carrito se leen y ajustan al ancho', async ({ page, isMobile }, info) => {
+  await page.goto('/#catalogo')
+  const catalog = page.getByRole('region', { name: 'Explora el catálogo' })
+  const filter = catalog.getByRole('button', { name: 'Sin alcohol' })
+  await filter.click()
+  const cards = catalog.getByRole('article')
+  const buy = cards.getByRole('button', { name: /Agregar al carrito/ })
+  if (!isMobile) {
+    const positions = await buy.evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect().top))
+    expect(new Set(positions).size).toBe(1)
+  }
+  const firstCard = cards.first()
+  const textContrast = [await contrast(firstCard.locator('.product-category'), firstCard)]
+  const largeText = [firstCard.locator('.product-category'), firstCard.locator('.product-format').first(), filter]
+  const tallControls = [filter, catalog.getByRole('searchbox'), buy.first()]
+  for (const text of largeText) await expect(text).toHaveCSS('font-size', '16px')
+  for (const control of tallControls) expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(48)
+  await expectNoHorizontalOverflow(page)
+
+  await catalog.getByRole('link', { name: 'Onda Limón', exact: true }).click()
+  await expect(page.getByText('Condiciones del producto', { exact: true })).toBeVisible()
+  const conditions = page.locator('.detail-conditions')
+  await expect(conditions.locator('dd')).toHaveText('Presentación individual. Bebida sin alcohol. Servir fría.')
+  await expect(conditions.locator('dd')).toHaveCSS('font-size', '16px')
+  textContrast.push(await contrast(conditions.locator('dd'), conditions))
+  await page.getByRole('button', { name: 'Agregar al carrito', exact: true }).click()
+  const feedback = page.locator('.cart-feedback-added')
+  await expect(feedback).toHaveCSS('font-size', '16px')
+  textContrast.push(await contrast(feedback, feedback))
+  await expectNoHorizontalOverflow(page)
+
+  await feedback.getByRole('link', { name: 'Ir al carrito' }).click()
+  const cart = page.getByRole('region', { name: 'Carrito de compras' })
+  const delivery = cart.getByRole('group', { name: 'Modalidad de entrega' })
+  await expect(delivery).toHaveAccessibleDescription('Elige una modalidad simulada: retiro o despacho.')
+  const quantity = cart.getByRole('textbox', { name: 'Cantidad de Onda Limón' })
+  await expect(quantity).toHaveCSS('font-size', '16px')
+  await expect(cart.locator('.quantity-help')).toHaveCSS('font-size', '16px')
+  await expect(cart.locator('.delivery-estimate').first()).toHaveCSS('font-size', '16px')
+  for (const control of [
+    quantity,
+    cart.getByRole('button', { name: 'Disminuir cantidad de Onda Limón' }),
+    cart.getByRole('button', { name: 'Aumentar cantidad de Onda Limón' }),
+    cart.getByRole('button', { name: 'Actualizar cantidad de Onda Limón' }),
+    cart.getByRole('link', { name: 'Ir al checkout' }),
+  ]) expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(48)
+  textContrast.push(
+    await contrast(cart.locator('.quantity-help'), cart.locator('.cart-line')),
+    await contrast(cart.locator('.delivery-estimate').first(), cart.locator('.cart-summary')),
+  )
+  for (const ratio of textContrast) expect(ratio).toBeGreaterThanOrEqual(4.5)
+  console.log(`${info.project.name} Etapa 9: categoría, condiciones, confirmación, cantidad y entrega ${textContrast.map((ratio) => ratio.toFixed(2)).join(', ')}`)
+  await expectNoHorizontalOverflow(page)
+})
+
 test('carrito compartido, confirmación y límites por stock o disponibilidad', async ({ page }) => {
   await page.goto(detailURL('onda-tonica'))
   const count = page.locator('.cart-count')
