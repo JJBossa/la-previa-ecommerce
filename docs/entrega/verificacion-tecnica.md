@@ -1,13 +1,23 @@
 # Registro de verificación técnica
 
-## Versión y entorno
+## Actualización del botón A/B
+
+La prueba de «Ver catálogo» compara A con contorno y B con relleno sólido a 390 y 1366 px. Los estilos computados dan 15,63:1 para el texto de A y 16,37:1 para el de B. El contorno y el foco blancos dan 15,63:1 frente a la portada en ambas variantes. La comparación visual verifica la portada completa excluyendo el botón y el selector, y las pruebas de interacción comprueban acceso por teclado, clic y toque. El botón habitual se verifica sin el parámetro experimental.
+
+En Codex Cloud con Node.js 24.22.3 y Chromium 156, `npm test` con la configuración local de Playwright para Chromium compiló la aplicación y pasó las 15 pruebas unitarias y las 60 de navegador (30 por ancho).
+
+Las capturas `portada-A.png` y `portada-B.png` están en las carpetas de la prueba «evaluación A/B cambia el relleno…» en `test-results/`, una por ancho. Ambas variantes se capturan al inicio de la portada, con el mismo viewport y sin hover ni foco. El protocolo y los registros vacíos para participantes están en [Prueba A/B](../validacion/prueba-ab.md).
+
+## Auditoría histórica del PR #5
+
+### Versión y entorno
 
 - **Aplicación verificada:** `c41cc0d928c5dc6e298ad812ba64136fe745fc91`, punta del [PR #5](https://github.com/JJBossa/la-previa-ecommerce/pull/5) al iniciar la auditoría. Las capturas se regeneraron desde una exportación limpia de ese commit. La Etapa 8 añade puntos de captura en las pruebas de checkout y recomendaciones. La aplicación, el logotipo, la paleta y los modelos son los mismos.
 - **Base de la rama de entrega:** `849c7f449c6993692b05cbfa563e15441db7acb7`, fusión del PR #5. Al iniciar la auditoría, `main` estaba en `9f3d20f368b41f739b0384ef6e9351e80ddf1ae4`. La punta auditada del PR #5 y el commit de fusión contienen el mismo árbol.
 - **Entorno:** Windows, Node.js 26.13.1, npm 11.20.0, Google Chrome 158.0.8127.37, Python 3.13.17 y scikit-learn 1.7.2. La ejecución de Python usó un entorno virtual nuevo con las dependencias de `ml/requirements.txt`.
 - **Instalación limpia:** `npm ci` terminó e informó 87 paquetes instalados. npm avisó del script de instalación de esbuild en su control `allowScripts`. Las pruebas y el arranque funcionaron con la configuración existente. El navegador Chrome debe estar instalado. El entorno de pruebas necesita libres los puertos que usa Vite.
 
-## Casos ejecutados
+### Casos ejecutados
 
 | Caso | Resultado esperado | Resultado obtenido | Estado |
 | --- | --- | --- | --- |
@@ -26,7 +36,7 @@
 | Arquitectura y seguridad | Documentar componentes, límites locales y medidas aplicadas. | El [diagrama](../arquitectura.md) explica datos, alojamiento y los riesgos. Las pruebas verifican validación de compras, guardado sin datos del formulario y recuperación local. | Verificado en el alcance del prototipo |
 | Totales de suites | Compilación, unitarias y navegador desde la copia limpia. | 15 unitarias y 58 de Chrome, 29 por resolución. | Aprobado |
 
-## Evidencias y límites
+### Evidencias y límites
 
 Los resultados de Playwright y Python son técnicos. Quedan pendientes las sesiones, las correcciones derivadas y la repetición del checklist en el paquete definitivo. La ejecución alojada del PR #5 reportó [`startup_failure`](https://github.com/JJBossa/la-previa-ecommerce/actions/runs/45639791010).
 

@@ -46,7 +46,12 @@ h1 em { color: inherit; font-style: normal; }
 .primary:hover, .filters button[aria-pressed="true"]:hover { background: var(--text); }
 .hero .primary { position: relative; }
 .hero .primary::after { content: ""; position: absolute; inset: 3px; border: 1px solid #17230e; border-radius: 7px; pointer-events: none; }
-.hero .primary[data-catalog-cta="B"]::after { border-width: 4px; }
+.hero .primary[data-catalog-cta]::after { inset: 0; border: 2px solid var(--white); border-radius: inherit; }
+.hero .primary[data-catalog-cta="A"] { color: var(--white); background: transparent; }
+.hero .primary[data-catalog-cta="B"] { background: var(--white); }
+@media (hover: hover) {
+  .hero .primary[data-catalog-cta]:hover { text-decoration: underline; text-underline-offset: .2em; }
+}
 .primary:disabled, .primary[aria-disabled="true"] { color: var(--muted); background: #344539; cursor: default; }
 .hero-visual { min-height: clamp(200px, 46vw, 330px); background: radial-gradient(ellipse at 45% 65%, #58a554, #173b24 55%, #102516 90%); background-position: center; background-size: cover; }
 .catalog { scroll-margin-top: 1rem; padding-block: .75rem 4rem; }

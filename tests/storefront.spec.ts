@@ -22,7 +22,7 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width)
 }
 
-async function contrast(text: Locator, surface: Locator) {
+function colorContrast(foreground: string, background: string) {
   function luminance(color: string) {
     const [r, g, b] = (color.match(/\d+/g) ?? []).slice(0, 3).map((value) => {
       const channel = Number(value) / 255
@@ -31,9 +31,15 @@ async function contrast(text: Locator, surface: Locator) {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
   }
 
-  const foreground = luminance(await text.evaluate((element) => getComputedStyle(element).color))
-  const background = luminance(await surface.evaluate((element) => getComputedStyle(element).backgroundColor))
-  return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)
+  const light = luminance(foreground)
+  const dark = luminance(background)
+  return (Math.max(light, dark) + 0.05) / (Math.min(light, dark) + 0.05)
+}
+
+async function contrast(text: Locator, surface: Locator) {
+  const foreground = await text.evaluate((element) => getComputedStyle(element).color)
+  const background = await surface.evaluate((element) => getComputedStyle(element).backgroundColor)
+  return colorContrast(foreground, background)
 }
 
 test('anuncia la carga del catálogo y la sustituye por los resultados', async ({ page }) => {
@@ -146,42 +152,106 @@ test('mantiene el contraste en navegación, enlaces y acción deshabilitada', as
   await expect(cart).toHaveCSS('text-decoration-line', 'underline')
 })
 
+test('evaluación A/B cambia el relleno sin alterar la geometría ni el resto de la portada', async ({ page, isMobile }, info) => {
+  const white = 'rgb(255, 255, 255)'
+  const green = 'rgb(23, 35, 14)'
+  const hero = page.getByRole('region', { name: /Toda junta/ })
+  const action = hero.getByRole('link', { name: 'Ver catálogo', exact: true })
+  const control = page.getByRole('group', { name: 'Evaluación A/B' })
+  const a = control.getByRole('radio', { name: 'Versión A' })
+  const b = control.getByRole('radio', { name: 'Versión B' })
+  const buttonLayout = () => action.evaluate((element) => {
+    const { x, y, width, height } = element.getBoundingClientRect()
+    const { padding, borderRadius, fontFamily, fontSize, fontWeight, lineHeight } = getComputedStyle(element)
+    return { x, y, width, height, padding, borderRadius, fontFamily, fontSize, fontWeight, lineHeight }
+  })
+
+  await page.goto('/')
+  await expect(action).toHaveCSS('background-color', white)
+  await expect(action).toHaveCSS('color', green)
+  await expect(control).toHaveCount(0)
+  expect(await action.evaluate((element) => getComputedStyle(element, '::after').inset)).toBe('3px')
+  const standardLayout = await buttonLayout()
+
+  await page.goto('/?evaluacion=ab')
+  await expect(a).toBeChecked()
+  await expect(hero).toHaveCSS('background-color', 'rgb(23, 39, 28)')
+  await expect(results(page)).toHaveText(allResults)
+  // Load below-the-fold images before comparing the whole page.
+  await page.evaluate(async () => {
+    await Promise.all(Array.from(document.images, async (image) => {
+      image.loading = 'eager'
+      await image.decode()
+    }))
+  })
+  const navigationStart = await page.evaluate(() => performance.timeOrigin)
+  const heroBackground = await hero.evaluate((element) => getComputedStyle(element).backgroundColor)
+  const untouched = []
+  for (const version of ['A', 'B'] as const) {
+    if (version === 'B') {
+      await a.press('ArrowRight')
+      await expect(b).toBeFocused()
+      await expect(b).toBeChecked()
+    }
+    await page.evaluate(() => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+      window.scrollTo(0, 0)
+    })
+    expect(await page.evaluate(() => performance.timeOrigin)).toBe(navigationStart)
+    expect(await buttonLayout()).toEqual(standardLayout)
+    await expect(action).toHaveAttribute('href', '#catalogo')
+    const expectedFill = version === 'A' ? 'rgba(0, 0, 0, 0)' : white
+    await expect(action).toHaveCSS('background-color', expectedFill)
+    await expect(action).toHaveCSS('color', version === 'A' ? white : green)
+    const perimeter = await action.evaluate((element) => {
+      const { inset, borderTop, borderRadius } = getComputedStyle(element, '::after')
+      return { inset, borderTop, borderRadius }
+    })
+    expect(perimeter).toEqual({ inset: '0px', borderTop: `2px solid ${white}`, borderRadius: '10px' })
+    const foreground = await action.evaluate((element) => getComputedStyle(element).color)
+    const textRatio = colorContrast(foreground, version === 'A' ? heroBackground : expectedFill)
+    const boundaryRatio = colorContrast(white, heroBackground)
+    expect(textRatio).toBeGreaterThanOrEqual(4.5)
+    expect(boundaryRatio).toBeGreaterThanOrEqual(3)
+    console.log(`${info.project.name} A/B ${version}: texto ${textRatio.toFixed(2)}, contorno y foco ${boundaryRatio.toFixed(2)}`)
+    await expectNoHorizontalOverflow(page)
+    await page.screenshot({ path: info.outputPath(`portada-${version}.png`) })
+    untouched.push(await page.screenshot({ fullPage: true, mask: [action, control] }))
+
+    if (!isMobile) {
+      await action.hover()
+      await expect(action).toHaveCSS('text-decoration-line', 'underline')
+      await expect(action).toHaveCSS('background-color', expectedFill)
+      await expect(action).toHaveCSS('color', foreground)
+      await page.mouse.move(0, 0)
+    }
+  }
+  expect(untouched[0].equals(untouched[1])).toBe(true)
+  await b.press('ArrowLeft')
+  await expect(a).toBeChecked()
+  await expect(action).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})
+
 for (const version of ['A', 'B'] as const) {
-  test(`versión ${version} del CTA conserva el acceso y la compra simulada`, async ({ page }, info) => {
+  test(`versión ${version} del CTA conserva el acceso y la compra simulada`, async ({ page, isMobile }) => {
     await page.goto('/?evaluacion=ab')
     const hero = page.getByRole('region', { name: /Toda junta/ })
     const action = hero.getByRole('link', { name: 'Ver catálogo', exact: true })
     const control = page.getByRole('group', { name: 'Evaluación A/B' })
-    const a = control.getByRole('radio', { name: 'Versión A' })
-    const b = control.getByRole('radio', { name: 'Versión B' })
-    await expect(a).toBeChecked()
-    const borderWidth = () => action.evaluate((element) => getComputedStyle(element, '::after').borderTopWidth)
-    expect(await borderWidth()).toBe('1px')
-    const initialSize = await action.boundingBox()
-    expect(initialSize).not.toBeNull()
-    await a.press('ArrowRight')
-    await expect(b).toBeChecked()
-    await expect(b).toBeFocused()
-    expect(await borderWidth()).toBe('4px')
-    if (version === 'A') {
-      await b.press('ArrowLeft')
-      await expect(a).toBeChecked()
-      expect(await borderWidth()).toBe('1px')
-    }
-    await page.evaluate(() => window.scrollTo(0, 0))
-    expect(await action.boundingBox()).toEqual(initialSize)
-    await expect(action).toHaveAttribute('href', '#catalogo')
-    await expect(action).toHaveCSS('color', 'rgb(23, 35, 14)')
-    await expect(action).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    expect(await contrast(action, action)).toBeGreaterThanOrEqual(4.5)
-    await expectNoHorizontalOverflow(page)
-    await hero.screenshot({ path: info.outputPath(`portada-${version}.png`) })
-
+    await control.getByRole('radio', { name: `Versión ${version}` }).check()
     await hero.getByRole('heading', { level: 1 }).focus()
     await page.keyboard.press('Tab')
     await expect(action).toBeFocused()
-    await expect(action).toHaveCSS('outline-style', 'solid')
+    await expect(action).toHaveCSS('outline', 'rgb(255, 255, 255) solid 2px')
+    await expect(action).toHaveCSS('outline-offset', '4px')
     await action.press('Enter')
+    await expect(page).toHaveURL(/#catalogo$/)
+    await expect(page.getByRole('heading', { name: 'Explora el catálogo' })).toBeInViewport()
+
+    await page.goto('/?evaluacion=ab')
+    await control.getByRole('radio', { name: `Versión ${version}` }).check()
+    if (isMobile) await action.tap()
+    else await action.click()
     await expect(page).toHaveURL(/#catalogo$/)
     await expect(page.getByRole('heading', { name: 'Explora el catálogo' })).toBeInViewport()
 
@@ -306,7 +376,7 @@ test('las fichas tienen datos e imágenes propias y al menos doce permiten compr
 test('carrito compartido, confirmación y límites por stock o disponibilidad', async ({ page }) => {
   await page.goto(detailURL('onda-tonica'))
   const count = page.locator('.cart-count')
-  const add = page.getByRole('button', { name: 'Agregar al carrito' })
+  const add = page.getByRole('button', { name: 'Agregar al carrito', exact: true })
   await expect(count).toContainText('carrito de demostración: 0')
   await add.click()
   await expect(count).toContainText('carrito de demostración: 1')
