@@ -1,6 +1,6 @@
 # Guía de validación con tres participantes
 
-Instrumento para la Evaluación 3 de E-Commerce de INACAP, pp. 3 y 6. Guion de preparación para sesiones individuales. Los resultados de la versión `4572999` están en [Prueba A/B](prueba-ab.md) y [Correcciones](correcciones.md).
+Instrumento para la Evaluación 3 de E-Commerce de INACAP, pp. 3 y 6. Guion de las sesiones individuales. Los resultados de la versión `4572999` están en [Prueba A/B](prueba-ab.md) y [Correcciones](correcciones.md). Los registros de compra indican computador y resolución de 1920 × 1080. Google Forms registró las respuestas el 6 de diciembre de 2026. Las marcas del formulario corresponden al registro de respuestas.
 
 ## Preparación
 
@@ -15,7 +15,7 @@ Instrumento para la Evaluación 3 de E-Commerce de INACAP, pp. 3 y 6. Guion de p
 1. Aplica el [procedimiento A/B](prueba-ab.md) de «Ver catálogo» con el orden asignado. A tiene contorno y B relleno sólido. Lee la misma consigna en ambos intentos, con un máximo de 60 segundos por intento, y evita anticipar la diferencia visual. Registra cumplimiento, tiempo, observaciones y cualquier ayuda.
 2. Abre la portada habitual sin `?evaluacion=ab`, con el carrito vacío y el catálogo sin filtros. Lee la tarea funcional al pie de este apartado y da la señal «Puedes comenzar». Cronometra desde la señal hasta que la persona muestre la confirmación y ubique el número del pedido. Si se retira o se detiene después del límite práctico de 8 minutos, registra «Incompleta», la duración y el último paso observado. Si pide ayuda, ofrece una pista sin operar el sitio y registra qué pista recibió y cuándo.
 3. Haz la misma pregunta final: «¿Qué te facilitó la tarea y dónde tuviste dudas?». Anota un comentario breve sin datos personales.
-4. Aplica [TAM/UTAUT](cuestionario-tam-utaut.md) inmediatamente después de la tarea. Antes de iniciar las sesiones, cierra ED1 y ED2 con la redacción original cotejada o con aprobación expresa de las propuestas, y registra qué versión se aplicará.
+4. Aplica [TAM/UTAUT](cuestionario-tam-utaut.md) inmediatamente después de la tarea. La redacción utilizada en las sesiones del 6 de diciembre consta en el cuestionario documentado.
 
 ### Tarea funcional para leer en voz alta
 

@@ -22,7 +22,7 @@ Los enlaces tienen subrayado blanco al pasar el puntero. La navegación indica l
 
 Relaciones calculadas con la luminancia relativa sRGB. La [suite de tienda](../../tests/storefront.spec.ts) mide el contraste de acciones, aviso, navegación, enlaces y texto secundario en Chrome a 390 y 1366 px.
 
-En la [comparación de «Ver catálogo»](prueba-ab.md), B tuvo menor promedio (1,94 s frente a 3,10 s) y mediana (1,55 s frente a 2,37 s). El equipo eligió B, con relleno blanco sólido. Los datos describen seis intentos completados en la versión `4572999`.
+En la [comparación de «Ver catálogo»](prueba-ab.md), B tuvo menor promedio (1,94 s frente a 3,10 s) y mediana (1,55 s frente a 2,37 s). El equipo eligió B, con relleno blanco sólido. Los datos describen seis intentos completados en `4572999`. Las tres personas fueron más rápidas en su segundo intento. La familiarización con la tarea puede explicar parte de la diferencia.
 
 ## 2. Jerarquía visual
 
@@ -30,7 +30,7 @@ La portada presenta primero «Toda junta parte en La Previa», el surtido y el a
 
 ## 3. Acción principal de compra
 
-«Ver catálogo», «Agregar al carrito» y «Confirmar compra simulada» informan el siguiente paso y su consecuencia. El relleno, el texto contrastado y un foco visible hacen reconocibles las acciones con puntero o teclado. En la sesión original, U03 tuvo dificultades para encontrar el carrito y entender el paso siguiente. La [corrección de orientación](correcciones.md) incorporó acceso visible al carrito y una confirmación con opciones para continuar. Su revisión con el equipo sigue pendiente.
+«Ver catálogo», «Agregar al carrito» y «Confirmar compra simulada» informan el siguiente paso y su consecuencia. El relleno, el texto contrastado y un foco visible hacen reconocibles las acciones con puntero o teclado. En la sesión original, U03 tuvo dificultades para encontrar el carrito y entender el paso siguiente. La [corrección de orientación](correcciones.md) incorporó acceso visible al carrito y una confirmación con opciones para continuar. En la comprobación posterior U03 mostró una mejora parcial en orientación y ajuste de cantidades, sin ayuda. U01 comprendió las modalidades de entrega y U02 leyó los textos y botones sin dificultades ni ayuda.
 
 ## 4. Confianza y carga de información
 
