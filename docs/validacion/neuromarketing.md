@@ -22,7 +22,7 @@ Los enlaces tienen subrayado blanco al pasar el puntero. La navegación indica l
 
 Relaciones calculadas con la luminancia relativa sRGB. La [suite de tienda](../../tests/storefront.spec.ts) mide el contraste de acciones, aviso, navegación, enlaces y texto secundario en Chrome a 390 y 1366 px.
 
-La [comparación de «Ver catálogo»](prueba-ab.md) evalúa si el relleno blanco de B facilita identificar la acción principal frente al contorno blanco de A. Las sesiones siguen pendientes.
+En la [comparación de «Ver catálogo»](prueba-ab.md), B tuvo menor promedio (1,94 s frente a 3,10 s) y mediana (1,55 s frente a 2,37 s). El equipo eligió B, con relleno blanco sólido. Los datos describen seis intentos completados en la versión `4572999`.
 
 ## 2. Jerarquía visual
 
@@ -30,7 +30,7 @@ La portada presenta primero «Toda junta parte en La Previa», el surtido y el a
 
 ## 3. Acción principal de compra
 
-«Ver catálogo», «Agregar al carrito» y «Confirmar compra simulada» informan el siguiente paso y su consecuencia. El relleno, el texto contrastado y un foco visible hacen reconocibles las acciones con puntero o teclado. Se observará si la persona anticipa lo que pasará y reconoce la confirmación después de actuar.
+«Ver catálogo», «Agregar al carrito» y «Confirmar compra simulada» informan el siguiente paso y su consecuencia. El relleno, el texto contrastado y un foco visible hacen reconocibles las acciones con puntero o teclado. En la sesión original, U03 tuvo dificultades para encontrar el carrito y entender el paso siguiente. La [corrección de orientación](correcciones.md) incorporó acceso visible al carrito y una confirmación con opciones para continuar. Su revisión con el equipo sigue pendiente.
 
 ## 4. Confianza y carga de información
 

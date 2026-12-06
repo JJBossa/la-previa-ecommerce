@@ -1,6 +1,6 @@
 # Guía de validación con tres participantes
 
-Instrumento para la Evaluación 3 de E-Commerce de INACAP, pp. 3 y 6. Preparado para aplicar en sesiones individuales. La aplicación sigue pendiente.
+Instrumento para la Evaluación 3 de E-Commerce de INACAP, pp. 3 y 6. Guion de preparación para sesiones individuales. Los resultados de la versión `4572999` están en [Prueba A/B](prueba-ab.md) y [Correcciones](correcciones.md).
 
 ## Preparación
 

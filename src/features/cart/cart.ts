@@ -45,22 +45,23 @@ function replaceQuantity(cart: Cart, productId: string, quantity: number): Cart 
 }
 
 type CartAction =
-  | { type: 'add'; product: Product }
+  | { type: 'add'; product: Product; sourceId?: string }
   | { type: 'quantity'; product: Product; quantity: number }
+  | { type: 'adjust'; product: Product; delta: -1 | 1 }
   | { type: 'remove'; product: Product }
   | { type: 'clear' }
 
 export interface CartState {
   cart: Cart
-  feedback?: { text: string; revision: number }
+  feedback?: { text: string; revision: number; addedFrom?: string }
 }
 
 export function updateCart(state: CartState, action: CartAction): CartState {
   const { cart } = state
-  function result(next: Cart, text: string): CartState {
+  function result(next: Cart, text: string, addedFrom?: string): CartState {
     return {
       cart: next,
-      feedback: { text, revision: (state.feedback?.revision ?? 0) + 1 },
+      feedback: { text, revision: (state.feedback?.revision ?? 0) + 1, addedFrom },
     }
   }
 
@@ -71,19 +72,22 @@ export function updateCart(state: CartState, action: CartAction): CartState {
   if (action.type === 'remove') {
     return result(cart.filter((line) => line.productId !== product.id), `Eliminaste ${product.name} del carrito.`)
   }
-  if (action.type === 'quantity' && current === 0) {
+  if (action.type !== 'add' && current === 0) {
     return result(cart, `${product.name} ya no está en el carrito.`)
   }
 
-  const quantity = action.type === 'add' ? current + 1 : action.quantity
+  const quantity = action.type === 'quantity' ? action.quantity
+    : action.type === 'adjust' ? current + action.delta : current + 1
   const problem = quantityProblem(product, quantity)
   if (problem) return result(cart, problem)
 
   const next = current === 0
     ? [...cart, { productId: product.id, quantity }]
     : replaceQuantity(cart, product.id, quantity)
-  const text = action.type === 'add'
-    ? `Agregaste ${product.name}. Cantidad en el carrito: ${quantity}.`
-    : `Cantidad de ${product.name} actualizada a ${quantity}.`
-  return result(next, text)
+  if (action.type === 'add') {
+    const count = `${quantity} ${quantity === 1 ? 'unidad' : 'unidades'} de ${product.name}`
+    const limit = remainingStock(product, quantity) === 0 ? ' Alcanzaste el stock disponible.' : ''
+    return result(next, `Agregaste el producto. En el carrito: ${count}.${limit}`, action.sourceId)
+  }
+  return result(next, `Cantidad de ${product.name} actualizada a ${quantity}.`)
 }

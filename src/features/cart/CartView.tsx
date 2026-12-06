@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
+import { Minus, Plus } from 'lucide-react'
 import { demoDeliveryOptions } from '../../data/demoDelivery'
 import { ProductImage } from '../catalog/ProductImage'
 import { formatPrice, type Product } from '../catalog/products'
@@ -76,10 +77,19 @@ export function CartView({ products, deliveryId, onDeliveryChange }: {
 }
 
 function QuantityForm({ product, quantity }: { product: Product; quantity: number }) {
-  const { setQuantity } = useCart()
+  const { setQuantity, adjustQuantity } = useCart()
   const inputId = useId()
   const [draft, setDraft] = useState<string | null>(null)
   const [error, setError] = useState<string>()
+  const cannotDecrease = Boolean(quantityProblem(product, quantity - 1))
+  const cannotIncrease = Boolean(quantityProblem(product, quantity + 1))
+
+  function step(delta: -1 | 1) {
+    if (delta === -1 ? cannotDecrease : cannotIncrease) return
+    setDraft(null)
+    setError(undefined)
+    adjustQuantity(product, delta)
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -94,18 +104,24 @@ function QuantityForm({ product, quantity }: { product: Product; quantity: numbe
   return <form className="quantity-form" onSubmit={submit}>
     <label htmlFor={inputId}>Cantidad<span className="sr-only"> de {product.name}</span></label>
     <div className="quantity-controls">
-      <input
-        id={inputId}
-        type="text"
-        inputMode="numeric"
-        value={draft ?? quantity}
-        aria-invalid={Boolean(error)}
-        aria-describedby={`${inputId}-help`}
-        onChange={(event) => {
-          setDraft(event.target.value)
-          setError(undefined)
-        }}
-      />
+      <div className="quantity-stepper">
+        <button type="button" className="card-add" aria-label={`Disminuir cantidad de ${product.name}`}
+          aria-disabled={cannotDecrease} onClick={() => step(-1)}><Minus size={18} aria-hidden="true" /></button>
+        <input
+          id={inputId}
+          type="text"
+          inputMode="numeric"
+          value={draft ?? quantity}
+          aria-invalid={Boolean(error)}
+          aria-describedby={`${inputId}-help`}
+          onChange={(event) => {
+            setDraft(event.target.value)
+            setError(undefined)
+          }}
+        />
+        <button type="button" className="card-add" aria-label={`Aumentar cantidad de ${product.name}`}
+          aria-disabled={cannotIncrease} onClick={() => step(1)}><Plus size={18} aria-hidden="true" /></button>
+      </div>
       <button type="submit" className="card-add" aria-label={`Actualizar cantidad de ${product.name}`}>Actualizar</button>
     </div>
     <p id={`${inputId}-help`} className="quantity-help">{error ?? `Máximo ${product.stock} por stock.`}</p>

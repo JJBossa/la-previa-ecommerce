@@ -66,7 +66,7 @@ Las fichas tienen enlaces directos como `/#producto/brava-lager`. Al volver desd
 
 El catálogo separa la habilitación del producto (`available`) de las existencias (`stock`). Un producto habilitado con cero unidades se muestra agotado. Un producto fuera de oferta permanece visible con su estado y queda inhabilitado para el carrito.
 
-El carrito se abre en `/#carrito`. Agrupa las unidades por identificador y valida cada operación contra el catálogo cargado. Para editar una cantidad, escribe un entero de 1 al stock disponible y confirma con **Actualizar** o Enter. Un intento inválido conserva la cantidad confirmada y los importes. El retiro es la modalidad inicial. El carrito y la modalidad elegida se conservan durante la navegación y se reinician al recargar.
+El carrito se abre en `/#carrito`. Agrupa las unidades por identificador y valida cada operación contra el catálogo cargado. Ajusta la cantidad con **−** y **+** o escribe un entero de 1 al stock disponible y confirma con **Actualizar** o Enter. Un paso con **−** o **+** parte de la cantidad confirmada y sustituye cualquier borrador pendiente. Un intento inválido conserva la cantidad confirmada y los importes. El retiro es la modalidad inicial. El carrito y la modalidad elegida se conservan durante la navegación y se reinician al recargar.
 
 Los importes se calculan como enteros en pesos chilenos. Para modificar el costo fijo o el plazo ficticio, edita `src/data/demoDelivery.ts`. Una integración comercial deberá calcular y validar precios, inventario y entrega en el servidor.
 
@@ -102,7 +102,7 @@ Consulta el [diagrama de arquitectura y riesgos](docs/arquitectura.md), la [oper
 
 La [guía de sesión](docs/validacion/guia-de-sesion.md) prepara las tareas para U01, U02 y U03. Para ensayar el [protocolo A/B](docs/validacion/prueba-ab.md), abre `/?evaluacion=ab` y busca «Evaluación A/B» en el pie de la portada. La versión A de **Ver catálogo** tiene fondo transparente, texto blanco y contorno blanco. La B tiene relleno blanco y texto verde oscuro, con el mismo contorno. El selector cambia la versión sin recargar. Sin el parámetro, la portada muestra el botón blanco habitual y oculta el selector.
 
-El [cuestionario TAM/UTAUT](docs/validacion/cuestionario-tam-utaut.md) contiene doce afirmaciones recuperadas de Evaluación 2 y la escala de 1 a 5. Antes de aplicarlo queda pendiente recuperar y cotejar ED1 y ED2 o aprobar expresamente sus propuestas. La [plantilla Excel](docs/validacion/resultados-tam-utaut.xlsx) calcula los promedios de las siete dimensiones con datos válidos. Usa los registros de las sesiones para [documentar dos correcciones](docs/validacion/correcciones.md) y contrastar las [decisiones visuales](docs/validacion/neuromarketing.md). Las sesiones y las correcciones derivadas siguen pendientes.
+Las sesiones con U01, U02 y U03 usaron `4572999`. En la [prueba A/B](docs/validacion/prueba-ab.md) se eligió B por su menor promedio y mediana. El [registro de correcciones](docs/validacion/correcciones.md) documenta los resultados funcionales, los promedios TAM/UTAUT y las mejoras de orientación y legibilidad. El equipo aún debe comprobar la versión corregida. El [cuestionario](docs/validacion/cuestionario-tam-utaut.md) y la [plantilla Excel](docs/validacion/resultados-tam-utaut.xlsx) se conservan como instrumentos.
 
 `npm test` verifica ambas variantes y el recorrido de compra a 390 y 1366 px. Las capturas del navegador quedan en `test-results/`. Las copias de trabajo de los instrumentos se guardan en `docs/validacion/resultados-locales/`, fuera de Git.
 
@@ -112,5 +112,5 @@ La [matriz de trazabilidad](docs/trazabilidad.md) resume los requisitos de la pa
 
 El [LEEME de entrega](docs/entrega/LEEME.md) describe la estructura provisional, las evidencias técnicas y las tareas que faltan para el ZIP y la presentación. El [registro de verificación](docs/entrega/verificacion-tecnica.md) guarda la versión y el resultado de la instalación limpia.
 
-1. Recuperar el cuestionario original, realizar las sesiones y reunir las evidencias para dos correcciones y la entrega.
+1. Comprobar las correcciones de la Etapa 9 con el equipo y reunir registros originales y evidencias para la entrega.
 2. Incorporar el catálogo desde Excel cuando se disponga del catálogo comercial.

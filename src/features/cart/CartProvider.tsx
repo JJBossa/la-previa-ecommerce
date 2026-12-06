@@ -3,8 +3,9 @@ import type { Product } from '../catalog/products'
 import { updateCart, type CartState } from './cart'
 
 interface CartContextValue extends CartState {
-  addProduct: (product: Product) => void
+  addProduct: (product: Product, sourceId: string) => void
   setQuantity: (product: Product, quantity: number) => void
+  adjustQuantity: (product: Product, delta: -1 | 1) => void
   removeProduct: (product: Product) => void
   clearCart: () => void
 }
@@ -15,8 +16,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(updateCart, { cart: [] })
   return <CartContext.Provider value={{
     ...state,
-    addProduct: (product) => dispatch({ type: 'add', product }),
+    addProduct: (product, sourceId) => dispatch({ type: 'add', product, sourceId }),
     setQuantity: (product, quantity) => dispatch({ type: 'quantity', product, quantity }),
+    adjustQuantity: (product, delta) => dispatch({ type: 'adjust', product, delta }),
     removeProduct: (product) => dispatch({ type: 'remove', product }),
     clearCart: () => dispatch({ type: 'clear' }),
   }}>{children}</CartContext.Provider>
