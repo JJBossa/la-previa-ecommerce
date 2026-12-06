@@ -1,8 +1,59 @@
 # Registro de verificación técnica
 
+## Verificación de la Etapa 12 desde la carpeta exportada
+
+El responsable del equipo informó que ejecutó el proyecto desde `LP-entrega-provisional`. `npm ci` instaló satisfactoriamente 87 paquetes y la auditoría de npm informó cero vulnerabilidades en esa instalación. Vite 6.4.6 arrancó en 645 ms.
+
+| Comprobación manual | Resultado |
+| --- | --- |
+| 1. Carga de la página principal | Aprobada |
+| 2. Visualización del catálogo y sus imágenes | Aprobada |
+| 3. Buscador y filtros | Aprobada |
+| 4. Modificación de cantidades | Aprobada |
+| 5. Cálculo de totales | Aprobada |
+| 6. Validación de campos incorrectos del checkout | Aprobada |
+| 7. Generación del pedido ficticio | Aprobada |
+| 8. Recuperación del pedido después de recargar | Aprobada |
+| 9. Funcionamiento de las recomendaciones | Aprobada |
+| 10. Enlaces de campañas, ayuda y políticas | Aprobada |
+
+**Resultado manual.** 10/10 aprobadas desde el paquete exportado. El equipo preparó el registro `08-pruebas-tecnicas/verificacion-final-paquete.md` para la carpeta local de evidencias.
+
+### Modelos en la carpeta exportada
+
+El equipo comprobó los modelos con Python 3.13.17, NumPy 2.3.4, SciPy 1.16.3, scikit-learn 1.7.2, joblib 1.5.2 y threadpoolctl 3.6.0. Informó esta ejecución de PowerShell:
+
+```powershell
+& ml/.venv/Scripts/python.exe -m unittest discover -s ml -v
+```
+
+| Prueba | Resultado |
+| --- | --- |
+| `test_cluster_neighbors_are_distinct_and_from_the_same_group` | OK |
+| `test_supervised_results_follow_predictions_and_budget` | OK |
+| `test_training_reproduces_dataset_predictions_and_metrics` | OK |
+
+**Resultado.** 3/3 aprobadas en 2,165 s. El equipo preparó `08-pruebas-tecnicas/python-test-local.txt` para la carpeta local. Los resultados de la comprobación del entrenamiento y de las métricas mantienen los valores versionados.
+
+| Modelo | Datos y configuración | Métricas verificadas |
+| --- | --- | --- |
+| Random Forest | 1.800 observaciones sintéticas, 120 árboles | Exactitud 70,00 %. F1 macro 0,674521. |
+| K-Means | 14 productos agrupados, cuatro grupos seleccionados | Silueta 0,865129. |
+
+### Total local acumulado
+
+| Lugar de ejecución | Pruebas aprobadas |
+| --- | ---: |
+| Repositorio local sobre `c975fbb` | 15 unitarias + 68 de navegador = 83 |
+| Carpeta exportada `LP-entrega-provisional` | 3 de aprendizaje automático |
+| Total automatizado de las dos ejecuciones | 86 |
+| Comprobaciones manuales adicionales en la carpeta exportada | 10 |
+
+Este acumulado se documenta por separado de la ejecución histórica de la Etapa 9. Los archivos locales de la Etapa 12 no estaban disponibles en Codex. Los resultados provienen de lo informado por el responsable del equipo. [Inventario de evidencias](evidencias.md)
+
 ## Ejecución local en Windows · `c975fbb`
 
-El equipo ejecutó `npm test` sobre [`c975fbb`](https://github.com/JJBossa/la-previa-ecommerce/commit/c975fbb8c9ffd99e09910751c970d86c25324a86), fusión del PR #10. El equipo facilitó los siguientes resultados de la salida de PowerShell. La ejecución se hizo desde el proyecto local. La comprobación desde la carpeta exportada sigue pendiente.
+El equipo ejecutó `npm test` sobre [`c975fbb`](https://github.com/JJBossa/la-previa-ecommerce/commit/c975fbb8c9ffd99e09910751c970d86c25324a86), fusión del PR #10. El equipo facilitó los siguientes resultados de la salida de PowerShell. La ejecución se hizo desde el proyecto local. La comprobación desde la carpeta exportada se registró posteriormente en la Etapa 12.
 
 | Caso | Resultado esperado | Resultado obtenido en Windows | Estado |
 | --- | --- | --- | --- |
@@ -24,7 +75,7 @@ El equipo ejecutó `npm test` sobre [`c975fbb`](https://github.com/JJBossa/la-pr
 | Variante B | 16,37:1 |
 | Confirmación posterior al agregado | 9,95:1 |
 
-Las tres pruebas de Python permanecen registradas en la Etapa 9. El total de 83 corresponde a esta ejecución de Windows. La nueva comprobación local de los modelos sigue pendiente.
+El total de 83 corresponde a esta ejecución web. Las pruebas de Python de la Etapa 9 son históricas. La comprobación local de los modelos de la Etapa 12 se realizó por separado desde la carpeta exportada.
 
 ## Preparación y auditoría de la entrega provisional
 
@@ -62,7 +113,7 @@ La ejecución final de `npm test -- -- --config playwright/.cache/cloud.config.t
 
 En la comprobación manual, el equipo informó que la vista de Onda Limón con dos unidades muestra precio unitario $1.190, subtotal $2.380, retiro $0 y total final $2.380. El equipo conserva la captura original de ese estado y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. La disponibilidad de los originales y los destinos se detallan en el [inventario](evidencias.md).
 
-El equipo también informó actividades con U01–U03 después de las correcciones. Las tres personas participaron sin ayuda. Dos realizaron su actividad sin dificultades y U03 mostró mejora parcial. El [registro posterior](../validacion/correcciones.md#comprobación-posterior-informada-por-el-equipo) conserva el alcance y la observación original.
+El equipo también informó actividades con U01–U03 después de las correcciones. Las tres personas participaron sin ayuda. Dos realizaron su actividad sin dificultades y U03 mostró mejora parcial. El [registro posterior](../validacion/correcciones.md#comprobación-parcial-posterior-informada-por-el-equipo) conserva el alcance y la observación original.
 
 ## Actualización del botón A/B
 

@@ -2,7 +2,7 @@
 
 Tres personas externas al equipo, U01, U02 y U03, probaron la versión [`4572999`](https://github.com/JJBossa/la-previa-ecommerce/commit/45729996092a536901a0421711d8fcc61241035c). Los registros de compra indican computador y resolución de 1920 × 1080. El medio específico de interacción no consta en el resumen disponible. Google Forms registró las respuestas el 6 de diciembre de 2026. No constan horas de inicio o término de las tareas. La implementación posterior es [`d14b1f0`](https://github.com/JJBossa/la-previa-ecommerce/commit/d14b1f0c65c6825485d3945cf7b230e61dd5338e), en la rama `fix/etapa-9-correcciones-validacion-usuarios`.
 
-## Registro funcional
+## Compra completa original
 
 | Código | Resultado | Tiempo | Observación y ayuda |
 | --- | --- | ---: | --- |
@@ -44,7 +44,7 @@ Comentarios textuales del formulario:
 
 **Comprobación técnica.** A 390 y 1366 px se prueba agregar desde tarjeta y ficha, comprobar producto y cantidad, abrir el carrito, volver a la tarjeta del catálogo filtrado e impedir altas de productos agotados o fuera de oferta. El acceso al carrito sigue disponible cuando se alcanza el stock.
 
-**Comprobación posterior.** U01 comprendió las modalidades de entrega sin dificultad ni ayuda. U03 mostró una mejora parcial en orientación y ajuste de cantidades, sin ayuda. El alcance se detalla en el registro posterior.
+**Comprobación parcial posterior.** U01 comprendió las modalidades de entrega sin dificultad ni ayuda. U03 mostró una mejora parcial en orientación y ajuste de cantidades, sin ayuda. El alcance se detalla en el registro posterior.
 
 ## Corrección 2 · Lectura y ajuste de cantidades
 
@@ -56,9 +56,9 @@ Comentarios textuales del formulario:
 
 **Comprobación técnica.** A 390 y 1366 px se comprueban lectura, contraste, foco, ausencia de desbordamiento, altura de controles y totales. Con Onda Limón en retiro, el total pasa de $1.190 a $2.380 al aumentar de una a dos unidades. La suite también comprueba límites, validación manual y despacho.
 
-**Comprobación posterior.** U02 leyó textos y botones sin dificultad ni ayuda. U03 mostró una mejora parcial en la actividad que incluyó el ajuste de cantidades. La comprobación manual de Onda Limón registró dos unidades a $1.190, subtotal de $2.380, retiro a $0 y total de $2.380.
+**Comprobación parcial posterior.** U02 leyó textos y botones sin dificultad ni ayuda. U03 mostró una mejora parcial en la actividad que incluyó el ajuste de cantidades. La comprobación manual de Onda Limón registró dos unidades a $1.190, subtotal de $2.380, retiro a $0 y total de $2.380.
 
-## Comprobación posterior informada por el equipo
+## Comprobación parcial posterior informada por el equipo
 
 | Código | Actividad | Resultado | Ayuda requerida | Observación |
 | --- | --- | --- | --- | --- |
@@ -66,9 +66,25 @@ Comentarios textuales del formulario:
 | U02 | Legibilidad de textos y botones | Sin dificultades | No | Sin comentario adicional |
 | U03 | Orientación y ajuste de cantidades | Mejora parcial | No | «demoró aproximadamente la mitad del tiempo, lo cual es una mejora considerable» |
 
-Tres de tres participantes realizaron estas actividades sin ayuda. Dos de tres lo hicieron sin dificultades y uno de tres mostró una mejora parcial. La observación de U03 es aproximada. Los tiempos exactos, la fecha y la versión puntual de esta comprobación no constan en el resumen. Las actividades fueron parciales. Las compras completas originales se realizaron antes de las correcciones. Para una interpretación estricta del apartado 5.1 todavía debe acreditarse una compra completa de U01, U02 y U03 en la versión corregida. La muestra pequeña y la familiarización limitan el alcance de las mejoras observadas.
+Tres de tres participantes realizaron estas actividades sin ayuda. Dos de tres lo hicieron sin dificultades y uno de tres mostró una mejora parcial. La observación de U03 es aproximada. Los tiempos exactos, la fecha y la versión puntual de esta comprobación no constan en el resumen. Las actividades fueron parciales y constituyen una instancia intermedia entre la compra original y la compra completa final. La muestra pequeña y la familiarización limitan el alcance de las mejoras observadas.
 
-El equipo también informó una comprobación manual de las correcciones y conserva capturas posteriores de Onda Limón y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. La auditoría previa del comprimido confirmó las nueve capturas manuales en JPG y el registro posterior. El equipo informó que, después de la auditoría, reorganizó las capturas por problema e incorporó un registro de compra independiente. La hoja «Compra usuarios» del Excel incluye observaciones y asistencia adicionales. El cotejo puntual de sus detalles queda pendiente porque el Excel original no está disponible en Codex. [Inventario y rutas](../entrega/evidencias.md)
+El equipo también informó una comprobación manual de las correcciones y conserva capturas posteriores de Onda Limón y capturas complementarias de Onda Tónica Original con dos unidades y el stock máximo alcanzado. La auditoría previa del comprimido confirmó las nueve capturas manuales en JPG y el registro posterior. El equipo informó que, después de la auditoría, reorganizó las capturas por problema e incorporó un registro de compra independiente. La hoja «Compra usuarios» del Excel incluye observaciones y asistencia adicionales. Esos detalles forman parte del registro de compra original conservado por el equipo. [Inventario y rutas](../entrega/evidencias.md)
+
+## Compra completa final en la versión corregida
+
+El equipo informó que las mismas tres personas repitieron el recorrido completo en la versión corregida. Esta última sesión documenta el recorrido completo posterior a las correcciones para el apartado 5.1. Se registra por separado de la comprobación parcial y de la compra original.
+
+| Participante | Tiempo inicial | Tiempo posterior | Resultado posterior | Ayuda posterior |
+| --- | ---: | ---: | --- | --- |
+| U01 | 55,00 s | 32,53 s | Completa | No |
+| U02 | 68,06 s | 26,45 s | Completa | No |
+| U03 | 240,55 s | 53,33 s | Completa | No |
+
+Las tres compras se completaron sin ayuda y los tres participantes tardaron menos que en su compra original. La media inicial fue de 121,20 s y la final de 37,44 s. La reducción descriptiva del promedio fue del 69,11 %, calculada con los tiempos originales antes de redondear las medias. Las sumas de tiempos fueron 363,61 s en la compra original y 112,31 s en la final.
+
+Se observaron tres personas, todas con experiencia previa en el prototipo. La familiarización puede explicar parte de la reducción, junto con las correcciones. La sesión final no incluye observaciones específicas sobre dificultades. Los tiempos y el registro de ayuda describen el resultado de estos recorridos dentro de ese alcance. Los valores TAM/UTAUT corresponden a la aplicación original.
+
+El equipo preparó `03-validacion-funcional/registro-compra-completa-final.md` para la carpeta local de evidencias. Esta síntesis registra los resultados facilitados por el equipo. [Inventario](../entrega/evidencias.md)
 
 ## Evidencia técnica anterior y posterior
 
